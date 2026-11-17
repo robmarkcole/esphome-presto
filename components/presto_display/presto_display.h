@@ -16,6 +16,14 @@ class PrestoDisplay : public display::DisplayBuffer {
   display::DisplayType get_display_type() override { return display::DisplayType::DISPLAY_TYPE_COLOR; }
   void fill(Color color) override;
   void draw_test_pattern();
+  void draw_home_assistant_state(const std::string &state, float elevation, bool connected, uint32_t age_ms);
+  uint32_t get_frames() const { return frames_; }
+  uint32_t get_renders() const { return renders_; }
+  uint32_t get_overlay_paints() const { return overlay_paints_; }
+  uint32_t get_pixel_stalls() const { return pixel_stall_windows_; }
+  uint32_t get_timing_stalls() const { return timing_stall_windows_; }
+  uint32_t get_max_render_us() const { return max_render_us_; }
+  bool get_guards_ok() const { return storage_ != nullptr && guards_ok_(); }
 
   // Called only by the registered SRAM-resident interrupt handlers.
   void drive_timing_();
@@ -34,6 +42,7 @@ class PrestoDisplay : public display::DisplayBuffer {
   void stop_();
   bool guards_ok_() const;
   void text_(int x, int y, const char *text, Color color, int scale = 1);
+  void opaque_text_(int x, int y, const char *text, Color color, int scale, int cells);
 
   struct alignas(4) Framebuffer {
     uint32_t before[4];
@@ -59,6 +68,10 @@ class PrestoDisplay : public display::DisplayBuffer {
   uint32_t last_frames_{0};
   uint32_t pixel_stall_windows_{0};
   uint32_t timing_stall_windows_{0};
+  uint32_t overlay_paints_{0};
+  int overlay_status_{-1};
+  char overlay_state_[20] = {};
+  char overlay_elevation_[24] = {};
   int old_x_{-1};
   int old_y_{-1};
 };

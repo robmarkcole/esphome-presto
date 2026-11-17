@@ -223,7 +223,12 @@ void PrestoDisplay::setup() {
 }
 
 void PrestoDisplay::dump_config() {
-  ESP_LOGCONFIG(TAG, "Presto 240x240 SRAM RGB565, 480x480 scanout, no Wi-Fi/PSRAM/core1");
+  ESP_LOGCONFIG(TAG, "Presto 240x240 SRAM RGB565, 480x480 scanout, no PSRAM/core1");
+#ifdef USE_WIFI
+  ESP_LOGCONFIG(TAG, "Wi-Fi enabled; display and CYW43 claim their own PIO/DMA resources");
+#else
+  ESP_LOGCONFIG(TAG, "Display isolation: CYW43 initialization skipped");
+#endif
 }
 void PrestoDisplay::update() {
   if (!running_) return;
@@ -259,11 +264,18 @@ void PrestoDisplay::loop() {
   const uint32_t now = millis();
   if (now - last_report_ms_ < 5000) return;
   const uint32_t frames = frames_;
-  ESP_LOGI(TAG, "SCAN uptime_ms=%u frames=%u renders=%u fps=%.2f guards=%s pixel_stall_windows=%u timing_stall_windows=%u heap=%u max_render_us=%u fb=%p sm=%d/%d dma=%d/%d",
+  uint32_t pio_masks[3] = {}, dma_mask = 0;
+  PIO blocks[] = {pio0, pio1, pio2};
+  for (uint block = 0; block < 3; ++block)
+    for (uint sm = 0; sm < 4; ++sm)
+      if (pio_sm_is_claimed(blocks[block], sm)) pio_masks[block] |= 1u << sm;
+  for (uint channel = 0; channel < NUM_DMA_CHANNELS; ++channel)
+    if (dma_channel_is_claimed(channel)) dma_mask |= 1u << channel;
+  ESP_LOGI(TAG, "SCAN uptime_ms=%u frames=%u renders=%u fps=%.2f guards=%s pixel_stall_windows=%u timing_stall_windows=%u heap=%u max_render_us=%u fb=%p sm=%d/%d dma=%d/%d pio_claims=%x/%x/%x dma_claims=%x overlay_paints=%u",
            now, frames, renders_, (frames - last_frames_) * 1000.0f / (now - last_report_ms_),
            guards_ok_() ? "OK" : "BAD", pixel_stall_windows_, timing_stall_windows_,
            RAMAllocator<uint8_t>().get_free_heap_size(), max_render_us_, storage_->pixels,
-           timing_sm_, pixel_sm_, pixel_dma_, reload_dma_);
+           timing_sm_, pixel_sm_, pixel_dma_, reload_dma_, pio_masks[0], pio_masks[1], pio_masks[2], dma_mask, overlay_paints_);
   if (!guards_ok_()) { stop_(); mark_failed(); }
   last_frames_ = frames;
   last_report_ms_ = now;

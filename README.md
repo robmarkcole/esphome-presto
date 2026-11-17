@@ -2,7 +2,7 @@
 
 A proof-of-concept project for turning the [Pimoroni Presto](https://github.com/pimoroni/presto) into a Home Assistant touchscreen using ESPHome and its native API.
 
-**Status: Wi-Fi/native-API baseline and a separate 240×240 SRAM display image built and hardware-tested on a Presto.** Display and networking have been tested separately. Their combined operation, touch, PSRAM and OTA remain unvalidated or unimplemented.
+**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data.** Touch, PSRAM and OTA remain unvalidated or unimplemented.
 
 Start with [baseline build and recovery instructions](docs/baseline.md) and
 [recorded hardware results](docs/hardware-results.md). The normal configuration
@@ -14,6 +14,11 @@ For the isolated display milestone, use `presto-display.yaml` and read the
 [display instructions](docs/display.md), [resource map](docs/display-resource-map.md)
 and [display results](docs/display-results.md). This image intentionally has no
 Wi-Fi/native API and shows labelled colour bars, text and a moving square.
+
+For simultaneous display and networking, use `presto-combined.yaml`. See the
+[combined guide](docs/combined.md), [resource map](docs/combined-resource-map.md)
+and [measured results](docs/combined-results.md). It retains the baseline device
+identity and existing Home Assistant pairing.
 
 ## Feasibility
 
@@ -61,6 +66,8 @@ Implemented as `presto-display.yaml`; see [measured results](docs/display-result
 
 ### 3. Combine display, Wi-Fi and Home Assistant
 
+Implemented as `presto-combined.yaml`; see [measured results](docs/combined-results.md).
+
 - Run the same display backend with the stage-1 API baseline. Render one Home Assistant state and update it without blocking ESPHome's main loop.
 - Measure SRAM headroom, loop latency, display update rate, and API responsiveness under simultaneous redraw and Wi-Fi activity. Exercise network reconnection and repeated API updates.
 - **Pass condition:** an initial one-hour soak without crashes, persistent corruption, or unexpected disconnects, followed by repeated cold boots. Save logs and observed limits rather than claiming general stability from one run.
@@ -106,7 +113,7 @@ For each tested milestone, record:
 - exact build/flash steps, observed output, soak duration, reconnect/reboot results;
 - what passed, what failed, and what remains untested.
 
-**Current verification:** see [baseline results](docs/hardware-results.md) for Wi-Fi/native API tests and [display results](docs/display-results.md) for isolated SRAM scanout tests. Display/network coexistence, touch, PSRAM and OTA have not been tested.
+**Current verification:** see [baseline results](docs/hardware-results.md) for Wi-Fi/native API tests and [display results](docs/display-results.md) for isolated SRAM scanout tests. See [combined results](docs/combined-results.md) for display/network coexistence, real Home Assistant imports and the one-hour soak. Touch, PSRAM and OTA have not been tested.
 
 ## References
 

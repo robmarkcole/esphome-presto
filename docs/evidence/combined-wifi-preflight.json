@@ -1,0 +1,67 @@
+{
+  "started_utc": "2026-11-17T11:27:07.604916+00:00",
+  "passed": true,
+  "test": "controlled_wifi_reconnect",
+  "recovery_seconds": 20.393,
+  "uptime_continuity": true,
+  "fresh_ha_import_after_rejoin": true,
+  "finished_utc": "2026-11-17T11:28:05.695149+00:00",
+  "samples": [
+    {
+      "elapsed_s": 25.682,
+      "rpc_ms": 8.528,
+      "API Connected": true,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Free Heap": 321584.0,
+      "Loop Time": 20.0,
+      "Uptime": 24.663999557495117,
+      "WiFi Signal": -72.0,
+      "Home Assistant Sun Elevation": 19.489999771118164,
+      "Home Assistant Import Count": 1.0,
+      "Home Assistant State Age": 13.487000465393066,
+      "Display Frames": 1352.0,
+      "Display Renders": 200.0,
+      "Overlay Paints": 4.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Max Render Time": 26999.0,
+      "Reset Reason": "Power-on reset",
+      "Home Assistant Sun State": "above_horizon"
+    },
+    {
+      "elapsed_s": 58.089,
+      "rpc_ms": 11.604,
+      "API Connected": true,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Free Heap": 321552.0,
+      "Loop Time": 31.0,
+      "Uptime": 54.6619987487793,
+      "WiFi Signal": -72.0,
+      "Home Assistant Sun Elevation": 19.489999771118164,
+      "Home Assistant Import Count": 2.0,
+      "Home Assistant State Age": 12.440999984741211,
+      "Display Frames": 3057.0,
+      "Display Renders": 500.0,
+      "Overlay Paints": 6.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Max Render Time": 26999.0,
+      "Reset Reason": "Power-on reset",
+      "Home Assistant Sun State": "above_horizon"
+    }
+  ],
+  "ha_elevation_changes": [
+    {
+      "utc": "2026-11-17T11:27:17.376241+00:00",
+      "elapsed_s": 9.771,
+      "elevation": 19.489999771118164
+    },
+    {
+      "utc": "2026-11-17T11:27:53.459040+00:00",
+      "elapsed_s": 45.854,
+      "elevation": 19.489999771118164
+    }
+  ]
+}

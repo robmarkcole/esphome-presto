@@ -35,12 +35,11 @@ The supplied diagnostic lambda calls `id(panel).draw_test_pattern()` and sets
 `auto_clear_enabled: false` so the static bars/text stay in place between updates.
 The framebuffer stores byte-swapped RGB565, matching the vendor PIO/DMA path.
 
-For this milestone the component rejects a configuration containing `wifi:` and
-sets `PRESTO_SKIP_WIFI_INIT`, which suppresses the board variant's radio startup.
-The baseline configuration does not set that flag and keeps its existing radio
-initialization. Combining display and networking requires the next milestone's
-resource/latency and soak checks; removing that validation is not validation of
-coexistence.
+Without `wifi:`, the component sets `PRESTO_SKIP_WIFI_INIT`, suppressing the
+board variant's radio startup. The combined configuration now leaves that flag
+unset and uses Wi-Fi alongside the display; see [combined instructions](combined.md)
+and its separately recorded results. The original display-only results remain
+an isolation test, not evidence of network coexistence.
 
 ## Ownership and diagnostics
 
