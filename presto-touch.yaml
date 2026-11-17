@@ -1,0 +1,99 @@
+# Touch diagnostics over the already-tested display/network/HA combination.
+packages:
+  combined: !include presto-combined.yaml
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [presto_touch_bus]
+
+i2c: []  # Bus is explicitly registered below with the fixed board wiring.
+
+presto_touch_bus:
+  id: touch_bus
+
+globals:
+  - {id: touch_x, type: int, restore_value: false, initial_value: '0'}
+  - {id: touch_y, type: int, restore_value: false, initial_value: '0'}
+  - {id: touch_pressed, type: bool, restore_value: false, initial_value: 'false'}
+  - {id: touch_downs, type: uint32_t, restore_value: false, initial_value: '0'}
+  - {id: touch_moves, type: uint32_t, restore_value: false, initial_value: '0'}
+  - {id: touch_ups, type: uint32_t, restore_value: false, initial_value: '0'}
+
+display:
+  - id: !extend panel
+    lambda: |-
+      id(panel).draw_touch_test(id(touch_x), id(touch_y), id(touch_pressed), id(touch_downs), id(touch_moves), id(touch_ups));
+      id(panel).draw_home_assistant_state(
+        id(ha_sun_state).state, id(ha_sun_elevation).state,
+        id(ha_client_count) > 0,
+        id(ha_last_update_ms) ? millis() - id(ha_last_update_ms) : UINT32_MAX);
+
+touchscreen:
+  - platform: ft5x06
+    id: touch_panel
+    display: panel
+    i2c_id: touch_bus
+    address: 0x48
+    update_interval: 20ms
+    calibration:
+      x_min: 0
+      x_max: 479
+      y_min: 0
+      y_max: 479
+    on_touch:
+      - lambda: |-
+          id(touch_x) = touch.x; id(touch_y) = touch.y;
+          id(touch_pressed) = true; ++id(touch_downs);
+          ESP_LOGI("touch_test", "TOUCH event=DOWN ms=%u id=%u raw=%d/%d xy=%u/%u d=%u m=%u u=%u", millis(), touch.id, touch.x_raw, touch.y_raw, touch.x, touch.y, id(touch_downs), id(touch_moves), id(touch_ups));
+    on_update:
+      - lambda: |-
+          for (const auto &t : touches) {
+            if (t.state == 2 && (t.x != t.x_prev || t.y != t.y_prev)) {
+              id(touch_x) = t.x; id(touch_y) = t.y; ++id(touch_moves);
+              ESP_LOGI("touch_test", "TOUCH event=MOVE ms=%u id=%u raw=%d/%d xy=%u/%u d=%u m=%u u=%u", millis(), t.id, t.x_raw, t.y_raw, t.x, t.y, id(touch_downs), id(touch_moves), id(touch_ups));
+            }
+          }
+    on_release:
+      - lambda: |-
+          id(touch_pressed) = false; ++id(touch_ups);
+          ESP_LOGI("touch_test", "TOUCH event=UP ms=%u xy=%d/%d d=%u m=%u u=%u", millis(), id(touch_x), id(touch_y), id(touch_downs), id(touch_moves), id(touch_ups));
+
+sensor:
+  - platform: template
+    name: Touch Bus Errors
+    update_interval: 1s
+    lambda: return id(touch_bus).get_errors();
+  - platform: template
+    name: Touch Bus Max Time
+    unit_of_measurement: us
+    update_interval: 1s
+    lambda: return id(touch_bus).get_max_transaction_us();
+  - platform: template
+    name: Touch Downs
+    update_interval: 1s
+    lambda: return id(touch_downs);
+  - platform: template
+    name: Touch Moves
+    update_interval: 1s
+    lambda: return id(touch_moves);
+  - platform: template
+    name: Touch Ups
+    update_interval: 1s
+    lambda: return id(touch_ups);
+  - platform: template
+    name: Touch X
+    update_interval: 1s
+    lambda: return id(touch_x);
+  - platform: template
+    name: Touch Y
+    update_interval: 1s
+    lambda: return id(touch_y);
+
+binary_sensor:
+  - platform: template
+    name: Touch Pressed
+    lambda: return id(touch_pressed);
+
+# Software bus telemetry, published through the same encrypted API.

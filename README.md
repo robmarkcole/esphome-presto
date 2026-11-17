@@ -2,7 +2,7 @@
 
 A proof-of-concept project for turning the [Pimoroni Presto](https://github.com/pimoroni/presto) into a Home Assistant touchscreen using ESPHome and its native API.
 
-**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Touch, PSRAM and OTA remain unvalidated or unimplemented.
+**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Single-finger touch mapping and down/move/up events are also hardware-tested with display/networking active. PSRAM and OTA remain unvalidated or unimplemented.
 
 Start with [baseline build and recovery instructions](docs/baseline.md) and
 [recorded hardware results](docs/hardware-results.md). The normal configuration
@@ -19,6 +19,10 @@ For simultaneous display and networking, use `presto-combined.yaml`. See the
 [combined guide](docs/combined.md), [resource map](docs/combined-resource-map.md)
 and [measured results](docs/combined-results.md). It retains the baseline device
 identity and existing Home Assistant pairing.
+
+For touch bring-up, use `presto-touch.yaml` and read the [touch guide](docs/touch.md)
+and [recorded touch results](docs/touch-results.md). The diagnostic targets do not
+control Home Assistant devices.
 
 ## Feasibility
 
@@ -75,6 +79,8 @@ Implemented as `presto-combined.yaml`; see [measured results](docs/combined-resu
 
 ### 4. Add touch, then a minimal UI
 
+Touch diagnostics are implemented as `presto-touch.yaml`; see [measured results](docs/touch-results.md). Touch-driven Home Assistant controls and LVGL remain future work.
+
 - Confirm the actual touch controller, I²C address, pins, interrupt/reset behavior, and coordinate transforms from vendor sources and hardware. Evaluate an existing ESPHome driver only after checking those details.
 - The Zephyr project reports FT6236 touch clock-stretching problems with hardware I²C and uses software I²C. Treat that as a specific integration risk to reproduce, not proof that ESPHome has the same fault or that a stock driver will work.
 - **Pass condition:** reliable down/move/up events at the corners and center, correct mapping to the 240×240 logical display, and no stuck bus during display/network load.
@@ -113,7 +119,7 @@ For each tested milestone, record:
 - exact build/flash steps, observed output, soak duration, reconnect/reboot results;
 - what passed, what failed, and what remains untested.
 
-**Current verification:** see [baseline results](docs/hardware-results.md) for Wi-Fi/native API tests and [display results](docs/display-results.md) for isolated SRAM scanout tests. See [combined results](docs/combined-results.md) for display/network coexistence, real Home Assistant imports and the one-hour soak. Touch, PSRAM and OTA have not been tested.
+**Current verification:** see [baseline results](docs/hardware-results.md) for Wi-Fi/native API tests and [display results](docs/display-results.md) for isolated SRAM scanout tests. See [combined results](docs/combined-results.md) for display/network coexistence, real Home Assistant imports and the one-hour soak. See [touch results](docs/touch-results.md) for single-finger coordinate/event tests and a ten-minute combined observation. PSRAM and OTA have not been tested.
 
 ## References
 

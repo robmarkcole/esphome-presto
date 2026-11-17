@@ -110,4 +110,40 @@ void PrestoDisplay::draw_home_assistant_state(const std::string &state, float el
   overlay_status_ = status;
   ++overlay_paints_;
 }
+// Diagnostic scene: five fixed targets, cached event text and independent animation.
+void PrestoDisplay::draw_touch_test(int x, int y, bool pressed, uint32_t downs, uint32_t moves, uint32_t ups) {
+  const Color white(255,255,255), black(0,0,0), green(0,255,0), magenta(255,0,255);
+  if (old_x_ < 0) {
+    fill(black);
+    text_(45,39,"TOUCH CORNERS AND CENTRE",white);
+    text_(45,53,"240X240 LOGICAL PIXELS",white);
+    rectangle(3,154,234,47,white);
+  } else {
+    filled_rectangle(old_x_,old_y_,12,12,black);
+  }
+  const int targets[][2] = {{16,16},{223,16},{120,120},{16,223},{223,223}};
+  for (const auto &target : targets) {
+    const bool hit = pressed && abs(x-target[0]) <= 20 && abs(y-target[1]) <= 20;
+    rectangle(target[0]-8,target[1]-8,17,17,hit ? magenta : green);
+    line(target[0]-4,target[1],target[0]+4,target[1],white);
+    line(target[0],target[1]-4,target[0],target[1]+4,white);
+  }
+  char value[40];
+  snprintf(value,sizeof(value),"%s X%03d Y%03d",pressed ? "DOWN" : "UP  ",x,y);
+  if (strcmp(value,touch_text_) != 0) {
+    opaque_text_(6,135,value,white,1,36);
+    snprintf(touch_text_,sizeof(touch_text_),"%s",value);
+  }
+  snprintf(value,sizeof(value),"D%u M%u U%u",static_cast<unsigned>(downs),static_cast<unsigned>(moves),static_cast<unsigned>(ups));
+  if (strcmp(value,touch_counts_) != 0) {
+    opaque_text_(6,204,value,white,1,36);
+    snprintf(touch_counts_,sizeof(touch_counts_),"%s",value);
+  }
+  snprintf(value,sizeof(value),"FRAME %06u",static_cast<unsigned>(renders_));
+  opaque_text_(6,145,value,white,1,24);
+  const unsigned tx = renders_*3 % 438;
+  old_x_ = 4 + (tx <= 219 ? tx : 438-tx);
+  old_y_ = 170;
+  filled_rectangle(old_x_,old_y_,12,12,magenta);
+}
 }  // namespace esphome::presto_display
