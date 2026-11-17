@@ -1,0 +1,20 @@
+{
+  "test": "hardware_bootsel_usb_recovery",
+  "physical_bootsel_entry_user_confirmed": true,
+  "ota_installed_A_bin_verified": true,
+  "verified_bin_bytes": 526904,
+  "factory_uf2_full_comparison_passed": false,
+  "difference_begins_at": "0x10080a38",
+  "difference_outside_ota_bin_and_loadable_flash_sections": true,
+  "uf2_trailing_padding_bytes": 200,
+  "preference_sector_readback_verified": true,
+  "preference_record_offset": 0,
+  "preference_record_magic": "0x50525331",
+  "preference_schema": 1,
+  "preference_counter": 5,
+  "preference_complement_valid": true,
+  "backend_xor_valid": true,
+  "usb_B_load_verified": true,
+  "usb_load_and_preference_readback_seconds": 9.625,
+  "passed": true
+}

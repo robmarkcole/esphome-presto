@@ -166,7 +166,7 @@ void PrestoDisplay::draw_control_screen(int state, int status, bool pressed, boo
   rectangle(24,108,192,68,ready ? white : grey);
   const char *label=status == 3 ? "WAITING" : !ready ? "UNAVAILABLE" : state == 1 ? "TURN OFF" : "TURN ON";
   text_(120-static_cast<int>(strlen(label))*6,134,label,white,2);
-  const char *statuses[]={"HA DISCONNECTED","TOUCH ERROR","WAITING FOR STATE","WAITING FOR HA","NO RESPONSE","CONNECTED"};
+  const char *statuses[]={"HA DISCONNECTED","TOUCH ERROR","WAITING FOR STATE","WAITING FOR HA","NO RESPONSE","CONNECTED","RELEASE TOUCH"};
   opaque_text_(12,194,statuses[status],status == 5 ? green : white,1,36);
   control_key_=key;
 }

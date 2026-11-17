@@ -1,0 +1,10 @@
+{
+  "source": "User physical checks in chat",
+  "hardware_bootsel_entry_report": "done",
+  "held_contact_report": "holding",
+  "final_cold_boot_and_touch_report": "all good",
+  "no_action_when_maintenance_contact_released": true,
+  "five_second_unplug_reconnect_confirmed": true,
+  "stable_readable_screen_after_recovery": true,
+  "two_real_ha_touch_actions_worked": true
+}

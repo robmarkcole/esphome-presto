@@ -1,0 +1,25 @@
+{
+  "audited_date": "2026-11-17",
+  "esphome": "2026.10.2",
+  "arduino_pico": "6.1.1",
+  "pico_sdk": "2.3.0",
+  "gcc": "16.1.0",
+  "platform_commit": "5d4561a05e3b212660ac6fdd3fbfb328d1988aa1",
+  "source_sha256": {
+    "esphome/components/rp2/preferences.cpp": "51a1b269680a94666547fc25ec72b87af89c2c6ada92611b94db3f838c4b838a",
+    "esphome/components/preferences/syncer.h": "7553778213140e12117acdfb8ef5f6f8c8d1b8438ce4c2ecc512259f2a6a5a8f",
+    "esphome/components/safe_mode/safe_mode.cpp": "161daaf3c98e61896ee6db7b544ebb609821a2d413bc17934daaf73e798c813c",
+    "esphome/components/api/api_server.cpp": "04493ab169d14da679ede65e526cf00606d94fbbb51bc78ec37e23b7d6be758f",
+    "esphome/components/wifi/wifi_component.cpp": "70e2d82299b3fb150a7d56e875a5a5a0658c59de2edc48caa50366f1ff428dd3",
+    "esphome/components/esphome/ota/ota_esphome.cpp": "a5dccac7a460f9f7e3ddd9be28ea836aa54cfb3ef5943f863962cffa20eb27b8",
+    "esphome/components/ota/ota_backend_arduino_rp2.cpp": "1b3f6edec9208f14cd918e618b85f43e007bba9120425df7c3dd9584b871ff1f",
+    "esphome/core/application.cpp": "c106a2ca1634b9acbb51b59ecb77e3a618ab4cf5eec29f515e030e565f02f702",
+    "arduino-pico/libraries/Updater/src/Updater.cpp": "ea67a96f4127eade6c02bd6094c56d1cd162d4de9cac49417b295eac603e732f",
+    "arduino-pico/libraries/LittleFS/src/LittleFS.cpp": "bfd4f1bd3d2e393d63af35b662a38118a5ff66cdee5d9ccad61e90b0cf6437d9",
+    "arduino-pico/libraries/PicoOTA/src/PicoOTA.h": "45aacd66dfe6c82586fb73af901f7ec6d64012c2140915ab5d337d8882897255",
+    "arduino-pico/ota/ota.c": "c91afaa451f07f6448b787c550295f1550c35dd7c9e795b30c888d0c188f6007",
+    "arduino-pico/cores/rp2040/RP2040Support.h": "df51670f33813a7c32c51591e339bba3ca7fb78b052a9bce704be55fc0236703",
+    "arduino-pico/cores/rp2040/main.cpp": "3e1d4de8d74cd207b42f02110f23db13bb79d2e6714bbbbc33dcaeaf42c7c066"
+  },
+  "excluded_writer_symbols_found": []
+}

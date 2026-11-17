@@ -1,0 +1,10 @@
+10fff000 A _EEPROM_start
+10fff000 A _FS_end
+10eff000 A _FS_start
+200002a6 T esphome::presto_display::PrestoDisplay::handle_line_()
+200001f8 T esphome::presto_display::PrestoDisplay::start_frame_()
+20000114 T esphome::presto_display::PrestoDisplay::drive_timing_()
+1003e400 t __flash_range_erase_veneer
+1003e368 t __flash_range_program_veneer
+200007c4 T flash_range_erase
+2000086e T flash_range_program

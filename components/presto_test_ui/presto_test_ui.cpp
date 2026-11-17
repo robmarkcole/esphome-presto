@@ -10,10 +10,18 @@ static unsigned contacts(const touchscreen::TouchPoints_t &points) {
   return count;
 }
 void PrestoTestUI::check_health_() {
-  model_.health(bus_->get_errors() == 0 && panel_->get_guards_ok() &&
+  model_.health(!maintenance_ && !release_required_ && panel_->is_scanning() && bus_->get_errors() == 0 && panel_->get_guards_ok() &&
                 panel_->get_pixel_stalls() == 0 && panel_->get_timing_stalls() == 0);
 }
+void PrestoTestUI::set_maintenance(bool active) {
+  maintenance_=active;
+  release_required_=true;
+  if (!active) maintenance_end_ms_=millis();
+  model_.health(false); // Cancel any armed contact before flash; never emit a command.
+}
 void PrestoTestUI::loop() {
+  if (!maintenance_ && release_required_ && millis()-maintenance_end_ms_ >= 100 && touch_->get_touches().empty())
+    release_required_=false;
   check_health_();
   const auto before=model_.timeouts;
   model_.tick(millis());
@@ -39,6 +47,7 @@ void PrestoTestUI::update(const touchscreen::TouchPoints_t &points) {
       model_.move(point.x,point.y,count);
 }
 void PrestoTestUI::release() {
+  if (!maintenance_) release_required_=false;
   check_health_();
   auto request=model_.up(millis());
   ESP_LOGI("presto_test_ui","UI_UP ms=%u requests=%u cancels=%u",millis(),model_.requests,model_.cancellations);
@@ -49,7 +58,7 @@ void PrestoTestUI::release() {
   }
 }
 void PrestoTestUI::draw() {
-  int status=!model_.connected ? 0 : !model_.healthy ? 1 : !model_.known ? 2 :
+  int status=(maintenance_ || release_required_) ? 6 : !model_.connected ? 0 : !model_.healthy ? 1 : !model_.known ? 2 :
              model_.pending ? 3 : model_.timed_out ? 4 : 5;
   panel_->draw_control_screen(model_.known ? (model_.state ? 1 : 0) : -1,status,model_.armed,model_.ready());
 }

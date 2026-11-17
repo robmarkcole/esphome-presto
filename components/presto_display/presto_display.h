@@ -15,6 +15,9 @@ class PrestoDisplay : public display::DisplayBuffer {
   float get_setup_priority() const override { return setup_priority::HARDWARE; }
   display::DisplayType get_display_type() override { return display::DisplayType::DISPLAY_TYPE_COLOR; }
   void fill(Color color) override;
+  bool pause_for_flash(const char *reason);
+  bool resume_after_flash();
+  bool is_scanning() const { return running_ && !flash_paused_; }
   void draw_test_pattern();
   void draw_control_screen(int state, int status, bool pressed, bool ready);
   void draw_touch_test(int x, int y, bool pressed, uint32_t downs, uint32_t moves, uint32_t ups);
@@ -59,6 +62,7 @@ class PrestoDisplay : public display::DisplayBuffer {
   int reload_dma_{-1};
   bool handlers_installed_{false};
   bool running_{false};
+  bool flash_paused_{false};
   uint16_t timing_row_{0};
   uint16_t timing_phase_{0};
   uint16_t display_row_{0};

@@ -2,7 +2,7 @@
 
 A proof-of-concept project for turning the [Pimoroni Presto](https://github.com/pimoroni/presto) into a Home Assistant touchscreen using ESPHome and its native API.
 
-**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Single-finger touch mapping and down/move/up events are also hardware-tested with display/networking active. A minimal touch control for a virtual HA test helper is also hardware-tested in both directions. PSRAM and OTA remain unvalidated or unimplemented.
+**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Single-finger touch mapping and down/move/up events are also hardware-tested with display/networking active. A minimal touch control for a virtual HA test helper is also hardware-tested in both directions. Guarded persistence, encrypted OTA and physical USB recovery are hardware-tested with deliberate display/touch maintenance pauses. PSRAM remains unimplemented.
 
 Start with [baseline build and recovery instructions](docs/baseline.md) and
 [recorded hardware results](docs/hardware-results.md). The normal configuration
@@ -28,6 +28,11 @@ For the minimal HA control, use `presto-ui.yaml` with the virtual Presto UI Test
 helper and scoped HA automation. See the [UI setup guide](docs/ui.md) and
 [recorded two-way results](docs/ui-results.md). Normal taps, holds, cancellation
 and HA-originated state updates were tested on the plugged-in Presto.
+
+For audited persistence and OTA, use `presto-maintenance.yaml` and read the
+[flash-write audit](docs/flash-audit.md), [maintenance procedure](docs/maintenance.md)
+and [recorded results](docs/maintenance-results.md). Writes pause display/touch;
+power-loss-atomic preferences and A/B rollback are not provided.
 
 ## Feasibility
 
@@ -93,6 +98,8 @@ Touch diagnostics are implemented as `presto-touch.yaml`; see [measured results]
 
 ### 5. Validate persistence, OTA and recovery
 
+Implemented for the scoped `presto-maintenance.yaml` configuration; see the [audit](docs/flash-audit.md) and [hardware results](docs/maintenance-results.md).
+
 - Audit flash-write and multicore-lockout behavior in the exact Arduino-Pico/Pico SDK combination before enabling unattended OTA or settings writes while scanout runs.
 - Test preferences writes, reboot, OTA, and interrupted-update recovery with a known-good USB recovery image available. Determine whether scanout must be safely suspended around flash operations and how it resumes.
 - **Pass condition:** repeatable successful updates and settings writes without hangs, plus a demonstrated recovery path. OTA support in the platform alone is not evidence that it is safe with this custom display driver.
@@ -124,7 +131,7 @@ For each tested milestone, record:
 - exact build/flash steps, observed output, soak duration, reconnect/reboot results;
 - what passed, what failed, and what remains untested.
 
-**Current verification:** see [baseline results](docs/hardware-results.md) for Wi-Fi/native API tests and [display results](docs/display-results.md) for isolated SRAM scanout tests. See [combined results](docs/combined-results.md) for display/network coexistence, real Home Assistant imports and the one-hour soak. See [touch results](docs/touch-results.md) for single-finger coordinate/event tests and a ten-minute combined observation. PSRAM and OTA have not been tested.
+**Current verification:** see [baseline results](docs/hardware-results.md) for Wi-Fi/native API tests and [display results](docs/display-results.md) for isolated SRAM scanout tests. See [combined results](docs/combined-results.md) for display/network coexistence, real Home Assistant imports and the one-hour soak. See [touch results](docs/touch-results.md) for single-finger coordinate/event tests and a ten-minute combined observation. See [maintenance results](docs/maintenance-results.md) for guarded persistence, encrypted OTA, staging interruption and physical USB recovery. PSRAM remains untested.
 
 ## References
 
