@@ -1,0 +1,12 @@
+{
+  "recorded_utc": "2026-11-17T13:24:36Z",
+  "source": "User physical observation reported in chat",
+  "post_hour_screen_stable": true,
+  "cold_boots_confirmed": 2,
+  "display_and_ha_recovered_after_both": true,
+  "visible_flicker": false,
+  "visible_corruption": false,
+  "user_report": "The screen is stable and everything returned correctly after both cold boots, with no flicker or corruption.",
+  "serial_capture_includes_cold_boots": false,
+  "limitation": "Exact boot times and recovery durations were not measured; the USB capture ended before the cold boots."
+}

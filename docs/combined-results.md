@@ -86,7 +86,7 @@ Machine-readable [summary](evidence/combined-hour-summary.json) and
 [API samples](evidence/combined-hour-api-samples.csv) preserve the full-hour
 measurements. The repeatable observer is `scripts/soak_combined.py`.
 
-## Serial cross-check and remaining physical check
+## Serial cross-check and cold-boot recovery
 
 The sanitized [USB log](evidence/combined-serial.log) and
 [analysis](evidence/combined-serial-summary.json) cover 4271.286 seconds of the
@@ -95,11 +95,27 @@ They show 56.831 Hz scanout and 9.998 Hz rendering, with guards intact and zero
 observed pixel/timing stalls. This longer serial span is separate from the
 precisely timed 3600.015-second API soak.
 
-The pre-hour physical check confirmed that the overlay flicker was resolved.
-**The final post-hour screen inspection and two combined-image USB cold boots
-are pending user action.** They have been requested but are not recorded as
-passes. Earlier baseline/display-only cold boots do not establish recovery for
-this combined image.
+The user confirmed the post-hour screen was stable and that everything returned
+correctly after **both USB cold boots**, without flicker or corruption. This
+confirms the requested physical screen/recovery checks for the combined image.
+The exact report is preserved in [visual/cold-boot evidence](evidence/combined-cold-boot-visual.json).
+
+These two cold boots are user-observed results. The USB capture ended before
+them, so the serial analysis still correctly contains one initial boot segment;
+it is not telemetry evidence of the two subsequent boots. A separate encrypted
+API observation after the user's report checks current HA imports, display
+progress, guards and stall counters without changing the firmware.
+
+That [post-cold-boot API check](evidence/combined-post-cold-boot-api.json) passed
+for **60.018 seconds**, from 13:24:33 to 13:25:33 UTC on 2026-11-17. Seven API
+probes succeeded (median 10.579 ms, maximum 16.233 ms); HA remained connected,
+source age was within the freshness threshold, and display/uptime counters
+advanced with zero guard failures, pixel/timing stalls or unexpected resets/
+disconnects. Replacing the observer connection took 0.355 seconds. No new HA
+elevation import arrived within this short window, which is shorter than the
+normal four-minute daytime cadence; the full-hour run established repeated
+fresh imports. This check verifies current operation after recovery, not the
+time taken by either cold boot.
 
 ## Limits
 
