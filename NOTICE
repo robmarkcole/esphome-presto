@@ -1,0 +1,9 @@
+variants/presto/{pins_arduino.h,common.h,init.cpp,digital.cpp} and
+boards/presto.json derive from Arduino-Pico 6.1.1:
+https://github.com/earlephilhower/arduino-pico/tree/6.1.1
+Copyright (c) 2022 Earle F. Philhower, III (where stated).
+The C++ sources retain their LGPL-2.1-or-later notices; see
+https://github.com/earlephilhower/arduino-pico/blob/6.1.1/LICENSE
+Local changes: RP2350B package, 48 GPIO/8 ADC inputs, default I2C on
+GP40/41, 16 MiB flash, and Presto board identity. PSRAM is disabled.
+The minimal baseline does not initialize display, touch or other peripherals.

@@ -1,0 +1,17 @@
+{
+  "device": "Presto Baseline",
+  "firmware": "2026.10.2 (2026-11-17 10:24:14 +0000)",
+  "api_connected": true,
+  "free_heap_bytes": 441272,
+  "loop_time_ms": 31,
+  "reset_reason": "Power-on reset",
+  "uptime_seconds": 14,
+  "wifi_signal_dbm": -73,
+  "cold_boot_reconnect_times_local": [
+    "10:30:51",
+    "10:31:31"
+  ],
+  "source": "Home Assistant device page and activity list, observed after user-reported two USB power cycles",
+  "recorded_utc": "2026-11-17T10:32:38.693736+00:00",
+  "home_assistant_core": "2026.11.2"
+}

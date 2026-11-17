@@ -1,0 +1,186 @@
+{
+  "started_utc": "2026-11-17T10:23:52.734791+00:00",
+  "sessions": [
+    {
+      "session": 0,
+      "name": "presto-baseline",
+      "esphome_version": "2026.10.2",
+      "model": "presto",
+      "entities": [
+        "API Connected",
+        "Free Heap",
+        "Loop Time",
+        "Reset Reason",
+        "Restart",
+        "Uptime",
+        "WiFi Signal"
+      ],
+      "states": [
+        {
+          "entity": "API Connected",
+          "value": true,
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "Free Heap",
+          "value": 439800.0,
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "Loop Time",
+          "value": 36.0,
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "Uptime",
+          "value": 13.651000022888184,
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "WiFi Signal",
+          "value": -75.0,
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "Reset Reason",
+          "value": "Power-on reset",
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "Free Heap",
+          "value": 438968.0,
+          "elapsed_s": 9.68
+        },
+        {
+          "entity": "Loop Time",
+          "value": 42.0,
+          "elapsed_s": 9.68
+        },
+        {
+          "entity": "Uptime",
+          "value": 23.6510009765625,
+          "elapsed_s": 9.84
+        },
+        {
+          "entity": "WiFi Signal",
+          "value": -75.0,
+          "elapsed_s": 9.84
+        },
+        {
+          "entity": "Free Heap",
+          "value": 438944.0,
+          "elapsed_s": 19.68
+        },
+        {
+          "entity": "Loop Time",
+          "value": 19.0,
+          "elapsed_s": 19.68
+        },
+        {
+          "entity": "Uptime",
+          "value": 33.6510009765625,
+          "elapsed_s": 19.83
+        },
+        {
+          "entity": "WiFi Signal",
+          "value": -75.0,
+          "elapsed_s": 19.83
+        },
+        {
+          "entity": "Free Heap",
+          "value": 438944.0,
+          "elapsed_s": 29.68
+        },
+        {
+          "entity": "Loop Time",
+          "value": 18.0,
+          "elapsed_s": 29.68
+        },
+        {
+          "entity": "Uptime",
+          "value": 43.6510009765625,
+          "elapsed_s": 29.84
+        },
+        {
+          "entity": "WiFi Signal",
+          "value": -75.0,
+          "elapsed_s": 29.84
+        }
+      ]
+    },
+    {
+      "session": 1,
+      "name": "presto-baseline",
+      "esphome_version": "2026.10.2",
+      "model": "presto",
+      "entities": [
+        "API Connected",
+        "Free Heap",
+        "Loop Time",
+        "Reset Reason",
+        "Restart",
+        "Uptime",
+        "WiFi Signal"
+      ],
+      "states": [
+        {
+          "entity": "API Connected",
+          "value": false,
+          "elapsed_s": 0.04
+        },
+        {
+          "entity": "Free Heap",
+          "value": 439376.0,
+          "elapsed_s": 0.04
+        },
+        {
+          "entity": "Loop Time",
+          "value": 24.0,
+          "elapsed_s": 0.04
+        },
+        {
+          "entity": "Uptime",
+          "value": 73.6510009765625,
+          "elapsed_s": 0.04
+        },
+        {
+          "entity": "WiFi Signal",
+          "value": -75.0,
+          "elapsed_s": 0.04
+        },
+        {
+          "entity": "Reset Reason",
+          "value": "Power-on reset",
+          "elapsed_s": 0.04
+        },
+        {
+          "entity": "API Connected",
+          "value": true,
+          "elapsed_s": 0.8
+        },
+        {
+          "entity": "Free Heap",
+          "value": 438936.0,
+          "elapsed_s": 4.5
+        },
+        {
+          "entity": "Loop Time",
+          "value": 36.0,
+          "elapsed_s": 4.5
+        },
+        {
+          "entity": "Uptime",
+          "value": 83.6510009765625,
+          "elapsed_s": 4.63
+        },
+        {
+          "entity": "WiFi Signal",
+          "value": -76.0,
+          "elapsed_s": 4.63
+        }
+      ]
+    }
+  ],
+  "finished_utc": "2026-11-17T10:25:18.893707+00:00",
+  "passed": true
+}

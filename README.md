@@ -1,8 +1,14 @@
 # ESPHome for Pimoroni Presto
 
-A proof-of-concept plan for turning the [Pimoroni Presto](https://github.com/pimoroni/presto) into a Home Assistant touchscreen using ESPHome and its native API.
+A proof-of-concept project for turning the [Pimoroni Presto](https://github.com/pimoroni/presto) into a Home Assistant touchscreen using ESPHome and its native API.
 
-**Status: research and planning only.** This repository does not yet contain an ESPHome component, working YAML configuration, or flashable firmware. Nothing here has been compiled or tested on a Presto. The milestones below are proposed acceptance tests, not completed work.
+**Status: minimal RP2350 Wi-Fi/native-API firmware built and hardware-tested on a Presto.** Display, touch, PSRAM and OTA remain unimplemented. The display architecture and later milestones below are plans, not completed work.
+
+Start with [baseline build and recovery instructions](docs/baseline.md) and
+[recorded hardware results](docs/hardware-results.md). The normal configuration
+is `presto-baseline.yaml`; `presto-wifi-test.yaml` is a separate test image that
+intentionally interrupts Wi-Fi. Keep `secrets.yaml` and all device backups out
+of Git.
 
 ## Feasibility
 
@@ -93,7 +99,7 @@ For each tested milestone, record:
 - exact build/flash steps, observed output, soak duration, reconnect/reboot results;
 - what passed, what failed, and what remains untested.
 
-**Current verification:** documentation and upstream source review only. No firmware builds, device flashes, hardware tests, or OTA tests have been performed for this repository.
+**Current verification:** see [hardware results](docs/hardware-results.md) for baseline firmware builds, verified USB flashing, Wi-Fi and native API tests. No display, touch, PSRAM or OTA tests have been performed.
 
 ## References
 
