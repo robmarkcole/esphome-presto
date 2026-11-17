@@ -16,6 +16,7 @@ class PrestoDisplay : public display::DisplayBuffer {
   display::DisplayType get_display_type() override { return display::DisplayType::DISPLAY_TYPE_COLOR; }
   void fill(Color color) override;
   void draw_test_pattern();
+  void draw_touch_test(int x, int y, bool pressed, uint32_t downs, uint32_t moves, uint32_t ups);
   void draw_home_assistant_state(const std::string &state, float elevation, bool connected, uint32_t age_ms);
   uint32_t get_frames() const { return frames_; }
   uint32_t get_renders() const { return renders_; }
@@ -72,6 +73,8 @@ class PrestoDisplay : public display::DisplayBuffer {
   int overlay_status_{-1};
   char overlay_state_[20] = {};
   char overlay_elevation_[24] = {};
+  char touch_text_[40] = {};
+  char touch_counts_[40] = {};
   int old_x_{-1};
   int old_y_{-1};
 };

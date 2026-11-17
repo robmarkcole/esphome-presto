@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-11-17T13:31:47.495606+00:00",
+  "passed": false,
+  "error_type": "RuntimeError",
+  "error": "Display FIFO stall observed",
+  "finished_utc": "2026-11-17T13:31:52.354107+00:00",
+  "samples": [],
+  "ha_elevation_changes": [
+    {
+      "utc": "2026-11-17T13:31:49.267625+00:00",
+      "elapsed_s": 1.772,
+      "elevation": 16.020000457763672
+    }
+  ],
+  "context": "Initial hardware-I2C startup preflight; rejected before physical touches. Vendor ID 0x11 read; first displayed scan had zero timing stalls, subsequent scan recorded one. Cause not established.",
+  "initial_recovery_message": "Recovery: failed, SDA is held low on the bus",
+  "hardware_i2c_sda_scl": [
+    30,
+    31
+  ],
+  "hardware_i2c_frequency_hz": 100000,
+  "hardware_i2c_timeout_ms": 5
+}

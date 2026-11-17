@@ -1,0 +1,51 @@
+{
+  "started_utc": "2026-11-17T13:34:44.974302+00:00",
+  "passed": true,
+  "test": "touch_display_network_observation",
+  "requested_seconds": 600,
+  "observer_reconnect": {
+    "elapsed_s": 300.652,
+    "seconds": 0.451,
+    "uptime_continuity": true
+  },
+  "observed_seconds": 600.01,
+  "api_rpc_count": 61,
+  "rpc_median_ms": 10.758,
+  "rpc_p95_ms": 38.644,
+  "rpc_max_ms": 151.742,
+  "free_heap_min": 319360.0,
+  "free_heap_max": 320024.0,
+  "max_loop_time_ms": 27.0,
+  "max_render_us": 23474.0,
+  "ha_imports_advanced": 2.0,
+  "unexpected_api_disconnects": 0,
+  "unexpected_device_reboots": 0,
+  "touch_counts_last": {
+    "Touch Downs": 49.0,
+    "Touch Moves": 451.0,
+    "Touch Ups": 49.0
+  },
+  "touch_bus_errors": 0.0,
+  "touch_bus_max_us": 2204.0,
+  "finished_utc": "2026-11-17T13:44:44.980626+00:00",
+  "ha_elevation_changes": [
+    {
+      "utc": "2026-11-17T13:37:51.225988+00:00",
+      "elapsed_s": 186.252,
+      "elevation": 15.460000038146973
+    },
+    {
+      "utc": "2026-11-17T13:39:45.841616+00:00",
+      "elapsed_s": 300.867,
+      "elevation": 15.460000038146973
+    },
+    {
+      "utc": "2026-11-17T13:41:51.130098+00:00",
+      "elapsed_s": 426.155,
+      "elevation": 15.170000076293945
+    }
+  ],
+  "api_sample_count": 61,
+  "device_uptime_first_s": 23.36199951171875,
+  "device_uptime_last_s": 623.3619995117188
+}

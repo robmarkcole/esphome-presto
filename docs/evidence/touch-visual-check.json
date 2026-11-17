@@ -1,0 +1,15 @@
+{
+  "source": "User physical observations in chat on 2026-11-17",
+  "reports": [
+    "all confirmed",
+    "confirmed"
+  ],
+  "coordinate_x_increases_rightwards": true,
+  "coordinate_y_increases_downwards": true,
+  "nearby_target_highlights": true,
+  "up_returns_on_release": true,
+  "home_assistant_text_stable": true,
+  "moving_square_stable": true,
+  "failed_or_stuck_touches_reported": false,
+  "qualification": "Local holds were stationary in the USB trace. MOVE coverage near each target is established by the captured continuous drag, not inferred from the physical confirmation."
+}

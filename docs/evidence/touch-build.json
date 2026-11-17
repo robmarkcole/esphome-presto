@@ -1,0 +1,28 @@
+{
+  "esphome": "2026.10.2",
+  "arduino_pico": "6.1.1",
+  "pico_sdk": "2.3.0",
+  "gcc": "16.1.0",
+  "firmware_sha256": "d9fdab70a6df147ab45568fe46392b8092171cb08e14a8e9e2ce938014760d19",
+  "static_ram_bytes": 83424,
+  "flash_bytes": 470392,
+  "framebuffer_bytes": 115200,
+  "guard_bytes": 32,
+  "touch_address": "0x48",
+  "vendor_id": "0x11",
+  "sda_gpio": 30,
+  "scl_gpio": 31,
+  "interrupt_gpio_used": false,
+  "poll_interval_ms": 20,
+  "bus": "software I2C; open drain; interrupts enabled",
+  "raw_range": [
+    0,
+    479
+  ],
+  "logical_range": [
+    0,
+    239
+  ],
+  "transform": "none",
+  "build_time": "2026-11-17 13:33:35 +0000"
+}
