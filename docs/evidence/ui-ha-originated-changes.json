@@ -1,0 +1,43 @@
+{
+  "sequence": [
+    "off",
+    "on",
+    "off"
+  ],
+  "ui_requests_before": 11,
+  "ui_acknowledgements_before": 11,
+  "changes": [
+    {
+      "expected_state": "off",
+      "native_api_event": {
+        "utc": "2026-11-17T14:08:09.611477+00:00",
+        "elapsed_s": 227.307,
+        "name": "UI Test State",
+        "value": "off"
+      }
+    },
+    {
+      "expected_state": "on",
+      "native_api_event": {
+        "utc": "2026-11-17T14:09:13.315601+00:00",
+        "elapsed_s": 291.011,
+        "name": "UI Test State",
+        "value": "on"
+      }
+    },
+    {
+      "expected_state": "off",
+      "native_api_event": {
+        "utc": "2026-11-17T14:09:51.017124+00:00",
+        "elapsed_s": 328.713,
+        "name": "UI Test State",
+        "value": "off"
+      }
+    }
+  ],
+  "ui_requests_after": 11,
+  "ui_acknowledgements_after": 11,
+  "passed": true,
+  "user_report": "yes all good",
+  "user_report_source": "User watched OFF -> ON -> OFF on the physical Presto without touching it; confirmed matching button labels and stable screen."
+}

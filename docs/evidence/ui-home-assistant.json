@@ -1,0 +1,15 @@
+{
+  "source": "Home Assistant browser trace",
+  "automation_id": "1794924299489",
+  "run_id": "b1bfce572041101bc459910dc409e15b",
+  "displayed_execution_time": "2026-11-17 14:07:15 Europe/London",
+  "state_trigger": "event.office_presto_baseline_ui_test_action",
+  "freshness_condition": "passed",
+  "turn_on_branch": "executed",
+  "input_boolean_turn_on_action": "executed",
+  "turn_off_branch": "not executed",
+  "automation_enabled_verified": true,
+  "helper_final_state": "off",
+  "helper_entity_id": "input_boolean.presto_ui_test",
+  "device_ha_service_permission_changed": false
+}

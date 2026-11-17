@@ -1,0 +1,78 @@
+# One virtual Home Assistant test helper; no physical devices are controlled.
+packages:
+  touch: !include presto-touch.yaml
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [presto_test_ui]
+
+presto_test_ui:
+  id: test_ui
+  display_id: panel
+  touchscreen_id: touch_panel
+  bus_id: touch_bus
+  on_request:
+    - lambda: |-
+        if (id(ha_client_count) > 0) id(ui_action).trigger(turn_on ? "turn_on" : "turn_off");
+
+event:
+  - platform: template
+    id: ui_action
+    name: UI Test Action
+    event_types: [turn_on, turn_off]
+
+display:
+  - id: !extend panel
+    lambda: |-
+      id(test_ui).set_connected(id(ha_client_count) > 0);
+      id(test_ui).draw();
+
+interval:
+  - interval: 20ms
+    then:
+      - lambda: id(test_ui).set_connected(id(ha_client_count) > 0);
+
+text_sensor:
+  - platform: homeassistant
+    id: ha_ui_test_state
+    name: UI Test State
+    entity_id: input_boolean.presto_ui_test
+    internal: false
+    entity_category: diagnostic
+    on_value:
+      - lambda: |-
+          id(test_ui).set_connected(id(ha_client_count) > 0);
+          id(test_ui).import_state(x);
+
+sensor:
+  - platform: template
+    name: UI Requests
+    update_interval: 1s
+    lambda: return id(test_ui).get_requests();
+  - platform: template
+    name: UI Acknowledgements
+    update_interval: 1s
+    lambda: return id(test_ui).get_acknowledgements();
+  - platform: template
+    name: UI Timeouts
+    update_interval: 1s
+    lambda: return id(test_ui).get_timeouts();
+  - platform: template
+    name: UI Cancellations
+    update_interval: 1s
+    lambda: return id(test_ui).get_cancellations();
+  - platform: template
+    name: UI Last Ack Time
+    unit_of_measurement: ms
+    update_interval: 1s
+    lambda: return id(test_ui).get_last_ack_ms();
+
+binary_sensor:
+  - platform: template
+    name: UI Ready
+    lambda: return id(test_ui).get_ready();
+  - platform: template
+    name: UI Pending
+    lambda: return id(test_ui).get_pending();
