@@ -2,7 +2,7 @@
 
 A proof-of-concept project for turning the [Pimoroni Presto](https://github.com/pimoroni/presto) into a Home Assistant touchscreen using ESPHome and its native API.
 
-**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Single-finger touch mapping and down/move/up events are also hardware-tested with display/networking active. A minimal touch control for a virtual HA test helper is also hardware-tested in both directions. Guarded persistence, encrypted OTA and physical USB recovery are hardware-tested with deliberate display/touch maintenance pauses. PSRAM is now detected and tested alongside the working SRAM display. Native 480×480 direct PSRAM DMA failed hardware testing and remains an explicitly rejected experiment; see [the investigation](docs/psram.md).
+**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Single-finger touch mapping and down/move/up events are also hardware-tested with display/networking active. A minimal touch control for a virtual HA test helper is also hardware-tested in both directions. A read-only Assist status screen and local touch navigation are also hardware-tested. Guarded persistence, encrypted OTA and physical USB recovery are hardware-tested with deliberate display/touch maintenance pauses. PSRAM is now detected and tested alongside the working SRAM display. Native 480×480 direct PSRAM DMA failed hardware testing and remains an explicitly rejected experiment; see [the investigation](docs/psram.md).
 
 Start with [baseline build and recovery instructions](docs/baseline.md) and
 [recorded hardware results](docs/hardware-results.md). The normal configuration
@@ -39,6 +39,11 @@ scanout, touch, Wi-Fi, the encrypted API and guarded maintenance. Read the
 [PSRAM/cache/flash audit and proposed 480×480 path](docs/psram.md) and
 [recorded results](docs/psram-results.md). `presto-480.yaml` reproduces a failed
 scanout experiment and is not an accepted operating configuration.
+
+For a read-only voice assistant companion screen, use `presto-voice.yaml` and
+read the [voice POC guide](docs/voice.md) and [hardware results](docs/voice-results.md).
+It shows a real HA Assist satellite's status and provides local touch navigation
+on the stable 240×240 SRAM display. The Presto does not process audio.
 
 ## Feasibility
 

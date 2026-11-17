@@ -2,13 +2,13 @@ import esphome.codegen as cg
 import esphome.config_validation as cv
 from esphome import automation
 from esphome.components import touchscreen
-from esphome.components.presto_display.display import PrestoDisplay
+from esphome.components.presto_display.display import PrestoDisplay, MaintenanceUI
 from esphome.components.presto_touch_bus import PrestoTouchBus
 from esphome.const import CONF_ID
 
 DEPENDENCIES = ['display', 'presto_touch_bus', 'touchscreen']
 ns = cg.esphome_ns.namespace('presto_test_ui')
-PrestoTestUI = ns.class_('PrestoTestUI', cg.Component)
+PrestoTestUI = ns.class_('PrestoTestUI', cg.Component, MaintenanceUI)
 CONFIG_SCHEMA = cv.Schema({
     cv.GenerateID(): cv.declare_id(PrestoTestUI),
     cv.Required('display_id'): cv.use_id(PrestoDisplay),

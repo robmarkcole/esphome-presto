@@ -1,0 +1,8 @@
+{
+  "navigation_user_report": "all good",
+  "initial_voice_user_report": "I've tried a few, not twenty. Everything seems to be working fine.",
+  "initial_real_sessions_from_serial": 6,
+  "twenty_requests_completed": false,
+  "final_firmware_cold_boot_request": "Unplug five seconds; reconnect until READY; one harmless real voice request; DETAILS and BACK; confirm stable screen and READY return.",
+  "final_firmware_cold_boot_user_report": "it all worked, done"
+}

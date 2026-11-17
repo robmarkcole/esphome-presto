@@ -1,0 +1,24 @@
+{
+  "entity_id": "assist_satellite.home_assistant_voice_09482b_assist_satellite",
+  "device": "Home Assistant Voice 09482b",
+  "area": "Office",
+  "initial_state": "idle",
+  "after_live_test_state": "idle",
+  "verification": "Authenticated Home Assistant entity more-info UI and visible activity history",
+  "six_recent_cycles_with_all_four_states_visible": true,
+  "first_cycle_local_times": {
+    "listening": "16:09:34",
+    "processing": "16:09:37",
+    "responding": "16:09:39",
+    "idle": "16:09:42"
+  },
+  "last_cycle_local_times": {
+    "listening": "16:10:38",
+    "processing": "16:10:40",
+    "responding": "16:10:40",
+    "idle": "16:10:42"
+  },
+  "local_date": "2026-11-17",
+  "timezone": "Europe/London",
+  "ha_settings_or_permissions_changed": false
+}

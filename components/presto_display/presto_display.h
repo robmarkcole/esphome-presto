@@ -12,6 +12,8 @@ class PrestoDisplay : public display::DisplayBuffer {
   void set_render_scale(int value) { render_scale_ = value; }
   int touch_divisor() const { return width_ / 240; }
   void draw_resolution_test();
+  void draw_voice_screen(int state, bool details, bool pressed, bool ready, bool ha_connected,
+                         bool wifi_connected, uint32_t uptime, uint32_t heap, uint32_t transitions);
   void dump_config() override;
   void update() override;
   void loop() override;
@@ -85,6 +87,8 @@ class PrestoDisplay : public display::DisplayBuffer {
   char touch_text_[40] = {};
   char touch_counts_[40] = {};
   int control_key_{-1};
+  int voice_page_{-1}, voice_state_{-1}, voice_button_{-1}, voice_phase_{-1};
+  uint32_t voice_second_{UINT32_MAX};
   int old_x_{-1};
   int old_y_{-1};
 };

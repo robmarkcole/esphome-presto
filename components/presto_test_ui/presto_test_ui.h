@@ -1,5 +1,6 @@
 #pragma once
 #include "gesture.h"
+#include "esphome/components/presto_display/maintenance_ui.h"
 #include "esphome/core/component.h"
 #include "esphome/core/automation.h"
 #include "esphome/components/touchscreen/touchscreen.h"
@@ -7,7 +8,7 @@
 #include "esphome/components/presto_touch_bus/presto_touch_bus.h"
 
 namespace esphome::presto_test_ui {
-class PrestoTestUI : public Component, public touchscreen::TouchListener {
+class PrestoTestUI : public Component, public touchscreen::TouchListener, public presto_display::MaintenanceUI {
  public:
   void set_display(presto_display::PrestoDisplay *panel) { panel_=panel; }
   void set_touchscreen(touchscreen::Touchscreen *touch) { touch_=touch; }
@@ -15,7 +16,7 @@ class PrestoTestUI : public Component, public touchscreen::TouchListener {
   Trigger<bool> *get_request_trigger() { return &request_trigger_; }
   void setup() override { touch_->register_listener(this); }
   void loop() override;
-  void set_maintenance(bool active);
+  void set_maintenance(bool active) override;
   void set_connected(bool connected) { model_.connection(connected); }
   void import_state(const std::string &state);
   void touch(touchscreen::TouchPoint point) override;

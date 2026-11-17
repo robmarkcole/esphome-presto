@@ -1,0 +1,824 @@
+{
+  "started_utc": "2026-11-17T16:02:30.344451+00:00",
+  "passed": true,
+  "test": "physical_voice_status_and_navigation",
+  "observed_seconds": 517.385,
+  "api_probes": 253,
+  "rpc_median_ms": 10.523,
+  "rpc_max_ms": 733.611,
+  "free_heap_min": 316696.0,
+  "live_states": [
+    "idle",
+    "listening",
+    "processing",
+    "responding"
+  ],
+  "listening_sessions": 6,
+  "navigation_count": 6.0,
+  "max_render_latency_us": 62345.0,
+  "finished_utc": "2026-11-17T16:11:07.729484+00:00",
+  "events": [
+    {
+      "utc": "2026-11-17T16:02:30.736686+00:00",
+      "elapsed_s": 0.392,
+      "name": "Home Assistant Connected",
+      "value": true
+    },
+    {
+      "utc": "2026-11-17T16:02:30.736876+00:00",
+      "elapsed_s": 0.392,
+      "name": "Voice Display State",
+      "value": "ready"
+    },
+    {
+      "utc": "2026-11-17T16:02:30.736886+00:00",
+      "elapsed_s": 0.392,
+      "name": "Voice Page",
+      "value": "status"
+    },
+    {
+      "utc": "2026-11-17T16:02:30.748884+00:00",
+      "elapsed_s": 0.404,
+      "name": "Voice Seen States",
+      "value": 0.0
+    },
+    {
+      "utc": "2026-11-17T16:02:30.754639+00:00",
+      "elapsed_s": 0.41,
+      "name": "Voice Navigations",
+      "value": 0.0
+    },
+    {
+      "utc": "2026-11-17T16:02:30.754663+00:00",
+      "elapsed_s": 0.41,
+      "name": "Voice Satellite State",
+      "value": "idle"
+    },
+    {
+      "utc": "2026-11-17T16:02:31.575431+00:00",
+      "elapsed_s": 1.231,
+      "name": "Voice Seen States",
+      "value": 1.0
+    },
+    {
+      "utc": "2026-11-17T16:08:02.605650+00:00",
+      "elapsed_s": 332.261,
+      "name": "Voice Page",
+      "value": "details"
+    },
+    {
+      "utc": "2026-11-17T16:08:03.542015+00:00",
+      "elapsed_s": 333.198,
+      "name": "Voice Navigations",
+      "value": 1.0
+    },
+    {
+      "utc": "2026-11-17T16:08:05.900926+00:00",
+      "elapsed_s": 335.557,
+      "name": "Voice Page",
+      "value": "status"
+    },
+    {
+      "utc": "2026-11-17T16:08:06.557242+00:00",
+      "elapsed_s": 336.213,
+      "name": "Voice Navigations",
+      "value": 2.0
+    },
+    {
+      "utc": "2026-11-17T16:08:15.304886+00:00",
+      "elapsed_s": 344.961,
+      "name": "Voice Page",
+      "value": "details"
+    },
+    {
+      "utc": "2026-11-17T16:08:15.538639+00:00",
+      "elapsed_s": 345.194,
+      "name": "Voice Navigations",
+      "value": 3.0
+    },
+    {
+      "utc": "2026-11-17T16:09:34.655163+00:00",
+      "elapsed_s": 424.311,
+      "name": "Voice Satellite State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:09:34.711002+00:00",
+      "elapsed_s": 424.367,
+      "name": "Voice Display State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:09:35.546871+00:00",
+      "elapsed_s": 425.203,
+      "name": "Voice Seen States",
+      "value": 3.0
+    },
+    {
+      "utc": "2026-11-17T16:09:37.082711+00:00",
+      "elapsed_s": 426.739,
+      "name": "Voice Satellite State",
+      "value": "processing"
+    },
+    {
+      "utc": "2026-11-17T16:09:37.118731+00:00",
+      "elapsed_s": 426.775,
+      "name": "Voice Display State",
+      "value": "thinking"
+    },
+    {
+      "utc": "2026-11-17T16:09:37.542758+00:00",
+      "elapsed_s": 427.199,
+      "name": "Voice Seen States",
+      "value": 7.0
+    },
+    {
+      "utc": "2026-11-17T16:09:39.391640+00:00",
+      "elapsed_s": 429.047,
+      "name": "Voice Satellite State",
+      "value": "responding"
+    },
+    {
+      "utc": "2026-11-17T16:09:39.419661+00:00",
+      "elapsed_s": 429.076,
+      "name": "Voice Display State",
+      "value": "speaking"
+    },
+    {
+      "utc": "2026-11-17T16:09:39.553073+00:00",
+      "elapsed_s": 429.209,
+      "name": "Voice Seen States",
+      "value": 15.0
+    },
+    {
+      "utc": "2026-11-17T16:09:42.563171+00:00",
+      "elapsed_s": 432.219,
+      "name": "Voice Satellite State",
+      "value": "idle"
+    },
+    {
+      "utc": "2026-11-17T16:09:42.629515+00:00",
+      "elapsed_s": 432.285,
+      "name": "Voice Display State",
+      "value": "ready"
+    },
+    {
+      "utc": "2026-11-17T16:09:43.226702+00:00",
+      "elapsed_s": 432.883,
+      "name": "Voice Page",
+      "value": "status"
+    },
+    {
+      "utc": "2026-11-17T16:09:43.551220+00:00",
+      "elapsed_s": 433.207,
+      "name": "Voice Navigations",
+      "value": 4.0
+    },
+    {
+      "utc": "2026-11-17T16:09:46.652782+00:00",
+      "elapsed_s": 436.309,
+      "name": "Voice Satellite State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:09:46.738986+00:00",
+      "elapsed_s": 436.395,
+      "name": "Voice Display State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:09:49.301233+00:00",
+      "elapsed_s": 438.957,
+      "name": "Voice Satellite State",
+      "value": "processing"
+    },
+    {
+      "utc": "2026-11-17T16:09:49.337238+00:00",
+      "elapsed_s": 438.993,
+      "name": "Voice Display State",
+      "value": "thinking"
+    },
+    {
+      "utc": "2026-11-17T16:09:49.449712+00:00",
+      "elapsed_s": 439.106,
+      "name": "Voice Satellite State",
+      "value": "responding"
+    },
+    {
+      "utc": "2026-11-17T16:09:49.539025+00:00",
+      "elapsed_s": 439.195,
+      "name": "Voice Display State",
+      "value": "speaking"
+    },
+    {
+      "utc": "2026-11-17T16:09:53.258846+00:00",
+      "elapsed_s": 442.915,
+      "name": "Voice Satellite State",
+      "value": "idle"
+    },
+    {
+      "utc": "2026-11-17T16:09:53.332701+00:00",
+      "elapsed_s": 442.989,
+      "name": "Voice Display State",
+      "value": "ready"
+    },
+    {
+      "utc": "2026-11-17T16:09:55.810886+00:00",
+      "elapsed_s": 445.467,
+      "name": "Voice Satellite State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:09:55.846904+00:00",
+      "elapsed_s": 445.503,
+      "name": "Voice Display State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:09:58.862734+00:00",
+      "elapsed_s": 448.519,
+      "name": "Voice Satellite State",
+      "value": "processing"
+    },
+    {
+      "utc": "2026-11-17T16:09:58.930535+00:00",
+      "elapsed_s": 448.586,
+      "name": "Voice Display State",
+      "value": "thinking"
+    },
+    {
+      "utc": "2026-11-17T16:09:58.962791+00:00",
+      "elapsed_s": 448.619,
+      "name": "Voice Satellite State",
+      "value": "responding"
+    },
+    {
+      "utc": "2026-11-17T16:09:59.030646+00:00",
+      "elapsed_s": 448.686,
+      "name": "Voice Display State",
+      "value": "speaking"
+    },
+    {
+      "utc": "2026-11-17T16:10:01.570246+00:00",
+      "elapsed_s": 451.226,
+      "name": "Voice Satellite State",
+      "value": "idle"
+    },
+    {
+      "utc": "2026-11-17T16:10:01.570303+00:00",
+      "elapsed_s": 451.226,
+      "name": "Voice Display State",
+      "value": "ready"
+    },
+    {
+      "utc": "2026-11-17T16:10:09.961026+00:00",
+      "elapsed_s": 459.617,
+      "name": "Voice Satellite State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:10:10.072682+00:00",
+      "elapsed_s": 459.728,
+      "name": "Voice Display State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:10:13.020752+00:00",
+      "elapsed_s": 462.677,
+      "name": "Voice Satellite State",
+      "value": "processing"
+    },
+    {
+      "utc": "2026-11-17T16:10:13.027180+00:00",
+      "elapsed_s": 462.683,
+      "name": "Voice Display State",
+      "value": "thinking"
+    },
+    {
+      "utc": "2026-11-17T16:10:13.076866+00:00",
+      "elapsed_s": 462.733,
+      "name": "Voice Satellite State",
+      "value": "responding"
+    },
+    {
+      "utc": "2026-11-17T16:10:13.126769+00:00",
+      "elapsed_s": 462.783,
+      "name": "Voice Display State",
+      "value": "speaking"
+    },
+    {
+      "utc": "2026-11-17T16:10:15.295035+00:00",
+      "elapsed_s": 464.951,
+      "name": "Voice Satellite State",
+      "value": "idle"
+    },
+    {
+      "utc": "2026-11-17T16:10:15.333144+00:00",
+      "elapsed_s": 464.989,
+      "name": "Voice Display State",
+      "value": "ready"
+    },
+    {
+      "utc": "2026-11-17T16:10:18.327111+00:00",
+      "elapsed_s": 467.983,
+      "name": "Voice Satellite State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:10:18.332890+00:00",
+      "elapsed_s": 467.989,
+      "name": "Voice Display State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:10:21.078704+00:00",
+      "elapsed_s": 470.735,
+      "name": "Voice Satellite State",
+      "value": "processing"
+    },
+    {
+      "utc": "2026-11-17T16:10:21.116642+00:00",
+      "elapsed_s": 470.772,
+      "name": "Voice Satellite State",
+      "value": "responding"
+    },
+    {
+      "utc": "2026-11-17T16:10:21.142878+00:00",
+      "elapsed_s": 470.799,
+      "name": "Voice Display State",
+      "value": "speaking"
+    },
+    {
+      "utc": "2026-11-17T16:10:24.080603+00:00",
+      "elapsed_s": 473.736,
+      "name": "Voice Satellite State",
+      "value": "idle"
+    },
+    {
+      "utc": "2026-11-17T16:10:24.128665+00:00",
+      "elapsed_s": 473.784,
+      "name": "Voice Display State",
+      "value": "ready"
+    },
+    {
+      "utc": "2026-11-17T16:10:24.636849+00:00",
+      "elapsed_s": 474.293,
+      "name": "Voice Page",
+      "value": "details"
+    },
+    {
+      "utc": "2026-11-17T16:10:25.557040+00:00",
+      "elapsed_s": 475.213,
+      "name": "Voice Navigations",
+      "value": 5.0
+    },
+    {
+      "utc": "2026-11-17T16:10:26.340772+00:00",
+      "elapsed_s": 475.997,
+      "name": "Voice Page",
+      "value": "status"
+    },
+    {
+      "utc": "2026-11-17T16:10:26.661081+00:00",
+      "elapsed_s": 476.317,
+      "name": "Voice Navigations",
+      "value": 6.0
+    },
+    {
+      "utc": "2026-11-17T16:10:38.550811+00:00",
+      "elapsed_s": 488.207,
+      "name": "Voice Satellite State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:10:38.550843+00:00",
+      "elapsed_s": 488.207,
+      "name": "Voice Display State",
+      "value": "listening"
+    },
+    {
+      "utc": "2026-11-17T16:10:40.439107+00:00",
+      "elapsed_s": 490.095,
+      "name": "Voice Satellite State",
+      "value": "processing"
+    },
+    {
+      "utc": "2026-11-17T16:10:40.457312+00:00",
+      "elapsed_s": 490.113,
+      "name": "Voice Display State",
+      "value": "thinking"
+    },
+    {
+      "utc": "2026-11-17T16:10:40.457402+00:00",
+      "elapsed_s": 490.113,
+      "name": "Voice Satellite State",
+      "value": "responding"
+    },
+    {
+      "utc": "2026-11-17T16:10:40.551185+00:00",
+      "elapsed_s": 490.207,
+      "name": "Voice Display State",
+      "value": "speaking"
+    },
+    {
+      "utc": "2026-11-17T16:10:42.927239+00:00",
+      "elapsed_s": 492.583,
+      "name": "Voice Satellite State",
+      "value": "idle"
+    },
+    {
+      "utc": "2026-11-17T16:10:42.953430+00:00",
+      "elapsed_s": 492.609,
+      "name": "Voice Display State",
+      "value": "ready"
+    }
+  ],
+  "snapshot_selection": "Full event list; every 30th snapshot plus final, maximum RPC latency and minimum heap. Full private JSON is hashed in manifest.",
+  "samples": [
+    {
+      "elapsed_s": 0.635,
+      "rpc_ms": 9.507,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 319864.0,
+      "Loop Time": 1213.0,
+      "Uptime": 2.9089999198913574,
+      "Display Frames": 46.0,
+      "Display Renders": 34.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 950.0,
+      "Touch Downs": 0.0,
+      "Touch Moves": 0.0,
+      "Touch Ups": 0.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 0.0,
+      "Voice State Changes": 0.0,
+      "Voice Display State": "ready",
+      "Voice Page": "status",
+      "Voice Seen States": 0.0,
+      "Voice Navigations": 0.0,
+      "Voice Max Render Latency": 0.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "idle"
+    },
+    {
+      "elapsed_s": 62.22,
+      "rpc_ms": 20.997,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316792.0,
+      "Loop Time": 24.0,
+      "Uptime": 62.909000396728516,
+      "Display Frames": 3455.0,
+      "Display Renders": 1233.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 2025.0,
+      "Touch Downs": 0.0,
+      "Touch Moves": 0.0,
+      "Touch Ups": 0.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 1.0,
+      "Voice State Changes": 1.0,
+      "Voice Display State": "ready",
+      "Voice Page": "status",
+      "Voice Seen States": 1.0,
+      "Voice Navigations": 0.0,
+      "Voice Max Render Latency": 34605.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "idle"
+    },
+    {
+      "elapsed_s": 123.689,
+      "rpc_ms": 6.817,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316792.0,
+      "Loop Time": 22.0,
+      "Uptime": 122.90899658203125,
+      "Display Frames": 7433.0,
+      "Display Renders": 2432.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 2185.0,
+      "Touch Downs": 0.0,
+      "Touch Moves": 0.0,
+      "Touch Ups": 0.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 1.0,
+      "Voice State Changes": 1.0,
+      "Voice Display State": "ready",
+      "Voice Page": "status",
+      "Voice Seen States": 1.0,
+      "Voice Navigations": 0.0,
+      "Voice Max Render Latency": 34605.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "idle"
+    },
+    {
+      "elapsed_s": 184.801,
+      "rpc_ms": 7.133,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316792.0,
+      "Loop Time": 26.0,
+      "Uptime": 182.90899658203125,
+      "Display Frames": 10843.0,
+      "Display Renders": 3632.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 2185.0,
+      "Touch Downs": 0.0,
+      "Touch Moves": 0.0,
+      "Touch Ups": 0.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 1.0,
+      "Voice State Changes": 1.0,
+      "Voice Display State": "ready",
+      "Voice Page": "status",
+      "Voice Seen States": 1.0,
+      "Voice Navigations": 0.0,
+      "Voice Max Render Latency": 34605.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "idle"
+    },
+    {
+      "elapsed_s": 245.813,
+      "rpc_ms": 17.358,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316792.0,
+      "Loop Time": 26.0,
+      "Uptime": 252.90899658203125,
+      "Display Frames": 14253.0,
+      "Display Renders": 5031.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 2185.0,
+      "Touch Downs": 0.0,
+      "Touch Moves": 0.0,
+      "Touch Ups": 0.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 1.0,
+      "Voice State Changes": 1.0,
+      "Voice Display State": "ready",
+      "Voice Page": "status",
+      "Voice Seen States": 1.0,
+      "Voice Navigations": 0.0,
+      "Voice Max Render Latency": 34605.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "idle"
+    },
+    {
+      "elapsed_s": 306.793,
+      "rpc_ms": 14.988,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316792.0,
+      "Loop Time": 21.0,
+      "Uptime": 312.90899658203125,
+      "Display Frames": 17663.0,
+      "Display Renders": 6231.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 2185.0,
+      "Touch Downs": 0.0,
+      "Touch Moves": 0.0,
+      "Touch Ups": 0.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 1.0,
+      "Voice State Changes": 1.0,
+      "Voice Display State": "ready",
+      "Voice Page": "status",
+      "Voice Seen States": 1.0,
+      "Voice Navigations": 0.0,
+      "Voice Max Render Latency": 34605.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "idle"
+    },
+    {
+      "elapsed_s": 359.589,
+      "rpc_ms": 7.212,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316696.0,
+      "Loop Time": 30.0,
+      "Uptime": 362.90899658203125,
+      "Display Frames": 20504.0,
+      "Display Renders": 7231.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 2185.0,
+      "Touch Downs": 5.0,
+      "Touch Moves": 17.0,
+      "Touch Ups": 4.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 1.0,
+      "Voice State Changes": 1.0,
+      "Voice Display State": "ready",
+      "Voice Page": "details",
+      "Voice Seen States": 1.0,
+      "Voice Navigations": 3.0,
+      "Voice Max Render Latency": 34605.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "idle"
+    },
+    {
+      "elapsed_s": 367.678,
+      "rpc_ms": 15.381,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316752.0,
+      "Loop Time": 31.0,
+      "Uptime": 372.90899658203125,
+      "Display Frames": 21073.0,
+      "Display Renders": 7430.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 2185.0,
+      "Touch Downs": 6.0,
+      "Touch Moves": 53.0,
+      "Touch Ups": 6.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 1.0,
+      "Voice State Changes": 1.0,
+      "Voice Display State": "ready",
+      "Voice Page": "details",
+      "Voice Seen States": 1.0,
+      "Voice Navigations": 3.0,
+      "Voice Max Render Latency": 34605.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "idle"
+    },
+    {
+      "elapsed_s": 428.974,
+      "rpc_ms": 29.515,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316744.0,
+      "Loop Time": 33.0,
+      "Uptime": 432.90899658203125,
+      "Display Frames": 24482.0,
+      "Display Renders": 8630.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 2185.0,
+      "Touch Downs": 6.0,
+      "Touch Moves": 53.0,
+      "Touch Ups": 6.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 3.0,
+      "Voice State Changes": 3.0,
+      "Voice Display State": "thinking",
+      "Voice Page": "details",
+      "Voice Seen States": 7.0,
+      "Voice Navigations": 3.0,
+      "Voice Max Render Latency": 36811.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "processing"
+    },
+    {
+      "elapsed_s": 482.845,
+      "rpc_ms": 733.611,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316744.0,
+      "Loop Time": 33.0,
+      "Uptime": 482.9110107421875,
+      "Display Frames": 27324.0,
+      "Display Renders": 9630.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 3426.0,
+      "Touch Downs": 9.0,
+      "Touch Moves": 53.0,
+      "Touch Ups": 9.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 21.0,
+      "Voice State Changes": 21.0,
+      "Voice Display State": "ready",
+      "Voice Page": "status",
+      "Voice Seen States": 15.0,
+      "Voice Navigations": 6.0,
+      "Voice Max Render Latency": 62345.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "idle"
+    },
+    {
+      "elapsed_s": 490.983,
+      "rpc_ms": 10.177,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316744.0,
+      "Loop Time": 24.0,
+      "Uptime": 492.9110107421875,
+      "Display Frames": 27892.0,
+      "Display Renders": 9830.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 3426.0,
+      "Touch Downs": 9.0,
+      "Touch Moves": 53.0,
+      "Touch Ups": 9.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 24.0,
+      "Voice State Changes": 24.0,
+      "Voice Display State": "speaking",
+      "Voice Page": "status",
+      "Voice Seen States": 15.0,
+      "Voice Navigations": 6.0,
+      "Voice Max Render Latency": 62345.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "responding"
+    },
+    {
+      "elapsed_s": 515.371,
+      "rpc_ms": 6.151,
+      "Home Assistant Connected": true,
+      "Display Guards": true,
+      "Touch Pressed": false,
+      "Flash Maintenance Active": false,
+      "Persistence Restored": true,
+      "Voice Navigation Ready": true,
+      "Free Heap": 316744.0,
+      "Loop Time": 24.0,
+      "Uptime": 522.9110107421875,
+      "Display Frames": 29597.0,
+      "Display Renders": 10429.0,
+      "Pixel Stall Windows": 0.0,
+      "Timing Stall Windows": 0.0,
+      "Touch Bus Errors": 0.0,
+      "Touch Bus Max Time": 3426.0,
+      "Touch Downs": 9.0,
+      "Touch Moves": 53.0,
+      "Touch Ups": 9.0,
+      "Persistence Value": 10.0,
+      "Voice Imports": 25.0,
+      "Voice State Changes": 25.0,
+      "Voice Display State": "ready",
+      "Voice Page": "status",
+      "Voice Seen States": 15.0,
+      "Voice Navigations": 6.0,
+      "Voice Max Render Latency": 62345.0,
+      "Maintenance Revision": "VOICE-1",
+      "Voice Satellite State": "idle"
+    }
+  ],
+  "require_live": true
+}

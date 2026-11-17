@@ -7,6 +7,7 @@ from esphome.const import CONF_ID, CONF_LAMBDA
 
 DEPENDENCIES = ['rp2']
 ns = cg.esphome_ns.namespace('presto_display')
+MaintenanceUI = ns.class_('MaintenanceUI')
 PrestoDisplay = ns.class_('PrestoDisplay', display.DisplayBuffer)
 
 CONFIG_SCHEMA = display.FULL_DISPLAY_SCHEMA.extend({

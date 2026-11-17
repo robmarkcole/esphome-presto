@@ -1,16 +1,15 @@
 import esphome.codegen as cg
 import esphome.config_validation as cv
 import esphome.final_validate as fv
-from esphome.components.presto_display.display import PrestoDisplay
-from esphome.components.presto_test_ui import PrestoTestUI
+from esphome.components.presto_display.display import PrestoDisplay, MaintenanceUI
 from esphome.const import CONF_ID
 
-DEPENDENCIES = ['rp2','display','presto_test_ui','preferences']
+DEPENDENCIES = ['rp2','display','preferences']
 ns=cg.esphome_ns.namespace('presto_flash_guard')
 PrestoFlashGuard=ns.class_('PrestoFlashGuard',cg.Component)
 CONFIG_SCHEMA=cv.Schema({cv.GenerateID():cv.declare_id(PrestoFlashGuard),
                         cv.Required('display_id'):cv.use_id(PrestoDisplay),
-                        cv.Required('ui_id'):cv.use_id(PrestoTestUI)}).extend(cv.COMPONENT_SCHEMA)
+                        cv.Required('ui_id'):cv.use_id(MaintenanceUI)}).extend(cv.COMPONENT_SCHEMA)
 
 def validate(config):
     full=fv.full_config.get()

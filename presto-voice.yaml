@@ -1,0 +1,82 @@
+# Read-only companion screen for one real HA Assist satellite. No PSRAM/audio.
+substitutions:
+  voice_entity: assist_satellite.home_assistant_voice_09482b_assist_satellite
+  maintenance_ui_id: voice_ui
+  maintenance_revision: VOICE-2
+packages:
+  touch: !include presto-touch.yaml
+  maintenance: !include packages/presto-maintenance-core.yaml
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [presto_voice_ui]
+
+presto_voice_ui:
+  id: voice_ui
+  display_id: panel
+  touchscreen_id: touch_panel
+  bus_id: touch_bus
+
+api:
+  batch_delay: 0ms
+  on_client_connected:
+    - lambda: |-
+        if (client_info.rfind("Home Assistant", 0) == 0) id(voice_ui).set_connected(true);
+  on_client_disconnected:
+    - lambda: |-
+        if (client_info.rfind("Home Assistant", 0) == 0) id(voice_ui).set_connected(false);
+
+display:
+  - id: !extend panel
+    update_interval: 50ms
+    lambda: id(voice_ui).draw();
+
+text_sensor:
+  - platform: homeassistant
+    id: voice_satellite_state
+    name: Voice Satellite State
+    entity_id: ${voice_entity}
+    internal: false
+    on_value:
+      - lambda: |-
+          id(voice_ui).set_connected(id(ha_client_count) > 0);
+          id(voice_ui).import_state(x);
+  - platform: template
+    name: Voice Display State
+    update_interval: 100ms
+    lambda: return {id(voice_ui).get_display_state()};
+  - platform: template
+    name: Voice Page
+    update_interval: 100ms
+    lambda: |-
+      return {id(voice_ui).get_details() ? "details" : "status"};
+
+sensor:
+  - platform: template
+    name: Voice Imports
+    update_interval: 1s
+    lambda: return id(voice_ui).get_imports();
+  - platform: template
+    name: Voice State Changes
+    update_interval: 1s
+    lambda: return id(voice_ui).get_transitions();
+  - platform: template
+    name: Voice Seen States
+    update_interval: 1s
+    lambda: return id(voice_ui).get_seen_mask();
+  - platform: template
+    name: Voice Navigations
+    update_interval: 1s
+    lambda: return id(voice_ui).get_navigation_count();
+  - platform: template
+    name: Voice Max Render Latency
+    unit_of_measurement: us
+    update_interval: 1s
+    lambda: return id(voice_ui).get_max_render_latency_us();
+
+binary_sensor:
+  - platform: template
+    name: Voice Navigation Ready
+    lambda: return id(voice_ui).get_ready();
