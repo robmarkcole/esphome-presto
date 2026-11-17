@@ -1,0 +1,21 @@
+# Test image only: deliberately interrupts Wi-Fi once after every boot.
+# Flash presto-baseline.yaml after collecting reconnect evidence.
+packages:
+  baseline: !include presto-baseline.yaml
+
+logger:
+  level: VERBOSE
+
+esphome:
+  on_boot:
+    priority: -100
+    then:
+      - delay: 10s
+      - lambda: |-
+          ESP_LOGI("presto_test", "CYW43 initialized: %d; link: %d", cyw43_is_initialized(&cyw43_state), cyw43_wifi_link_status(&cyw43_state, CYW43_ITF_STA));
+      - delay: 35s
+      - logger.log: "BASELINE_TEST: disabling Wi-Fi for 5 seconds"
+      - wifi.disable:
+      - delay: 5s
+      - wifi.enable:
+      - logger.log: "BASELINE_TEST: Wi-Fi enabled; waiting for reconnect"

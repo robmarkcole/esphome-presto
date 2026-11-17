@@ -1,0 +1,147 @@
+{
+  "started_utc": "2026-11-17T10:32:08.649824+00:00",
+  "sessions": [
+    {
+      "session": 0,
+      "name": "presto-baseline",
+      "esphome_version": "2026.10.2",
+      "model": "presto",
+      "entities": [
+        "API Connected",
+        "Free Heap",
+        "Loop Time",
+        "Reset Reason",
+        "Restart",
+        "Uptime",
+        "WiFi Signal"
+      ],
+      "states": [
+        {
+          "entity": "API Connected",
+          "value": true,
+          "elapsed_s": 0.02
+        },
+        {
+          "entity": "Free Heap",
+          "value": 441256.0,
+          "elapsed_s": 0.02
+        },
+        {
+          "entity": "Loop Time",
+          "value": 17.0,
+          "elapsed_s": 0.02
+        },
+        {
+          "entity": "Uptime",
+          "value": 20.753999710083008,
+          "elapsed_s": 0.02
+        },
+        {
+          "entity": "WiFi Signal",
+          "value": -73.0,
+          "elapsed_s": 0.02
+        },
+        {
+          "entity": "Reset Reason",
+          "value": "Power-on reset",
+          "elapsed_s": 0.02
+        },
+        {
+          "entity": "Uptime",
+          "value": 30.753999710083008,
+          "elapsed_s": 3.95
+        },
+        {
+          "entity": "Free Heap",
+          "value": 440816.0,
+          "elapsed_s": 5.17
+        },
+        {
+          "entity": "Loop Time",
+          "value": 23.0,
+          "elapsed_s": 5.17
+        },
+        {
+          "entity": "WiFi Signal",
+          "value": -72.0,
+          "elapsed_s": 6.25
+        }
+      ]
+    },
+    {
+      "session": 1,
+      "name": "presto-baseline",
+      "esphome_version": "2026.10.2",
+      "model": "presto",
+      "entities": [
+        "API Connected",
+        "Free Heap",
+        "Loop Time",
+        "Reset Reason",
+        "Restart",
+        "Uptime",
+        "WiFi Signal"
+      ],
+      "states": [
+        {
+          "entity": "API Connected",
+          "value": true,
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "Free Heap",
+          "value": 440816.0,
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "Loop Time",
+          "value": 23.0,
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "Uptime",
+          "value": 30.753999710083008,
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "WiFi Signal",
+          "value": -72.0,
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "Reset Reason",
+          "value": "Power-on reset",
+          "elapsed_s": 0.03
+        },
+        {
+          "entity": "Uptime",
+          "value": 40.75400161743164,
+          "elapsed_s": 1.78
+        },
+        {
+          "entity": "Free Heap",
+          "value": 440816.0,
+          "elapsed_s": 3.01
+        },
+        {
+          "entity": "Loop Time",
+          "value": 31.0,
+          "elapsed_s": 3.01
+        },
+        {
+          "entity": "WiFi Signal",
+          "value": -73.0,
+          "elapsed_s": 4.09
+        },
+        {
+          "entity": "Uptime",
+          "value": 50.75400161743164,
+          "elapsed_s": 11.77
+        }
+      ],
+      "uptime_continuity_verified": true
+    }
+  ],
+  "finished_utc": "2026-11-17T10:32:33.287632+00:00",
+  "passed": true
+}

@@ -1,0 +1,143 @@
+# Keeps the already-paired native API identity/key from the baseline.
+packages:
+  baseline: !include presto-baseline.yaml
+
+preferences:
+  flash_write_interval: never
+
+globals:
+  - id: ha_last_update_ms
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: ha_import_count
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: ha_client_count
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+
+api:
+  on_client_connected:
+    - lambda: |-
+        if (client_info.rfind("Home Assistant", 0) == 0) id(ha_client_count) += 1;
+  on_client_disconnected:
+    - lambda: |-
+        if (client_info.rfind("Home Assistant", 0) == 0 && id(ha_client_count)) id(ha_client_count) -= 1;
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [presto_display]
+
+display:
+  - platform: presto_display
+    id: panel
+    auto_clear_enabled: false
+    update_interval: 100ms
+    lambda: |-
+      id(panel).draw_test_pattern();
+      id(panel).draw_home_assistant_state(
+        id(ha_sun_state).state, id(ha_sun_elevation).state,
+        id(ha_client_count) > 0,
+        id(ha_last_update_ms) ? millis() - id(ha_last_update_ms) : UINT32_MAX);
+
+text_sensor:
+  - platform: homeassistant
+    id: ha_sun_state
+    name: Home Assistant Sun State
+    entity_id: sun.sun
+    internal: false
+    entity_category: diagnostic
+    on_value:
+      then:
+        - logger.log:
+            format: "HA_IMPORT state=%s"
+            args: ['x.c_str()']
+
+sensor:
+  - platform: homeassistant
+    id: ha_sun_elevation
+    name: Home Assistant Sun Elevation
+    entity_id: sun.sun
+    attribute: elevation
+    internal: false
+    entity_category: diagnostic
+    unit_of_measurement: '°'
+    accuracy_decimals: 2
+    on_value:
+      then:
+        - lambda: |-
+            id(ha_last_update_ms) = millis();
+            id(ha_import_count) += 1;
+        - logger.log:
+            format: "HA_IMPORT elevation=%.2f"
+            args: ['x']
+  - platform: template
+    name: Home Assistant Import Count
+    entity_category: diagnostic
+    update_interval: 10s
+    lambda: return id(ha_import_count);
+  - platform: template
+    name: Home Assistant State Age
+    entity_category: diagnostic
+    unit_of_measurement: s
+    accuracy_decimals: 1
+    update_interval: 10s
+    lambda: |-
+      return id(ha_last_update_ms) ? (millis() - id(ha_last_update_ms)) / 1000.0f : NAN;
+  - platform: template
+    name: Display Frames
+    entity_category: diagnostic
+    update_interval: 10s
+    lambda: return id(panel).get_frames();
+  - platform: template
+    name: Display Renders
+    entity_category: diagnostic
+    update_interval: 10s
+    lambda: return id(panel).get_renders();
+  - platform: template
+    name: Overlay Paints
+    entity_category: diagnostic
+    update_interval: 10s
+    lambda: return id(panel).get_overlay_paints();
+  - platform: template
+    name: Pixel Stall Windows
+    entity_category: diagnostic
+    update_interval: 10s
+    lambda: return id(panel).get_pixel_stalls();
+  - platform: template
+    name: Timing Stall Windows
+    entity_category: diagnostic
+    update_interval: 10s
+    lambda: return id(panel).get_timing_stalls();
+  - platform: template
+    name: Max Render Time
+    entity_category: diagnostic
+    unit_of_measurement: us
+    update_interval: 10s
+    lambda: return id(panel).get_max_render_us();
+
+binary_sensor:
+  - platform: template
+    name: Home Assistant Connected
+    entity_category: diagnostic
+    lambda: return id(ha_client_count) > 0;
+  - platform: template
+    name: Display Guards
+    entity_category: diagnostic
+    lambda: return id(panel).get_guards_ok();
+
+button:
+  - platform: template
+    name: Reconnect WiFi
+    entity_category: diagnostic
+    on_press:
+      - logger.log: "COMBINED_TEST: Wi-Fi off for 5 seconds"
+      - wifi.disable:
+      - delay: 5s
+      - wifi.enable:
+      - logger.log: "COMBINED_TEST: Wi-Fi enabled"

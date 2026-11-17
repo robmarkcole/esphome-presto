@@ -1,12 +1,28 @@
 # ESPHome for Pimoroni Presto
 
-A proof-of-concept plan for turning the [Pimoroni Presto](https://github.com/pimoroni/presto) into a Home Assistant touchscreen using ESPHome and its native API.
+A proof-of-concept project for turning the [Pimoroni Presto](https://github.com/pimoroni/presto) into a Home Assistant touchscreen using ESPHome and its native API.
 
-**Status: research and planning only.** This repository does not yet contain an ESPHome component, working YAML configuration, or flashable firmware. Nothing here has been compiled or tested on a Presto. The milestones below are proposed acceptance tests, not completed work.
+**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Touch, PSRAM and OTA remain unvalidated or unimplemented.
+
+Start with [baseline build and recovery instructions](docs/baseline.md) and
+[recorded hardware results](docs/hardware-results.md). The normal configuration
+is `presto-baseline.yaml`; `presto-wifi-test.yaml` is a separate test image that
+intentionally interrupts Wi-Fi. Keep `secrets.yaml` and all device backups out
+of Git.
+
+For the isolated display milestone, use `presto-display.yaml` and read the
+[display instructions](docs/display.md), [resource map](docs/display-resource-map.md)
+and [display results](docs/display-results.md). This image intentionally has no
+Wi-Fi/native API and shows labelled colour bars, text and a moving square.
+
+For simultaneous display and networking, use `presto-combined.yaml`. See the
+[combined guide](docs/combined.md), [resource map](docs/combined-resource-map.md)
+and [measured results](docs/combined-results.md). It retains the baseline device
+identity and existing Home Assistant pairing.
 
 ## Feasibility
 
-The practical route is an RP2350-specific external display component, initially backed by a small SRAM framebuffer. This is not simply a matter of choosing an existing ST7701 display in YAML.
+The display bring-up uses an RP2350-specific external display component backed by a small SRAM framebuffer. This requires a dedicated PIO/DMA backend, rather than selecting an existing SPI ST7701 component in YAML.
 
 - **Platform and networking:** ESPHome's RP2 platform supports the RP2350 family and CYW43-equipped Wi-Fi boards through Arduino-Pico. That provides a starting point, not proof that Presto's board definition, pin assignments, flash layout, or radio work unchanged. Validate those first.
 - **Display:** Presto has a 480×480 ST7701 panel driven by a parallel RGB pixel stream, with a separate command interface. Pimoroni's driver generates scanout using PIO, DMA, and interrupts. An SPI-only ST7701 driver is not a substitute.
@@ -42,11 +58,15 @@ Before implementation, record a resource map covering GPIOs (including RP2350B p
 
 ### 2. Bring up display scanout in isolation
 
+Implemented as `presto-display.yaml`; see [measured results](docs/display-results.md).
+
 - Adapt the vendor ST7701 initialization and PIO/DMA scanout to the pinned framework. Confirm timings, pixel format, command pins, backlight control, and generated PIO headers.
 - Use a 240×240 RGB565 SRAM framebuffer with pixel/line doubling. Keep the physical 480×480 panel timings intact. Start without Wi-Fi to isolate display failures.
 - **Pass condition:** stable colour bars, text, and a moving shape; correct colour order/orientation; no unexplained corruption or watchdog resets. Document any single-buffer tearing separately from scanout underruns.
 
 ### 3. Combine display, Wi-Fi and Home Assistant
+
+Implemented as `presto-combined.yaml`; see [measured results](docs/combined-results.md).
 
 - Run the same display backend with the stage-1 API baseline. Render one Home Assistant state and update it without blocking ESPHome's main loop.
 - Measure SRAM headroom, loop latency, display update rate, and API responsiveness under simultaneous redraw and Wi-Fi activity. Exercise network reconnection and repeated API updates.
@@ -93,7 +113,7 @@ For each tested milestone, record:
 - exact build/flash steps, observed output, soak duration, reconnect/reboot results;
 - what passed, what failed, and what remains untested.
 
-**Current verification:** documentation and upstream source review only. No firmware builds, device flashes, hardware tests, or OTA tests have been performed for this repository.
+**Current verification:** see [baseline results](docs/hardware-results.md) for Wi-Fi/native API tests and [display results](docs/display-results.md) for isolated SRAM scanout tests. See [combined results](docs/combined-results.md) for display/network coexistence, real Home Assistant imports and the one-hour soak. Touch, PSRAM and OTA have not been tested.
 
 ## References
 

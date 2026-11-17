@@ -1,0 +1,12 @@
+{
+  "source": "User observation of physical panel; no camera measurement",
+  "initial_check": "All correct and stable",
+  "after_usb_power_cycle": "Yes, all correct after reboot",
+  "colour_bars": "white, yellow, cyan, green, magenta, red, blue, black; reported correct",
+  "text": "PRESTO 240X240 / SRAM RGB565; reported readable",
+  "orientation": "reported correct",
+  "square": "reported moving",
+  "frame_counter": "reported advancing",
+  "flicker_corruption_or_tearing": "none reported",
+  "scope": "Drawing/timing code was unchanged by the final failure-path IRQ cleanup guard."
+}

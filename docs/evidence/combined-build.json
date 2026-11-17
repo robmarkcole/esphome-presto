@@ -1,0 +1,15 @@
+{
+  "firmware_sha256": "adc8e860bed71c606dc8ffb04dfee26f0e5f226a0fea6797ed87c87bcf0104c5",
+  "esphome": "2026.10.2",
+  "arduino_pico": "6.1.1",
+  "pico_sdk": "2.3.0",
+  "gcc": "16.1.0",
+  "static_ram_bytes": 82400,
+  "flash_bytes": 459556,
+  "framebuffer_bytes": 115200,
+  "guard_bytes": 32,
+  "home_assistant_client_info": "Home Assistant 2026.11.1",
+  "initial_ha_state": "above_horizon",
+  "initial_ha_elevation": 19.49,
+  "visual_check": "User confirmed flicker resolved after cached, opaque overlay update"
+}
