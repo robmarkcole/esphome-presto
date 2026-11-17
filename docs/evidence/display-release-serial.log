@@ -1,0 +1,25 @@
+MONITOR: opened USB serial
+[I][presto_display:262]: SCAN uptime_ms=5399 frames=286 renders=51 fps=57.15 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395920 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=10406 frames=571 renders=101 fps=56.92 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=15410 frames=855 renders=151 fps=56.75 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=20415 frames=1140 renders=201 fps=56.94 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=25419 frames=1424 renders=251 fps=56.75 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=30424 frames=1708 renders=301 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=35426 frames=1993 renders=351 fps=56.98 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=40431 frames=2277 renders=401 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=45435 frames=2561 renders=451 fps=56.75 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=50440 frames=2846 renders=501 fps=56.94 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=55446 frames=3130 renders=551 fps=56.73 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=60451 frames=3415 renders=601 fps=56.94 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=65456 frames=3699 renders=651 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=70460 frames=3984 renders=701 fps=56.95 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=75468 frames=4268 renders=751 fps=56.71 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=80472 frames=4553 renders=801 fps=56.95 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=85477 frames=4837 renders=851 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=90483 frames=5122 renders=901 fps=56.93 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=95488 frames=5406 renders=951 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=100493 frames=5690 renders=1001 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=105499 frames=5975 renders=1051 fps=56.93 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=110501 frames=6259 renders=1101 fps=56.78 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=115505 frames=6544 renders=1152 fps=56.95 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1
+[I][presto_display:262]: SCAN uptime_ms=120512 frames=6828 renders=1202 fps=56.72 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=395712 max_render_us=13811 fb=0x200032f8 sm=0/1 dma=0/1

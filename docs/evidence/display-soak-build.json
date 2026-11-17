@@ -1,0 +1,8 @@
+{
+  "firmware_uf2_sha256": "e2678dc05bb47e67b135b6117538d8dd14eb4baa95157faad7a9955943b5f2a7",
+  "config": "presto-display.yaml",
+  "framebuffer_bytes": 115200,
+  "guard_bytes": 32,
+  "static_ram_bytes": 12472,
+  "flash_bytes": 74228
+}

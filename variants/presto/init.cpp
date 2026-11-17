@@ -21,5 +21,8 @@
 #include <cyw43_wrappers.h>
 
 extern "C" void initVariant() {
+    // Display isolation image deliberately leaves the radio uninitialized.
+#ifndef PRESTO_SKIP_WIFI_INIT
     init_cyw43_wifi();
+#endif
 }

@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "expected_boot_segments": 2,
+  "serial_disconnects": 1,
+  "boot_segments": [
+    {
+      "samples": 68,
+      "first_uptime_ms": 5400,
+      "last_uptime_ms": 340710,
+      "observed_seconds": 335.31,
+      "scan_frames_advanced": 19056,
+      "render_frames_advanced": 3352,
+      "scan_rate_hz": 56.831,
+      "render_rate_hz": 9.997,
+      "minimum_free_heap_bytes": 395712,
+      "maximum_free_heap_bytes": 395920,
+      "maximum_render_wall_time_us": 13790,
+      "all_guards_ok": true,
+      "pixel_stall_windows": 0,
+      "timing_stall_windows": 0,
+      "framebuffer_addresses": [
+        "0x200032f8"
+      ],
+      "pio": 1,
+      "timing_sm": 0,
+      "pixel_sm": 1,
+      "pixel_dma": 0,
+      "reload_dma": 1
+    },
+    {
+      "samples": 24,
+      "first_uptime_ms": 5366,
+      "last_uptime_ms": 120475,
+      "observed_seconds": 115.109,
+      "scan_frames_advanced": 6542,
+      "render_frames_advanced": 1151,
+      "scan_rate_hz": 56.833,
+      "render_rate_hz": 9.999,
+      "minimum_free_heap_bytes": 395712,
+      "maximum_free_heap_bytes": 395920,
+      "maximum_render_wall_time_us": 13783,
+      "all_guards_ok": true,
+      "pixel_stall_windows": 0,
+      "timing_stall_windows": 0,
+      "framebuffer_addresses": [
+        "0x200032f8"
+      ],
+      "pio": 1,
+      "timing_sm": 0,
+      "pixel_sm": 1,
+      "pixel_dma": 0,
+      "reload_dma": 1
+    }
+  ]
+}

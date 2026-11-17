@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-11-17T10:58:33.539853+00:00",
+  "firmware_uf2_sha256": "221fdc963fec3a9cec78a5605e51a821887c45fae8fd5e767448452875867a97",
+  "config": "presto-display.yaml",
+  "esphome": "2026.10.2",
+  "arduino_pico": "6.1.1",
+  "pico_sdk": "2.3.0",
+  "gcc": "16.1.0",
+  "platform_commit": "5d4561a05e3b212660ac6fdd3fbfb328d1988aa1",
+  "vendor_driver_commit": "b96a8cbe3ff0b22213141e3d3810e8217a288b89",
+  "framebuffer_bytes": 115200,
+  "guard_bytes": 32,
+  "static_ram_bytes": 12472,
+  "flash_bytes": 74228,
+  "wifi_enabled": false,
+  "psram_enabled": false,
+  "application_cores": 1,
+  "system_clock_hz": 150000000,
+  "pio_clock_hz": 30000000,
+  "pixel_clock_hz": 15000000
+}

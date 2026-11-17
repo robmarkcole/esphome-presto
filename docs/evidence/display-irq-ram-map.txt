@@ -1,0 +1,5 @@
+20000114 T esphome::presto_display::PrestoDisplay::drive_timing_()
+200001d4 t esphome::presto_display::timing_irq()
+200001f8 T esphome::presto_display::PrestoDisplay::start_frame_()
+200002a8 T esphome::presto_display::PrestoDisplay::handle_line_()
+200002e0 t esphome::presto_display::line_irq()

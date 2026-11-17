@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "expected_boot_segments": 1,
+  "serial_disconnects": 0,
+  "boot_segments": [
+    {
+      "samples": 24,
+      "first_uptime_ms": 5399,
+      "last_uptime_ms": 120512,
+      "observed_seconds": 115.113,
+      "scan_frames_advanced": 6542,
+      "render_frames_advanced": 1151,
+      "scan_rate_hz": 56.831,
+      "render_rate_hz": 9.999,
+      "minimum_free_heap_bytes": 395712,
+      "maximum_free_heap_bytes": 395920,
+      "maximum_render_wall_time_us": 13811,
+      "all_guards_ok": true,
+      "pixel_stall_windows": 0,
+      "timing_stall_windows": 0,
+      "framebuffer_addresses": [
+        "0x200032f8"
+      ],
+      "pio": 1,
+      "timing_sm": 0,
+      "pixel_sm": 1,
+      "pixel_dma": 0,
+      "reload_dma": 1
+    }
+  ]
+}
