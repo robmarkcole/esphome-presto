@@ -1,0 +1,54 @@
+{
+  "toolchain": {
+    "esphome": "2026.10.2",
+    "arduino_pico": "6.1.1",
+    "pico_sdk": "2.3.0",
+    "gcc": "16.1.0",
+    "platform_commit": "5d4561a05e3b212660ac6fdd3fbfb328d1988aa1",
+    "cpu_hz": 150000000
+  },
+  "final_voice2_build": {
+    "static_sram_bytes": 85164,
+    "reported_flash_bytes": 514536,
+    "dynamic_sram_framebuffer_bytes": 115200,
+    "framebuffer_address": "0x200158a8",
+    "psram_enabled": false
+  },
+  "old_maintenance_configuration_regression": {
+    "compiled": true,
+    "static_sram_bytes": 85152,
+    "reported_flash_bytes": 515240
+  },
+  "host_tests": {
+    "voice_model_navigation": true,
+    "existing_helper_gesture": true,
+    "python_syntax": true
+  },
+  "irq_symbols": {
+    "drive_timing_": "0x20000114",
+    "timing_irq": "0x200001d4",
+    "start_frame_": "0x200001f8",
+    "handle_line_": "0x200002aa",
+    "line_irq": "0x200002ec"
+  },
+  "flash_safety": {
+    "shared_guard_sequence_unchanged": true,
+    "non_owning_maintenance_ui_interface": true,
+    "voice_ui_inhibited_before_scanout_pause": true,
+    "periodic_preferences_sync": "never",
+    "safe_mode_disabled": true,
+    "encrypted_ota_required": true,
+    "persistence_value_unchanged": 10
+  },
+  "ha_control": {
+    "voice_ui_sends_actions": false,
+    "previous_helper_ui_instantiated": false,
+    "event_entities_in_final_image": 0,
+    "ha_settings_or_permissions_changed": false
+  },
+  "contribution_preflight": {
+    "local_license": "MIT",
+    "local_contribution_or_ai_restrictions_found": false,
+    "upstream_submission_created": false
+  }
+}

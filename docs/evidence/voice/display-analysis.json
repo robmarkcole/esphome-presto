@@ -1,0 +1,107 @@
+{
+  "segments": [
+    {
+      "first": {
+        "uptime_ms": 5447,
+        "frames": 287,
+        "renders": 85,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 320104,
+        "max_render_us": 19855,
+        "fps": 57.23,
+        "guards": "OK",
+        "fb": "0x200158a0"
+      },
+      "last": {
+        "uptime_ms": 546178,
+        "frames": 31017,
+        "renders": 10895,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 317200,
+        "max_render_us": 27023,
+        "fps": 56.71,
+        "guards": "OK",
+        "fb": "0x200158a0"
+      },
+      "samples": 109,
+      "seconds_between_reports": 540.731,
+      "min_heap": 316632,
+      "min_fps": 56.64,
+      "max_fps": 57.02,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    },
+    {
+      "first": {
+        "uptime_ms": 5439,
+        "frames": 286,
+        "renders": 85,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 320096,
+        "max_render_us": 19227,
+        "fps": 57.12,
+        "guards": "OK",
+        "fb": "0x200158a8"
+      },
+      "last": {
+        "uptime_ms": 200742,
+        "frames": 11386,
+        "renders": 3989,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 317040,
+        "max_render_us": 19227,
+        "fps": 56.85,
+        "guards": "OK",
+        "fb": "0x200158a8"
+      },
+      "samples": 40,
+      "seconds_between_reports": 195.303,
+      "min_heap": 316616,
+      "min_fps": 56.66,
+      "max_fps": 56.99,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    },
+    {
+      "first": {
+        "uptime_ms": 5367,
+        "frames": 286,
+        "renders": 84,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 320136,
+        "max_render_us": 18871,
+        "fps": 57.18,
+        "guards": "OK",
+        "fb": "0x200158a8"
+      },
+      "last": {
+        "uptime_ms": 160638,
+        "frames": 9110,
+        "renders": 3188,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 317288,
+        "max_render_us": 26462,
+        "fps": 56.82,
+        "guards": "OK",
+        "fb": "0x200158a8"
+      },
+      "samples": 32,
+      "seconds_between_reports": 155.271,
+      "min_heap": 316832,
+      "min_fps": 56.69,
+      "max_fps": 56.94,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    }
+  ],
+  "psram_pass_reports": []
+}

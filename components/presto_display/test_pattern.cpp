@@ -170,4 +170,60 @@ void PrestoDisplay::draw_control_screen(int state, int status, bool pressed, boo
   opaque_text_(12,194,statuses[status],status == 5 ? green : white,1,36);
   control_key_=key;
 }
+// Single physical pixel stripes prove native addressing rather than 2x scaling.
+void PrestoDisplay::draw_resolution_test() {
+  if (!psram_480_) return;
+  for(int x=0;x<480;++x) {
+    const Color c=x&1 ? Color(255,255,255) : Color(0,0,0);
+    vertical_line(x,412,16,c);
+  }
+  const int x=renders_ % 480;
+  horizontal_line(0,436,480,Color(0,0,0));
+  draw_pixel_at(x,436,Color(255,0,255));
+}
+void PrestoDisplay::draw_voice_screen(int state, bool details, bool pressed, bool ready,
+    bool ha_connected, bool wifi_connected, uint32_t uptime, uint32_t heap, uint32_t transitions) {
+  const Color black(0,0,0), white(255,255,255), grey(110,110,110);
+  const char *labels[]={"OFFLINE","WAITING","READY","LISTENING","THINKING","SPEAKING","UNKNOWN","UNAVAILABLE","MAINTENANCE","DEVICE ERROR"};
+  const Color colors[]={Color(255,120,60),grey,Color(0,220,100),Color(50,160,255),Color(255,190,40),Color(0,220,100),grey,Color(255,120,60),grey,Color(255,60,60)};
+  if(state<0 || state>9) state=6;
+  const Color color=colors[state];
+  if(voice_page_ != int(details)) {
+    fill(black);
+    text_(details ? 78:42,10,details ? "DETAILS":"ASSIST STATUS",white,2);
+    text_(84,37,"OFFICE VOICE",grey);
+    voice_page_=details; voice_state_=-1; voice_button_=-1; voice_second_=UINT32_MAX; voice_phase_=-1;
+  }
+  if(!details && voice_state_!=state) {
+    // Paint background and foreground together, avoiding a periodic clear/redraw flash.
+    char centered[13];
+    memset(centered,' ',12); centered[12]=0;
+    memcpy(centered+(12-strlen(labels[state]))/2,labels[state],strlen(labels[state]));
+    opaque_text_(12,92,centered,color,3,12);
+    opaque_text_(12,139,state==0 ? "HOME ASSISTANT OFFLINE":state==1 ? "WAITING FOR FRESH STATE":state==7 ? "SATELLITE UNAVAILABLE":"LIVE SATELLITE STATE",grey,1,36);
+    voice_state_=state;
+  }
+  if(details && (voice_second_!=uptime || voice_state_!=state)) {
+    char line[40];
+    snprintf(line,sizeof(line),"STATE %s",labels[state]); opaque_text_(12,62,line,color,1,36);
+    snprintf(line,sizeof(line),"HA %s   WIFI %s",ha_connected ? "ONLINE":"OFFLINE",wifi_connected ? "UP":"DOWN"); opaque_text_(12,82,line,white,1,36);
+    snprintf(line,sizeof(line),"UPTIME %u SEC",uptime); opaque_text_(12,102,line,white,1,36);
+    snprintf(line,sizeof(line),"FREE HEAP %u",heap); opaque_text_(12,122,line,white,1,36);
+    snprintf(line,sizeof(line),"STATE CHANGES %u",transitions); opaque_text_(12,142,line,white,1,36);
+    opaque_text_(12,162,"240X240 SRAM RGB565",grey,1,36);
+    voice_second_=uptime; voice_state_=state;
+  }
+  const int phase=state>=3 && state<=5 ? (millis()/250)%4 : -1;
+  if(!details && phase!=voice_phase_) {
+    for(int dot=0;dot<4;++dot) filled_rectangle(89+dot*16,164,10,10,phase==dot ? color:Color(35,35,35));
+    voice_phase_=phase;
+  }
+  const int button=int(pressed) | (int(ready)<<1);
+  if(button!=voice_button_) {
+    filled_rectangle(24,190,192,40,pressed ? Color(35,95,150):Color(15,40,65));
+    rectangle(24,190,192,40,ready ? white:grey);
+    text_(details ? 96:78,203,details ? "BACK":"DETAILS",white,2);
+    voice_button_=button;
+  }
+}
 }  // namespace esphome::presto_display

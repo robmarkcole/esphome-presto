@@ -1,0 +1,39 @@
+{
+  "base_commit": "c1ee2ca8f3e32ef51cf8394f91f8fb2b304ed139",
+  "firmware_revision": "VOICE-2",
+  "images": {
+    "recovery.uf2": {
+      "bytes": 1071616,
+      "sha256": "95f75ea3cad36f0643de516c2386d0e62121a3332f4493a900c06a5af968c52b"
+    },
+    "voice-1.bin": {
+      "bytes": 526888,
+      "sha256": "c5fcf531fcfd0c314d995e3f61ff5ac4ceee1d2245dc37c8d9e300133ce6de51"
+    },
+    "voice-1.uf2": {
+      "bytes": 1054208,
+      "sha256": "ea0f157bf68a290dc1416e1481808d7758ab05d2b569f6f8ba312be663d0e3e2"
+    },
+    "voice-2.bin": {
+      "bytes": 526856,
+      "sha256": "5c4ca073524009d19552511ab8cc94426a0f9001a542b4c720df2946fe6f7728"
+    },
+    "voice-2.uf2": {
+      "bytes": 1054208,
+      "sha256": "897ada60e19ca6e4911dbe64d682973ff064cd1e3ab7d1649f8cbe006566a7aa"
+    }
+  },
+  "private_observation_sha256": {
+    "live-api.json": "820c3dc545da37189fd19a7caf52d4800733958c49c359cbf50afe216a856372",
+    "final-api.json": "253ba2ef7c1d5901b73faea4968752260e17ff219642ce44022fb5ae8ddfe837"
+  },
+  "source_sha256": {
+    "presto-voice.yaml": "6f181028dbc8f8d6c7100254d3b1c4aa7b4b5b6368695e3e756e340fbf6b7d4b",
+    "packages/presto-maintenance-core.yaml": "00f233b1c20b76ad4732d7535afd743338f2d5fefe727f7412288849ca73836f",
+    "components/presto_display/maintenance_ui.h": "6befd5ea8e7bc718e0dd0f6bf30819d3cfcb0bfc105cc0304a66b8f1fdb55fc0",
+    "components/presto_display/test_pattern.cpp": "bab8cfc3ee0cbf8f3273bce425c8373cca1d855e3c1166422f22f4b02cd108dd",
+    "components/presto_voice_ui/presto_voice_ui.h": "90a21cf7fbdd546ee725b6583006f5cb4ddb747fe5b6fce46b5eae866c5d9c5e",
+    "components/presto_voice_ui/model.h": "d33a6159f3e88c5e288bc0df6c6070fad565646d03b4d0d41394200266ecc138",
+    "components/presto_voice_ui/presto_voice_ui.cpp": "63e699831db5eb9911935796ce2fef47697cbfafbf51b063e2d03509f9c42f64"
+  }
+}

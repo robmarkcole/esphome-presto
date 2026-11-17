@@ -8,6 +8,12 @@ namespace esphome::presto_display {
 class PrestoDisplay : public display::DisplayBuffer {
  public:
   void setup() override;
+  void set_psram_480(bool value) { psram_480_ = value; width_ = value ? 480 : 240; }
+  void set_render_scale(int value) { render_scale_ = value; }
+  int touch_divisor() const { return width_ / 240; }
+  void draw_resolution_test();
+  void draw_voice_screen(int state, bool details, bool pressed, bool ready, bool ha_connected,
+                         bool wifi_connected, uint32_t uptime, uint32_t heap, uint32_t transitions);
   void dump_config() override;
   void update() override;
   void loop() override;
@@ -28,7 +34,7 @@ class PrestoDisplay : public display::DisplayBuffer {
   uint32_t get_pixel_stalls() const { return pixel_stall_windows_; }
   uint32_t get_timing_stalls() const { return timing_stall_windows_; }
   uint32_t get_max_render_us() const { return max_render_us_; }
-  bool get_guards_ok() const { return storage_ != nullptr && guards_ok_(); }
+  bool get_guards_ok() const { return pixels_ != nullptr && guards_ok_(); }
 
   // Called only by the registered SRAM-resident interrupt handlers.
   void drive_timing_();
@@ -38,8 +44,8 @@ class PrestoDisplay : public display::DisplayBuffer {
   int timing_sm_{-1};
 
  protected:
-  int get_width_internal() override { return 240; }
-  int get_height_internal() override { return 240; }
+  int get_width_internal() override { return width_; }
+  int get_height_internal() override { return width_; }
   void draw_absolute_pixel_internal(int x, int y, Color color) override;
   void command_(uint8_t command, size_t length = 0, const char *data = nullptr);
   void panel_init_();
@@ -49,12 +55,12 @@ class PrestoDisplay : public display::DisplayBuffer {
   void text_(int x, int y, const char *text, Color color, int scale = 1);
   void opaque_text_(int x, int y, const char *text, Color color, int scale, int cells);
 
-  struct alignas(4) Framebuffer {
-    uint32_t before[4];
-    uint16_t pixels[240 * 240];
-    uint32_t after[4];
-  };
-  Framebuffer *storage_{nullptr};
+  void *raw_allocation_{nullptr};
+  uint32_t *allocation_{nullptr};
+  uint16_t *pixels_{nullptr};
+  uint32_t pixel_count_{240 * 240};
+  int width_{240}, render_scale_{1};
+  bool psram_480_{false};
   int pixel_sm_{-1};
   int timing_offset_{-1};
   int pixel_offset_{-1};
@@ -81,6 +87,8 @@ class PrestoDisplay : public display::DisplayBuffer {
   char touch_text_[40] = {};
   char touch_counts_[40] = {};
   int control_key_{-1};
+  int voice_page_{-1}, voice_state_{-1}, voice_button_{-1}, voice_phase_{-1};
+  uint32_t voice_second_{UINT32_MAX};
   int old_x_{-1};
   int old_y_{-1};
 };

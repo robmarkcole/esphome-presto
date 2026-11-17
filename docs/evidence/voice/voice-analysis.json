@@ -1,0 +1,621 @@
+{
+  "boots": [
+    {
+      "imports": [
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 1,
+          "transitions": 1,
+          "seen": 1,
+          "ms": 8220
+        },
+        {
+          "state": "listening",
+          "view": "listening",
+          "imports": 2,
+          "transitions": 2,
+          "seen": 3,
+          "ms": 432308
+        },
+        {
+          "state": "processing",
+          "view": "thinking",
+          "imports": 3,
+          "transitions": 3,
+          "seen": 7,
+          "ms": 434743
+        },
+        {
+          "state": "responding",
+          "view": "speaking",
+          "imports": 4,
+          "transitions": 4,
+          "seen": 15,
+          "ms": 437052
+        },
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 5,
+          "transitions": 5,
+          "seen": 15,
+          "ms": 440217
+        },
+        {
+          "state": "listening",
+          "view": "listening",
+          "imports": 6,
+          "transitions": 6,
+          "seen": 15,
+          "ms": 444313
+        },
+        {
+          "state": "processing",
+          "view": "thinking",
+          "imports": 7,
+          "transitions": 7,
+          "seen": 15,
+          "ms": 446962
+        },
+        {
+          "state": "responding",
+          "view": "speaking",
+          "imports": 8,
+          "transitions": 8,
+          "seen": 15,
+          "ms": 447109
+        },
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 9,
+          "transitions": 9,
+          "seen": 15,
+          "ms": 450919
+        },
+        {
+          "state": "listening",
+          "view": "listening",
+          "imports": 10,
+          "transitions": 10,
+          "seen": 15,
+          "ms": 453465
+        },
+        {
+          "state": "processing",
+          "view": "thinking",
+          "imports": 11,
+          "transitions": 11,
+          "seen": 15,
+          "ms": 456523
+        },
+        {
+          "state": "responding",
+          "view": "speaking",
+          "imports": 12,
+          "transitions": 12,
+          "seen": 15,
+          "ms": 456624
+        },
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 13,
+          "transitions": 13,
+          "seen": 15,
+          "ms": 458957
+        },
+        {
+          "state": "listening",
+          "view": "listening",
+          "imports": 14,
+          "transitions": 14,
+          "seen": 15,
+          "ms": 467621
+        },
+        {
+          "state": "processing",
+          "view": "thinking",
+          "imports": 15,
+          "transitions": 15,
+          "seen": 15,
+          "ms": 470681
+        },
+        {
+          "state": "responding",
+          "view": "speaking",
+          "imports": 16,
+          "transitions": 16,
+          "seen": 15,
+          "ms": 470738
+        },
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 17,
+          "transitions": 17,
+          "seen": 15,
+          "ms": 472957
+        },
+        {
+          "state": "listening",
+          "view": "listening",
+          "imports": 18,
+          "transitions": 18,
+          "seen": 15,
+          "ms": 475988
+        },
+        {
+          "state": "processing",
+          "view": "thinking",
+          "imports": 19,
+          "transitions": 19,
+          "seen": 15,
+          "ms": 478737
+        },
+        {
+          "state": "responding",
+          "view": "speaking",
+          "imports": 20,
+          "transitions": 20,
+          "seen": 15,
+          "ms": 478777
+        },
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 21,
+          "transitions": 21,
+          "seen": 15,
+          "ms": 481740
+        },
+        {
+          "state": "listening",
+          "view": "listening",
+          "imports": 22,
+          "transitions": 22,
+          "seen": 15,
+          "ms": 496207
+        },
+        {
+          "state": "processing",
+          "view": "thinking",
+          "imports": 23,
+          "transitions": 23,
+          "seen": 15,
+          "ms": 498101
+        },
+        {
+          "state": "responding",
+          "view": "speaking",
+          "imports": 24,
+          "transitions": 24,
+          "seen": 15,
+          "ms": 498116
+        },
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 25,
+          "transitions": 25,
+          "seen": 15,
+          "ms": 500587
+        }
+      ],
+      "renders": [
+        {
+          "imports": 1,
+          "view": "ready",
+          "page": "status",
+          "latency_us": 34605,
+          "ms": 8255
+        },
+        {
+          "imports": 2,
+          "view": "listening",
+          "page": "details",
+          "latency_us": 22978,
+          "ms": 432331
+        },
+        {
+          "imports": 3,
+          "view": "thinking",
+          "page": "details",
+          "latency_us": 36811,
+          "ms": 434780
+        },
+        {
+          "imports": 4,
+          "view": "speaking",
+          "page": "details",
+          "latency_us": 27696,
+          "ms": 437080
+        },
+        {
+          "imports": 5,
+          "view": "ready",
+          "page": "details",
+          "latency_us": 62345,
+          "ms": 440280
+        },
+        {
+          "imports": 6,
+          "view": "listening",
+          "page": "status",
+          "latency_us": 11513,
+          "ms": 444325
+        },
+        {
+          "imports": 7,
+          "view": "thinking",
+          "page": "status",
+          "latency_us": 14278,
+          "ms": 446976
+        },
+        {
+          "imports": 8,
+          "view": "speaking",
+          "page": "status",
+          "latency_us": 17050,
+          "ms": 447126
+        },
+        {
+          "imports": 9,
+          "view": "ready",
+          "page": "status",
+          "latency_us": 10486,
+          "ms": 450930
+        },
+        {
+          "imports": 10,
+          "view": "listening",
+          "page": "status",
+          "latency_us": 16540,
+          "ms": 453481
+        },
+        {
+          "imports": 11,
+          "view": "thinking",
+          "page": "status",
+          "latency_us": 10418,
+          "ms": 456533
+        },
+        {
+          "imports": 12,
+          "view": "speaking",
+          "page": "status",
+          "latency_us": 10090,
+          "ms": 456634
+        },
+        {
+          "imports": 13,
+          "view": "ready",
+          "page": "status",
+          "latency_us": 27953,
+          "ms": 458985
+        },
+        {
+          "imports": 14,
+          "view": "listening",
+          "page": "status",
+          "latency_us": 16448,
+          "ms": 467638
+        },
+        {
+          "imports": 15,
+          "view": "thinking",
+          "page": "status",
+          "latency_us": 55684,
+          "ms": 470737
+        },
+        {
+          "imports": 16,
+          "view": "speaking",
+          "page": "status",
+          "latency_us": 49207,
+          "ms": 470787
+        },
+        {
+          "imports": 17,
+          "view": "ready",
+          "page": "status",
+          "latency_us": 29984,
+          "ms": 472987
+        },
+        {
+          "imports": 18,
+          "view": "listening",
+          "page": "status",
+          "latency_us": 48762,
+          "ms": 476037
+        },
+        {
+          "imports": 20,
+          "view": "speaking",
+          "page": "status",
+          "latency_us": 10787,
+          "ms": 478788
+        },
+        {
+          "imports": 21,
+          "view": "ready",
+          "page": "status",
+          "latency_us": 49542,
+          "ms": 481789
+        },
+        {
+          "imports": 22,
+          "view": "listening",
+          "page": "status",
+          "latency_us": 35872,
+          "ms": 496243
+        },
+        {
+          "imports": 24,
+          "view": "speaking",
+          "page": "status",
+          "latency_us": 26757,
+          "ms": 498143
+        },
+        {
+          "imports": 25,
+          "view": "ready",
+          "page": "status",
+          "latency_us": 57869,
+          "ms": 500644
+        }
+      ],
+      "navigation": [
+        {
+          "page": "details",
+          "count": 1,
+          "ms": 340228
+        },
+        {
+          "page": "status",
+          "count": 2,
+          "ms": 343463
+        },
+        {
+          "page": "details",
+          "count": 3,
+          "ms": 352897
+        },
+        {
+          "page": "status",
+          "count": 4,
+          "ms": 440830
+        },
+        {
+          "page": "details",
+          "count": 5,
+          "ms": 482212
+        },
+        {
+          "page": "status",
+          "count": 6,
+          "ms": 483833
+        }
+      ],
+      "connections": [
+        {
+          "connected": 1,
+          "state": "waiting",
+          "ms": 7937
+        },
+        {
+          "connected": 0,
+          "state": "maintenance",
+          "ms": 553647
+        }
+      ],
+      "last_ms": 553647,
+      "state_counts": {
+        "idle": 7,
+        "listening": 6,
+        "processing": 6,
+        "responding": 6
+      },
+      "rendered_state_counts": {
+        "ready": 7,
+        "listening": 6,
+        "thinking": 4,
+        "speaking": 6
+      },
+      "max_import_to_render_us": 62345,
+      "median_import_to_render_us": 27696,
+      "imports_without_own_render": [
+        19,
+        23
+      ],
+      "listening_to_idle_sessions": 6,
+      "sessions_with_all_pipeline_states": 6
+    },
+    {
+      "imports": [
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 1,
+          "transitions": 1,
+          "seen": 1,
+          "ms": 10179
+        },
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 2,
+          "transitions": 2,
+          "seen": 1,
+          "ms": 33082
+        }
+      ],
+      "renders": [
+        {
+          "imports": 1,
+          "view": "ready",
+          "page": "status",
+          "latency_us": 13541,
+          "ms": 10193
+        },
+        {
+          "imports": 2,
+          "view": "ready",
+          "page": "status",
+          "latency_us": 44627,
+          "ms": 33126
+        }
+      ],
+      "navigation": [],
+      "connections": [
+        {
+          "connected": 1,
+          "state": "waiting",
+          "ms": 10017
+        },
+        {
+          "connected": 0,
+          "state": "offline",
+          "ms": 17946
+        },
+        {
+          "connected": 1,
+          "state": "waiting",
+          "ms": 32915
+        }
+      ],
+      "last_ms": 33126,
+      "state_counts": {
+        "idle": 2
+      },
+      "rendered_state_counts": {
+        "ready": 2
+      },
+      "max_import_to_render_us": 44627,
+      "median_import_to_render_us": 29084.0,
+      "imports_without_own_render": [],
+      "listening_to_idle_sessions": 0,
+      "sessions_with_all_pipeline_states": 0
+    },
+    {
+      "imports": [
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 1,
+          "transitions": 1,
+          "seen": 1,
+          "ms": 12025
+        },
+        {
+          "state": "listening",
+          "view": "listening",
+          "imports": 2,
+          "transitions": 2,
+          "seen": 3,
+          "ms": 19134
+        },
+        {
+          "state": "processing",
+          "view": "thinking",
+          "imports": 3,
+          "transitions": 3,
+          "seen": 7,
+          "ms": 21678
+        },
+        {
+          "state": "responding",
+          "view": "speaking",
+          "imports": 4,
+          "transitions": 4,
+          "seen": 15,
+          "ms": 22370
+        },
+        {
+          "state": "idle",
+          "view": "ready",
+          "imports": 5,
+          "transitions": 5,
+          "seen": 15,
+          "ms": 24736
+        }
+      ],
+      "renders": [
+        {
+          "imports": 1,
+          "view": "ready",
+          "page": "status",
+          "latency_us": 18142,
+          "ms": 12043
+        },
+        {
+          "imports": 2,
+          "view": "listening",
+          "page": "status",
+          "latency_us": 10856,
+          "ms": 19145
+        },
+        {
+          "imports": 3,
+          "view": "thinking",
+          "page": "status",
+          "latency_us": 16038,
+          "ms": 21694
+        },
+        {
+          "imports": 4,
+          "view": "speaking",
+          "page": "status",
+          "latency_us": 24963,
+          "ms": 22395
+        },
+        {
+          "imports": 5,
+          "view": "ready",
+          "page": "status",
+          "latency_us": 13296,
+          "ms": 24749
+        }
+      ],
+      "navigation": [
+        {
+          "page": "details",
+          "count": 1,
+          "ms": 29125
+        },
+        {
+          "page": "status",
+          "count": 2,
+          "ms": 36792
+        }
+      ],
+      "connections": [
+        {
+          "connected": 1,
+          "state": "waiting",
+          "ms": 11832
+        }
+      ],
+      "last_ms": 36792,
+      "state_counts": {
+        "idle": 2,
+        "listening": 1,
+        "processing": 1,
+        "responding": 1
+      },
+      "rendered_state_counts": {
+        "ready": 2,
+        "listening": 1,
+        "thinking": 1,
+        "speaking": 1
+      },
+      "max_import_to_render_us": 24963,
+      "median_import_to_render_us": 16038,
+      "imports_without_own_render": [],
+      "listening_to_idle_sessions": 1,
+      "sessions_with_all_pipeline_states": 1
+    }
+  ],
+  "latency_scope": "ESPHome state-import callback to completed display drawing; excludes HA/network and physical scanout delay"
+}

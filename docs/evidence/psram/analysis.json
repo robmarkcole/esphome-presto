@@ -1,0 +1,323 @@
+{
+  "segments": [
+    {
+      "first": {
+        "uptime_ms": 5406,
+        "frames": 286,
+        "renders": 43,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 1,
+        "heap": 317872,
+        "max_render_us": 21803,
+        "fps": 57.11,
+        "guards": "OK",
+        "fb": "0x20016158"
+      },
+      "last": {
+        "uptime_ms": 140597,
+        "frames": 7969,
+        "renders": 1395,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 1,
+        "heap": 314784,
+        "max_render_us": 21803,
+        "fps": 56.84,
+        "guards": "OK",
+        "fb": "0x20016158"
+      },
+      "samples": 28,
+      "seconds_between_reports": 135.191,
+      "min_heap": 313408,
+      "min_fps": 56.69,
+      "max_fps": 57.0,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    },
+    {
+      "first": {
+        "uptime_ms": 5421,
+        "frames": 119,
+        "renders": 40,
+        "pixel_stall_windows": 205,
+        "timing_stall_windows": 0,
+        "heap": 433072,
+        "max_render_us": 215107,
+        "fps": 23.76,
+        "guards": "OK",
+        "fb": "0x15210a30"
+      },
+      "last": {
+        "uptime_ms": 125526,
+        "frames": 2963,
+        "renders": 1241,
+        "pixel_stall_windows": 6374,
+        "timing_stall_windows": 0,
+        "heap": 429216,
+        "max_render_us": 215107,
+        "fps": 23.59,
+        "guards": "OK",
+        "fb": "0x15210a30"
+      },
+      "samples": 25,
+      "seconds_between_reports": 120.105,
+      "min_heap": 429216,
+      "min_fps": 23.54,
+      "max_fps": 23.8,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    },
+    {
+      "first": {
+        "uptime_ms": 5413,
+        "frames": 287,
+        "renders": 43,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 317824,
+        "max_render_us": 26369,
+        "fps": 57.24,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "last": {
+        "uptime_ms": 10416,
+        "frames": 571,
+        "renders": 93,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 314904,
+        "max_render_us": 26369,
+        "fps": 56.77,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "samples": 2,
+      "seconds_between_reports": 5.003,
+      "min_heap": 314904,
+      "min_fps": 56.77,
+      "max_fps": 56.77,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    },
+    {
+      "first": {
+        "uptime_ms": 5444,
+        "frames": 287,
+        "renders": 43,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 317784,
+        "max_render_us": 26356,
+        "fps": 57.27,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "last": {
+        "uptime_ms": 10448,
+        "frames": 571,
+        "renders": 93,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 314104,
+        "max_render_us": 26356,
+        "fps": 56.75,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "samples": 2,
+      "seconds_between_reports": 5.004,
+      "min_heap": 314104,
+      "min_fps": 56.75,
+      "max_fps": 56.75,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    },
+    {
+      "first": {
+        "uptime_ms": 5447,
+        "frames": 287,
+        "renders": 43,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 317784,
+        "max_render_us": 27714,
+        "fps": 57.23,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "last": {
+        "uptime_ms": 20482,
+        "frames": 1141,
+        "renders": 193,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 314704,
+        "max_render_us": 27714,
+        "fps": 56.83,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "samples": 4,
+      "seconds_between_reports": 15.035,
+      "min_heap": 314088,
+      "min_fps": 56.71,
+      "max_fps": 56.86,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    },
+    {
+      "first": {
+        "uptime_ms": 5447,
+        "frames": 287,
+        "renders": 43,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 317784,
+        "max_render_us": 26352,
+        "fps": 57.23,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "last": {
+        "uptime_ms": 55537,
+        "frames": 3133,
+        "renders": 544,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 314696,
+        "max_render_us": 26352,
+        "fps": 56.66,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "samples": 11,
+      "seconds_between_reports": 50.09,
+      "min_heap": 314528,
+      "min_fps": 56.66,
+      "max_fps": 56.98,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    },
+    {
+      "first": {
+        "uptime_ms": 5380,
+        "frames": 287,
+        "renders": 43,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 317824,
+        "max_render_us": 27040,
+        "fps": 57.24,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "last": {
+        "uptime_ms": 232528,
+        "frames": 13192,
+        "renders": 2314,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 314744,
+        "max_render_us": 27040,
+        "fps": 56.69,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "samples": 46,
+      "seconds_between_reports": 227.148,
+      "min_heap": 313296,
+      "min_fps": 56.65,
+      "max_fps": 56.98,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    },
+    {
+      "first": {
+        "uptime_ms": 5400,
+        "frames": 286,
+        "renders": 43,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 317784,
+        "max_render_us": 27950,
+        "fps": 57.19,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "last": {
+        "uptime_ms": 45456,
+        "frames": 2562,
+        "renders": 443,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "heap": 314704,
+        "max_render_us": 27950,
+        "fps": 56.74,
+        "guards": "OK",
+        "fb": "0x20016188"
+      },
+      "samples": 9,
+      "seconds_between_reports": 40.056,
+      "min_heap": 313984,
+      "min_fps": 56.72,
+      "max_fps": 56.99,
+      "guards_always_ok": true,
+      "frames_always_advance": true,
+      "renders_always_advance": true
+    }
+  ],
+  "psram_pass_reports": [
+    {
+      "passes": 1,
+      "errors": 12,
+      "bytes": 2097152,
+      "max_chunk_us": 273,
+      "copy960_min_us": 35,
+      "copy960_max_us": 104,
+      "copy480rows_us": 19206
+    },
+    {
+      "passes": 1,
+      "errors": 0,
+      "bytes": 2097152,
+      "max_chunk_us": 710,
+      "copy960_min_us": 35,
+      "copy960_max_us": 327,
+      "copy480rows_us": 62187
+    },
+    {
+      "passes": 1,
+      "errors": 0,
+      "bytes": 2097152,
+      "max_chunk_us": 203,
+      "copy960_min_us": 37,
+      "copy960_max_us": 134,
+      "copy480rows_us": 18864
+    },
+    {
+      "passes": 2,
+      "errors": 0,
+      "bytes": 2097152,
+      "max_chunk_us": 203,
+      "copy960_min_us": 38,
+      "copy960_max_us": 110,
+      "copy480rows_us": 18747
+    },
+    {
+      "passes": 3,
+      "errors": 0,
+      "bytes": 2097152,
+      "max_chunk_us": 585,
+      "copy960_min_us": 37,
+      "copy960_max_us": 117,
+      "copy480rows_us": 18773
+    }
+  ]
+}

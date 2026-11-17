@@ -1,0 +1,5 @@
+{
+  "experimental_480_user_report": "I do see flicker, corruption or displaced lines. tapping appears to make no difference",
+  "sram_restoration_and_cold_boot_user_report": "recovered OK",
+  "requested_recovery_sequence": "Confirm stable image; tap twice with HA acknowledgement; unplug 5 seconds; reconnect 20 seconds; tap twice again."
+}
