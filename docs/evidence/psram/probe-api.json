@@ -1,0 +1,8 @@
+{
+  "test": "snapshot",
+  "started_utc": "2026-11-17T15:29:51.318965+00:00",
+  "passed": false,
+  "snapshots": [],
+  "error_type": "TimeoutError",
+  "error": "Expected device state not observed"
+}

@@ -1,0 +1,44 @@
+{
+  "toolchain": {
+    "esphome": "2026.10.2",
+    "arduino_pico": "6.1.1",
+    "pico_sdk": "2.3.0",
+    "gcc": "16.1.0",
+    "platform_commit": "5d4561a05e3b212660ac6fdd3fbfb328d1988aa1",
+    "cpu_hz": 150000000
+  },
+  "qualified240_build": {
+    "static_ram_bytes": 87368,
+    "reported_flash_bytes": 523248,
+    "dynamic_sram_framebuffer_bytes": 115200,
+    "dynamic_psram_test_bytes": 2097152
+  },
+  "psram_disabled_regression_build": {
+    "passed": true,
+    "static_ram_bytes": 85128,
+    "reported_flash_bytes": 514880
+  },
+  "host_gesture_tests_passed": true,
+  "python_syntax_checks_passed": true,
+  "irq_symbols": {
+    "drive_timing_": "0x20000114",
+    "start_frame_": "0x200001f8",
+    "handle_line_": "0x200002aa",
+    "timing_irq": "0x200001d4",
+    "line_irq": "0x200002ec"
+  },
+  "flash_audit": {
+    "pmalloc_masks_interrupts": true,
+    "all_psram_allocations_before_scanout": true,
+    "ordinary_heap_remains_sram": true,
+    "test_paused_when_display_not_scanning": true,
+    "pixel_dma_and_reload_dma_quiesced_before_flash": true,
+    "sdk_flash_save_hardware_state_cleans_cache": true,
+    "sdk_preserves_qmi_cs1": true,
+    "core1_enabled": false
+  },
+  "contribution_preflight": {
+    "license": "MIT",
+    "contribution_template_governance_or_ai_restrictions_found": false
+  }
+}

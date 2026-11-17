@@ -1,0 +1,24 @@
+# First PSRAM qualification: keep the known-good 240x240 SRAM scanout.
+packages:
+  maintenance: !include presto-maintenance.yaml
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [presto_psram]
+presto_psram:
+  id: psram_test
+  display_id: panel
+sensor:
+  - platform: template
+    name: PSRAM Size
+    update_interval: 5s
+    lambda: return id(psram_test).get_size();
+  - platform: template
+    name: PSRAM Errors
+    update_interval: 5s
+    lambda: return id(psram_test).get_errors();
+  - platform: template
+    name: PSRAM Passes
+    update_interval: 5s
+    lambda: return id(psram_test).get_passes();

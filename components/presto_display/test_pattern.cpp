@@ -170,4 +170,15 @@ void PrestoDisplay::draw_control_screen(int state, int status, bool pressed, boo
   opaque_text_(12,194,statuses[status],status == 5 ? green : white,1,36);
   control_key_=key;
 }
+// Single physical pixel stripes prove native addressing rather than 2x scaling.
+void PrestoDisplay::draw_resolution_test() {
+  if (!psram_480_) return;
+  for(int x=0;x<480;++x) {
+    const Color c=x&1 ? Color(255,255,255) : Color(0,0,0);
+    vertical_line(x,412,16,c);
+  }
+  const int x=renders_ % 480;
+  horizontal_line(0,436,480,Color(0,0,0));
+  draw_pixel_at(x,436,Color(255,0,255));
+}
 }  // namespace esphome::presto_display

@@ -5,7 +5,7 @@ Copyright (c) 2022 Earle F. Philhower, III (where stated).
 The C++ sources retain their LGPL-2.1-or-later notices; see
 https://github.com/earlephilhower/arduino-pico/blob/6.1.1/LICENSE
 Local changes: RP2350B package, 48 GPIO/8 ADC inputs, default I2C on
-GP40/41, 16 MiB flash, and Presto board identity. PSRAM is disabled.
+GP40/41, 16 MiB flash, and Presto board identity. PSRAM remains disabled in the baseline; the opt-in presto_psram component enables GP47 CS.
 The minimal baseline does not initialize display, touch or other peripherals.
 
 components/presto_display/{panel_init.cpp,presto_display.cpp,*.pio,*.pio.h}
@@ -13,5 +13,6 @@ adapt the ST7701 RGB565 driver and PIO programs from Pimoroni Presto commit
 b96a8cbe3ff0b22213141e3d3810e8217a288b89, MIT, Copyright (c) 2024 Pimoroni Ltd.
 The original scanout implementation is due to Michael Bell and Phil Howard.
 The MIT notice is included at components/presto_display/LICENSE.
-Local adaptations exclude MicroPython/PSRAM/palette mode, use an ESPHome SRAM
-framebuffer and lifecycle, shared IRQ handlers and scoped resource cleanup.
+Local adaptations exclude MicroPython/palette mode, use an ESPHome framebuffer
+and lifecycle, shared IRQ handlers and scoped resource cleanup. SRAM remains the
+working scanout path; opt-in direct PSRAM scanout is a failed experiment.

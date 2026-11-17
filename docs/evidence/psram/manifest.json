@@ -1,0 +1,34 @@
+{
+  "images": {
+    "recovery.uf2": {
+      "bytes": 1054208,
+      "sha256": "daeca7ea92940962e52ce6f5e007242823add5b18fcea31c2bc6c0d2f2609e5f"
+    },
+    "probe.uf2": {
+      "bytes": 1070592,
+      "sha256": "4c45823319d9fd1306ac0595fe8c826924ce5c1965abf8d941ec5b9989e9d534"
+    },
+    "native480.uf2": {
+      "bytes": 1071616,
+      "sha256": "da9fbd1934c684e2feb713c5a271dc63b1edd7ec3d90333784bed48f22aedef2"
+    },
+    "qualified240.uf2": {
+      "bytes": 1071616,
+      "sha256": "95f75ea3cad36f0643de516c2386d0e62121a3332f4493a900c06a5af968c52b"
+    },
+    "qualified240.bin": {
+      "bytes": 535564,
+      "sha256": "b7b3c56f345383ea1a0c23844634b6f02735d38f6d33aff2a39fcc431407e50f"
+    }
+  },
+  "qualification_config": "presto-psram.yaml",
+  "failed_experiment_config": "presto-480.yaml",
+  "source_sha256": {
+    "presto-psram.yaml": "12e5254495f3a5bd395a7d391c80ce051bfbde0dc906450c682fa2bb9fd06f27",
+    "components/presto_psram/presto_psram.cpp": "4a2f067facfb7419c8db268dfc9b8fa913103313a76bd12c3d1b5e6fc1fdc890",
+    "components/presto_psram/presto_psram.h": "c30a69709b4202b319c573214e7869ec43ac616036056a1bfff80965fba70acb",
+    "components/presto_display/presto_display.cpp": "8d016c450c2c5dbdded70a401ab5cc195e34a733dd35971f440b3aaa6f058142",
+    "components/presto_display/presto_display.h": "b97945b32d64ab0ca6854d8d408d1fb6e6edd0a1108deb0165c2aa05d1ba2511",
+    "components/presto_test_ui/presto_test_ui.cpp": "2b7249ea9123348bd025d8a07ffcbc40e50271d95626b0763de0809fa358a14c"
+  }
+}

@@ -2,7 +2,7 @@
 
 A proof-of-concept project for turning the [Pimoroni Presto](https://github.com/pimoroni/presto) into a Home Assistant touchscreen using ESPHome and its native API.
 
-**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Single-finger touch mapping and down/move/up events are also hardware-tested with display/networking active. A minimal touch control for a virtual HA test helper is also hardware-tested in both directions. Guarded persistence, encrypted OTA and physical USB recovery are hardware-tested with deliberate display/touch maintenance pauses. PSRAM remains unimplemented.
+**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Single-finger touch mapping and down/move/up events are also hardware-tested with display/networking active. A minimal touch control for a virtual HA test helper is also hardware-tested in both directions. Guarded persistence, encrypted OTA and physical USB recovery are hardware-tested with deliberate display/touch maintenance pauses. PSRAM is now detected and tested alongside the working SRAM display. Native 480×480 direct PSRAM DMA failed hardware testing and remains an explicitly rejected experiment; see [the investigation](docs/psram.md).
 
 Start with [baseline build and recovery instructions](docs/baseline.md) and
 [recorded hardware results](docs/hardware-results.md). The normal configuration
@@ -33,6 +33,12 @@ For audited persistence and OTA, use `presto-maintenance.yaml` and read the
 [flash-write audit](docs/flash-audit.md), [maintenance procedure](docs/maintenance.md)
 and [recorded results](docs/maintenance-results.md). Writes pause display/touch;
 power-loss-atomic preferences and A/B rollback are not provided.
+
+For PSRAM qualification, use `presto-psram.yaml`, which retains 240×240 SRAM
+scanout, touch, Wi-Fi, the encrypted API and guarded maintenance. Read the
+[PSRAM/cache/flash audit and proposed 480×480 path](docs/psram.md) and
+[recorded results](docs/psram-results.md). `presto-480.yaml` reproduces a failed
+scanout experiment and is not an accepted operating configuration.
 
 ## Feasibility
 

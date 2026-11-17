@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "entry": "1200-baud software USB BOOTSEL",
+  "physical_button_recovery_repeated": false,
+  "ota_bin_verified_bytes": 535564,
+  "persisted_value": 10,
+  "record_complement_valid": true,
+  "backend_xor_valid": true,
+  "rebooted_same_image": true
+}

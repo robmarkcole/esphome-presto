@@ -37,14 +37,14 @@ void PrestoTestUI::import_state(const std::string &state) {
 }
 void PrestoTestUI::touch(touchscreen::TouchPoint point) {
   check_health_();
-  model_.down(point.x,point.y,contacts(touch_->get_touches()),millis());
+  model_.down(point.x/panel_->touch_divisor(),point.y/panel_->touch_divisor(),contacts(touch_->get_touches()),millis());
   ESP_LOGI("presto_test_ui","UI_DOWN ms=%u xy=%u/%u armed=%d",millis(),point.x,point.y,model_.armed);
 }
 void PrestoTestUI::update(const touchscreen::TouchPoints_t &points) {
   unsigned count=contacts(points);
   for (const auto &point : points)
     if (point.state == touchscreen::STATE_PRESSED || point.state == touchscreen::STATE_UPDATED)
-      model_.move(point.x,point.y,count);
+      model_.move(point.x/panel_->touch_divisor(),point.y/panel_->touch_divisor(),count);
 }
 void PrestoTestUI::release() {
   if (!maintenance_) release_required_=false;
@@ -60,6 +60,8 @@ void PrestoTestUI::release() {
 void PrestoTestUI::draw() {
   int status=(maintenance_ || release_required_) ? 6 : !model_.connected ? 0 : !model_.healthy ? 1 : !model_.known ? 2 :
              model_.pending ? 3 : model_.timed_out ? 4 : 5;
+  panel_->set_render_scale(panel_->touch_divisor());
   panel_->draw_control_screen(model_.known ? (model_.state ? 1 : 0) : -1,status,model_.armed,model_.ready());
+  panel_->set_render_scale(1);
 }
 }

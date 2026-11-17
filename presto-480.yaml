@@ -1,0 +1,12 @@
+# FAILED HARDWARE EXPERIMENT: direct PSRAM DMA stalls even at this reduced clock.
+# Reproducer only; see docs/psram-results.md. Use presto-psram.yaml for qualification.
+# Experimental native RGB565 PSRAM scanout, deliberately reduced pixel clock.
+packages:
+  psram: !include presto-psram.yaml
+display:
+  - id: !extend panel
+    psram_480: true
+    lambda: |-
+      id(test_ui).set_connected(id(ha_client_count) > 0);
+      id(test_ui).draw();
+      id(panel).draw_resolution_test();
