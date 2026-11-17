@@ -231,7 +231,7 @@ void PrestoDisplay::dump_config() {
 #endif
 }
 void PrestoDisplay::update() {
-  if (!running_) return;
+  if (!running_ || flash_paused_) return;
   const uint32_t start = micros();
   do_update_();
   max_render_us_ = std::max(max_render_us_, static_cast<uint32_t>(micros() - start));
@@ -253,7 +253,7 @@ bool PrestoDisplay::guards_ok_() const {
   return true;
 }
 void PrestoDisplay::loop() {
-  if (!running_) return;
+  if (!running_ || flash_paused_) return;
   // Count sampling windows with a latched TX stall, not individual events.
   const uint32_t pixel_bit = 1u << (24 + pixel_sm_);
   const uint32_t timing_bit = 1u << (24 + timing_sm_);
@@ -279,6 +279,67 @@ void PrestoDisplay::loop() {
   if (!guards_ok_()) { stop_(); mark_failed(); }
   last_frames_ = frames;
   last_report_ms_ = now;
+}
+bool PrestoDisplay::pause_for_flash(const char *reason) {
+  if (!running_ || instance_ != this) return false;
+  if (flash_paused_) return true;
+  pwm_set_gpio_level(BACKLIGHT,0);
+  {
+    InterruptLock lock;
+    // Preserve any pre-existing fault before intentional shutdown creates latches.
+    const uint32_t debug=pio_->fdebug;
+    if (debug & (1u << (24+pixel_sm_))) ++pixel_stall_windows_;
+    if (debug & (1u << (24+timing_sm_))) ++timing_stall_windows_;
+    pio_set_irq0_source_enabled(pio_,pis_interrupt0,false);
+    pio_set_irq0_source_enabled(pio_,pis_interrupt1,false);
+    pio_set_irq1_source_enabled(pio_,static_cast<pio_interrupt_source_t>(pis_sm0_tx_fifo_not_full+timing_sm_),false);
+    pio_sm_set_enabled(pio_,pixel_sm_,false);
+    pio_sm_set_enabled(pio_,timing_sm_,false);
+    // E5: disable both chained channels before aborting either.
+    hw_clear_bits(&dma_hw->ch[pixel_dma_].ctrl_trig,DMA_CH0_CTRL_TRIG_EN_BITS);
+    hw_clear_bits(&dma_hw->ch[reload_dma_].ctrl_trig,DMA_CH0_CTRL_TRIG_EN_BITS);
+    dma_channel_abort(pixel_dma_);
+    dma_channel_abort(reload_dma_);
+    pio_interrupt_clear(pio_,0); pio_interrupt_clear(pio_,1); pio_interrupt_clear(pio_,4);
+    flash_paused_=true;
+  }
+  ESP_LOGI(TAG,"FLASH_DISPLAY_PAUSED reason=%s frames=%u dma_busy=%d/%d",reason,frames_,dma_channel_is_busy(pixel_dma_),dma_channel_is_busy(reload_dma_));
+  return true;
+}
+bool PrestoDisplay::resume_after_flash() {
+  if (!running_ || !flash_paused_ || !guards_ok_()) return false;
+  const uint32_t before=frames_;
+  {
+    InterruptLock lock;
+    pio_sm_clear_fifos(pio_,pixel_sm_); pio_sm_clear_fifos(pio_,timing_sm_);
+    pio_sm_restart(pio_,pixel_sm_); pio_sm_restart(pio_,timing_sm_);
+    pio_sm_exec(pio_,pixel_sm_,pio_encode_jmp(pixel_offset_));
+    pio_sm_put(pio_,pixel_sm_,119);
+    pio_sm_exec_wait_blocking(pio_,pixel_sm_,pio_encode_out(pio_y,32));
+    pio_sm_exec(pio_,timing_sm_,pio_encode_jmp(timing_offset_));
+    timing_row_=0; timing_phase_=0; display_row_=0;
+    pio_interrupt_clear(pio_,0); pio_interrupt_clear(pio_,1); pio_interrupt_clear(pio_,4);
+    drive_timing_();
+    pio_set_irq0_source_enabled(pio_,pis_interrupt0,true);
+    pio_set_irq0_source_enabled(pio_,pis_interrupt1,true);
+    pio_set_irq1_source_enabled(pio_,static_cast<pio_interrupt_source_t>(pis_sm0_tx_fifo_not_full+timing_sm_),true);
+    next_line_addr_=storage_->pixels;
+    hw_set_bits(&dma_hw->ch[reload_dma_].ctrl_trig,DMA_CH0_CTRL_TRIG_EN_BITS);
+    hw_set_bits(&dma_hw->ch[pixel_dma_].ctrl_trig,DMA_CH0_CTRL_TRIG_EN_BITS);
+    dma_channel_set_read_addr(pixel_dma_,storage_->pixels,true);
+    flash_paused_=false;
+    pio_enable_sm_mask_in_sync(pio_,(1u<<pixel_sm_) | (1u<<timing_sm_));
+  }
+  delay(40); // Backlight stays off while two new frames prime the restarted pipeline.
+  const uint32_t mask=(1u<<(24+pixel_sm_)) | (1u<<(24+timing_sm_));
+  ESP_LOGI(TAG,"FLASH_RESUME_PRIMING latches=0x%08x frames_advanced=%u",static_cast<unsigned>(pio_->fdebug & mask),frames_-before);
+  pio_->fdebug=mask;
+  if (frames_ == before || !guards_ok_()) { stop_(); mark_failed(); return false; }
+  pwm_set_gpio_level(BACKLIGHT,3100);
+  // Restart the telemetry rate window so an intentional blank is not a low-FPS fault.
+  last_frames_=frames_; last_report_ms_=millis();
+  ESP_LOGI(TAG,"FLASH_DISPLAY_RESUMED frames=%u guards=OK",frames_);
+  return true;
 }
 void PrestoDisplay::stop_() {
   pwm_set_gpio_level(BACKLIGHT, 0);
@@ -308,6 +369,7 @@ void PrestoDisplay::stop_() {
     instance_ = nullptr;
   }
   running_ = false;
+  flash_paused_ = false;
 }
 void PrestoDisplay::on_shutdown() { stop_(); }
 }  // namespace esphome::presto_display

@@ -1,0 +1,332 @@
+{
+  "passed": true,
+  "errors": [],
+  "display": {
+    "passed": true,
+    "expected_boot_segments": 9,
+    "serial_disconnects": 8,
+    "boot_segments": [
+      {
+        "samples": 2,
+        "first_uptime_ms": 5411,
+        "last_uptime_ms": 10425,
+        "observed_seconds": 5.014,
+        "scan_frames_advanced": 285,
+        "render_frames_advanced": 50,
+        "scan_rate_hz": 56.841,
+        "render_rate_hz": 9.972,
+        "minimum_free_heap_bytes": 317184,
+        "maximum_free_heap_bytes": 320232,
+        "maximum_render_wall_time_us": 22742,
+        "all_guards_ok": true,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "framebuffer_addresses": [
+          "0x20015820"
+        ],
+        "pio": 1,
+        "timing_sm": 0,
+        "pixel_sm": 1,
+        "pixel_dma": 0,
+        "reload_dma": 1
+      },
+      {
+        "samples": 21,
+        "first_uptime_ms": 5444,
+        "last_uptime_ms": 105620,
+        "observed_seconds": 100.176,
+        "scan_frames_advanced": 5693,
+        "render_frames_advanced": 1002,
+        "scan_rate_hz": 56.83,
+        "render_rate_hz": 10.002,
+        "minimum_free_heap_bytes": 316376,
+        "maximum_free_heap_bytes": 320192,
+        "maximum_render_wall_time_us": 22772,
+        "all_guards_ok": true,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "framebuffer_addresses": [
+          "0x20015820"
+        ],
+        "pio": 1,
+        "timing_sm": 0,
+        "pixel_sm": 1,
+        "pixel_dma": 0,
+        "reload_dma": 1
+      },
+      {
+        "samples": 2,
+        "first_uptime_ms": 5440,
+        "last_uptime_ms": 10453,
+        "observed_seconds": 5.013,
+        "scan_frames_advanced": 285,
+        "render_frames_advanced": 50,
+        "scan_rate_hz": 56.852,
+        "render_rate_hz": 9.974,
+        "minimum_free_heap_bytes": 316368,
+        "maximum_free_heap_bytes": 320192,
+        "maximum_render_wall_time_us": 22217,
+        "all_guards_ok": true,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "framebuffer_addresses": [
+          "0x20015820"
+        ],
+        "pio": 1,
+        "timing_sm": 0,
+        "pixel_sm": 1,
+        "pixel_dma": 0,
+        "reload_dma": 1
+      },
+      {
+        "samples": 15,
+        "first_uptime_ms": 5430,
+        "last_uptime_ms": 75514,
+        "observed_seconds": 70.084,
+        "scan_frames_advanced": 3983,
+        "render_frames_advanced": 701,
+        "scan_rate_hz": 56.832,
+        "render_rate_hz": 10.002,
+        "minimum_free_heap_bytes": 315968,
+        "maximum_free_heap_bytes": 320192,
+        "maximum_render_wall_time_us": 22513,
+        "all_guards_ok": true,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "framebuffer_addresses": [
+          "0x20015820"
+        ],
+        "pio": 1,
+        "timing_sm": 0,
+        "pixel_sm": 1,
+        "pixel_dma": 0,
+        "reload_dma": 1
+      },
+      {
+        "samples": 15,
+        "first_uptime_ms": 5445,
+        "last_uptime_ms": 75552,
+        "observed_seconds": 70.107,
+        "scan_frames_advanced": 3984,
+        "render_frames_advanced": 701,
+        "scan_rate_hz": 56.827,
+        "render_rate_hz": 9.999,
+        "minimum_free_heap_bytes": 316376,
+        "maximum_free_heap_bytes": 320192,
+        "maximum_render_wall_time_us": 21839,
+        "all_guards_ok": true,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "framebuffer_addresses": [
+          "0x20015820"
+        ],
+        "pio": 1,
+        "timing_sm": 0,
+        "pixel_sm": 1,
+        "pixel_dma": 0,
+        "reload_dma": 1
+      },
+      {
+        "samples": 29,
+        "first_uptime_ms": 5444,
+        "last_uptime_ms": 145637,
+        "observed_seconds": 140.193,
+        "scan_frames_advanced": 7967,
+        "render_frames_advanced": 1402,
+        "scan_rate_hz": 56.829,
+        "render_rate_hz": 10.0,
+        "minimum_free_heap_bytes": 316368,
+        "maximum_free_heap_bytes": 320192,
+        "maximum_render_wall_time_us": 22764,
+        "all_guards_ok": true,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "framebuffer_addresses": [
+          "0x20015820"
+        ],
+        "pio": 1,
+        "timing_sm": 0,
+        "pixel_sm": 1,
+        "pixel_dma": 0,
+        "reload_dma": 1
+      },
+      {
+        "samples": 41,
+        "first_uptime_ms": 5444,
+        "last_uptime_ms": 205767,
+        "observed_seconds": 200.323,
+        "scan_frames_advanced": 11384,
+        "render_frames_advanced": 2003,
+        "scan_rate_hz": 56.828,
+        "render_rate_hz": 9.999,
+        "minimum_free_heap_bytes": 316368,
+        "maximum_free_heap_bytes": 320192,
+        "maximum_render_wall_time_us": 22710,
+        "all_guards_ok": true,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "framebuffer_addresses": [
+          "0x20015820"
+        ],
+        "pio": 1,
+        "timing_sm": 0,
+        "pixel_sm": 1,
+        "pixel_dma": 0,
+        "reload_dma": 1
+      },
+      {
+        "samples": 34,
+        "first_uptime_ms": 5408,
+        "last_uptime_ms": 171747,
+        "observed_seconds": 166.339,
+        "scan_frames_advanced": 9451,
+        "render_frames_advanced": 1663,
+        "scan_rate_hz": 56.818,
+        "render_rate_hz": 9.998,
+        "minimum_free_heap_bytes": 316440,
+        "maximum_free_heap_bytes": 320232,
+        "maximum_render_wall_time_us": 21827,
+        "all_guards_ok": true,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "framebuffer_addresses": [
+          "0x20015820"
+        ],
+        "pio": 1,
+        "timing_sm": 0,
+        "pixel_sm": 1,
+        "pixel_dma": 0,
+        "reload_dma": 1
+      },
+      {
+        "samples": 48,
+        "first_uptime_ms": 5367,
+        "last_uptime_ms": 240715,
+        "observed_seconds": 235.348,
+        "scan_frames_advanced": 13375,
+        "render_frames_advanced": 2353,
+        "scan_rate_hz": 56.831,
+        "render_rate_hz": 9.998,
+        "minimum_free_heap_bytes": 316560,
+        "maximum_free_heap_bytes": 320232,
+        "maximum_render_wall_time_us": 22470,
+        "all_guards_ok": true,
+        "pixel_stall_windows": 0,
+        "timing_stall_windows": 0,
+        "framebuffer_addresses": [
+          "0x20015820"
+        ],
+        "pio": 1,
+        "timing_sm": 0,
+        "pixel_sm": 1,
+        "pixel_dma": 0,
+        "reload_dma": 1
+      }
+    ]
+  },
+  "display_pauses": [
+    {
+      "reason": "preferences",
+      "frames": 626,
+      "display_dma_idle": true
+    },
+    {
+      "reason": "shutdown",
+      "frames": 853,
+      "display_dma_idle": true
+    },
+    {
+      "reason": "preferences",
+      "frames": 6181,
+      "display_dma_idle": true
+    },
+    {
+      "reason": "shutdown",
+      "frames": 6367,
+      "display_dma_idle": true
+    },
+    {
+      "reason": "preferences",
+      "frames": 693,
+      "display_dma_idle": true
+    },
+    {
+      "reason": "shutdown",
+      "frames": 856,
+      "display_dma_idle": true
+    },
+    {
+      "reason": "ota",
+      "frames": 4519,
+      "display_dma_idle": true
+    },
+    {
+      "reason": "ota",
+      "frames": 4361,
+      "display_dma_idle": true
+    },
+    {
+      "reason": "ota",
+      "frames": 8379,
+      "display_dma_idle": true
+    },
+    {
+      "reason": "preferences",
+      "frames": 8028,
+      "display_dma_idle": true
+    }
+  ],
+  "preference_sync_log_count": 6,
+  "runtime_commits": [
+    {
+      "value": 1,
+      "ok": true,
+      "write_us": 49001,
+      "scanning": false
+    },
+    {
+      "value": 3,
+      "ok": true,
+      "write_us": 48514,
+      "scanning": false
+    },
+    {
+      "value": 5,
+      "ok": true,
+      "write_us": 49324,
+      "scanning": false
+    },
+    {
+      "value": 6,
+      "ok": true,
+      "write_us": 49271,
+      "scanning": false
+    }
+  ],
+  "runtime_resumes": [
+    {
+      "priming_stall_latches": 0,
+      "frames_advanced": 2
+    },
+    {
+      "priming_stall_latches": 0,
+      "frames_advanced": 2
+    },
+    {
+      "priming_stall_latches": 0,
+      "frames_advanced": 2
+    },
+    {
+      "priming_stall_latches": 0,
+      "frames_advanced": 2
+    }
+  ],
+  "ota_starts": 3,
+  "ota_completions": 2,
+  "ota_errors": [
+    {
+      "code": 255,
+      "guarded": true
+    }
+  ]
+}

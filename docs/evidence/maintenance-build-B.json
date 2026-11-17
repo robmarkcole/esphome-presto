@@ -1,0 +1,8 @@
+{
+  "revision": "B",
+  "uf2_sha256": "daeca7ea92940962e52ce6f5e007242823add5b18fcea31c2bc6c0d2f2609e5f",
+  "bin_sha256": "0b9d7604803472895ac8b2a1acbbb7a112274039b00a3ad613053076c8c25508",
+  "bin_bytes": 526904,
+  "static_ram_bytes": 85088,
+  "flash_bytes": 514592
+}

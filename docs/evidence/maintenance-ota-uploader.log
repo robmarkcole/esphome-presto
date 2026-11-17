@@ -1,0 +1,18 @@
+ota-A-to-B.log
+INFO Encrypted connection established
+INFO Compressed to 360792 bytes
+INFO Handshake complete
+INFO Preparing for upload took 0.12 seconds
+INFO Upload took 6.55 seconds, waiting for result...
+INFO Update took 6.73 seconds (prepare 0.12, upload 6.55, commit 0.06)
+INFO OTA successful
+INFO Successfully uploaded program.
+ota-retry-B-to-A.log
+INFO Encrypted connection established
+INFO Compressed to 360792 bytes
+INFO Handshake complete
+INFO Preparing for upload took 0.01 seconds
+INFO Upload took 6.53 seconds, waiting for result...
+INFO Update took 6.65 seconds (prepare 0.01, upload 6.53, commit 0.11)
+INFO OTA successful
+INFO Successfully uploaded program.

@@ -26,6 +26,8 @@ int main() {
 
   g=ready(); g.down(120,140,1,2000); g.imported(true,true,2100); assert(g.up(2200)==R::NONE);
   g.down(120,140,1,2500); g.health(false); assert(g.up(2600)==R::NONE && !g.ready());
+  g=ready(); g.down(120,140,1,2000); g.health(false); g.health(true);
+  assert(g.up(2300)==R::NONE); // maintenance cancels a held contact even after health returns
   g=ready(); g.down(120,140,1,2000); assert(g.up(2100)==R::TURN_ON);
   g.tick(5099); assert(g.pending); g.tick(5100); assert(!g.pending && g.timed_out && g.timeouts==1);
   g.imported(true,true,5200); assert(g.state && !g.timed_out && g.acknowledgements==0);

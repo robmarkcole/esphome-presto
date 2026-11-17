@@ -1,0 +1,7 @@
+{
+  "bytes": 16777216,
+  "sha256": "345912cb6cda72ce3f5d98ba06356f4d5901587365f192b077109f7ab97b134e",
+  "picotool_readback_verified": true,
+  "range_start": "0x10000000",
+  "range_end_exclusive": "0x11000000"
+}

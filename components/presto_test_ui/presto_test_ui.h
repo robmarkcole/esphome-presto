@@ -15,6 +15,7 @@ class PrestoTestUI : public Component, public touchscreen::TouchListener {
   Trigger<bool> *get_request_trigger() { return &request_trigger_; }
   void setup() override { touch_->register_listener(this); }
   void loop() override;
+  void set_maintenance(bool active);
   void set_connected(bool connected) { model_.connection(connected); }
   void import_state(const std::string &state);
   void touch(touchscreen::TouchPoint point) override;
@@ -31,6 +32,8 @@ class PrestoTestUI : public Component, public touchscreen::TouchListener {
  protected:
   void check_health_();
   Gesture model_;
+  bool maintenance_{false}, release_required_{false};
+  uint32_t maintenance_end_ms_{0};
   Trigger<bool> request_trigger_;
   presto_display::PrestoDisplay *panel_{nullptr};
   presto_touch_bus::PrestoTouchBus *bus_{nullptr};
