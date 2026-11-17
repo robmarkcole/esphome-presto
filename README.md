@@ -14,6 +14,10 @@ are not available yet. Hardware results below were recorded on **17 November 202
 
 ## Voice assistant status POC
 
+<img src="docs/images/presto-voice-status.jpg" alt="Pimoroni Presto running the Assist status POC, showing OFFICE VOICE, READY and the DETAILS button" width="640">
+
+*Photo of the running POC: 240×240 SRAM output doubled onto the physical panel.*
+
 Use [`presto-voice.yaml`](presto-voice.yaml) with an existing HA Assist satellite.
 The tested device is **Home Assistant Voice 09482b** in **Office**. The Presto
 imports its real state through the native API:
