@@ -2,7 +2,7 @@
 
 A proof-of-concept project for turning the [Pimoroni Presto](https://github.com/pimoroni/presto) into a Home Assistant touchscreen using ESPHome and its native API.
 
-**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Single-finger touch mapping and down/move/up events are also hardware-tested with display/networking active. PSRAM and OTA remain unvalidated or unimplemented.
+**Status: 240×240 SRAM display, Wi-Fi and encrypted native API hardware-tested together, including a real one-hour soak displaying Home Assistant Sun data and two user-confirmed cold boots.** Single-finger touch mapping and down/move/up events are also hardware-tested with display/networking active. A minimal touch control for a virtual HA test helper is also hardware-tested in both directions. PSRAM and OTA remain unvalidated or unimplemented.
 
 Start with [baseline build and recovery instructions](docs/baseline.md) and
 [recorded hardware results](docs/hardware-results.md). The normal configuration
@@ -23,6 +23,11 @@ identity and existing Home Assistant pairing.
 For touch bring-up, use `presto-touch.yaml` and read the [touch guide](docs/touch.md)
 and [recorded touch results](docs/touch-results.md). The diagnostic targets do not
 control Home Assistant devices.
+
+For the minimal HA control, use `presto-ui.yaml` with the virtual Presto UI Test
+helper and scoped HA automation. See the [UI setup guide](docs/ui.md) and
+[recorded two-way results](docs/ui-results.md). Normal taps, holds, cancellation
+and HA-originated state updates were tested on the plugged-in Presto.
 
 ## Feasibility
 
@@ -79,7 +84,7 @@ Implemented as `presto-combined.yaml`; see [measured results](docs/combined-resu
 
 ### 4. Add touch, then a minimal UI
 
-Touch diagnostics are implemented as `presto-touch.yaml`; see [measured results](docs/touch-results.md). Touch-driven Home Assistant controls and LVGL remain future work.
+Touch diagnostics are implemented as `presto-touch.yaml`; see [measured results](docs/touch-results.md). The minimal virtual-helper control is implemented as `presto-ui.yaml`; see [UI results](docs/ui-results.md). LVGL and production-device controls remain future work.
 
 - Confirm the actual touch controller, I²C address, pins, interrupt/reset behavior, and coordinate transforms from vendor sources and hardware. Evaluate an existing ESPHome driver only after checking those details.
 - The Zephyr project reports FT6236 touch clock-stretching problems with hardware I²C and uses software I²C. Treat that as a specific integration risk to reproduce, not proof that ESPHome has the same fault or that a stock driver will work.

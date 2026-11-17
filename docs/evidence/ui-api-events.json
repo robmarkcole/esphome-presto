@@ -1,0 +1,434 @@
+[
+  {
+    "utc": "2026-11-17T14:04:22.894509+00:00",
+    "elapsed_s": 0.59,
+    "name": "Home Assistant Connected",
+    "value": true
+  },
+  {
+    "utc": "2026-11-17T14:04:22.894583+00:00",
+    "elapsed_s": 0.59,
+    "name": "UI Ready",
+    "value": true
+  },
+  {
+    "utc": "2026-11-17T14:04:22.894598+00:00",
+    "elapsed_s": 0.59,
+    "name": "UI Pending",
+    "value": false
+  },
+  {
+    "utc": "2026-11-17T14:04:22.894801+00:00",
+    "elapsed_s": 0.591,
+    "name": "UI Requests",
+    "value": 0.0
+  },
+  {
+    "utc": "2026-11-17T14:04:22.894815+00:00",
+    "elapsed_s": 0.591,
+    "name": "UI Acknowledgements",
+    "value": 0.0
+  },
+  {
+    "utc": "2026-11-17T14:04:22.894828+00:00",
+    "elapsed_s": 0.591,
+    "name": "UI Timeouts",
+    "value": 0.0
+  },
+  {
+    "utc": "2026-11-17T14:04:22.894840+00:00",
+    "elapsed_s": 0.591,
+    "name": "UI Cancellations",
+    "value": 0.0
+  },
+  {
+    "utc": "2026-11-17T14:04:22.894851+00:00",
+    "elapsed_s": 0.591,
+    "name": "UI Last Ack Time",
+    "value": 0.0
+  },
+  {
+    "utc": "2026-11-17T14:04:22.894900+00:00",
+    "elapsed_s": 0.591,
+    "name": "UI Test State",
+    "value": "off"
+  },
+  {
+    "utc": "2026-11-17T14:06:18.540294+00:00",
+    "elapsed_s": 116.236,
+    "name": "UI Test Action",
+    "value": "turn_on"
+  },
+  {
+    "utc": "2026-11-17T14:06:18.645116+00:00",
+    "elapsed_s": 116.341,
+    "name": "UI Test State",
+    "value": "on"
+  },
+  {
+    "utc": "2026-11-17T14:06:19.348162+00:00",
+    "elapsed_s": 117.044,
+    "name": "UI Last Ack Time",
+    "value": 18.0
+  },
+  {
+    "utc": "2026-11-17T14:06:19.348487+00:00",
+    "elapsed_s": 117.044,
+    "name": "UI Requests",
+    "value": 1.0
+  },
+  {
+    "utc": "2026-11-17T14:06:19.348548+00:00",
+    "elapsed_s": 117.044,
+    "name": "UI Acknowledgements",
+    "value": 1.0
+  },
+  {
+    "utc": "2026-11-17T14:06:19.645589+00:00",
+    "elapsed_s": 117.341,
+    "name": "UI Test Action",
+    "value": "turn_off"
+  },
+  {
+    "utc": "2026-11-17T14:06:19.673160+00:00",
+    "elapsed_s": 117.369,
+    "name": "UI Ready",
+    "value": false
+  },
+  {
+    "utc": "2026-11-17T14:06:19.673183+00:00",
+    "elapsed_s": 117.369,
+    "name": "UI Pending",
+    "value": true
+  },
+  {
+    "utc": "2026-11-17T14:06:19.673196+00:00",
+    "elapsed_s": 117.369,
+    "name": "UI Test State",
+    "value": "off"
+  },
+  {
+    "utc": "2026-11-17T14:06:19.793219+00:00",
+    "elapsed_s": 117.489,
+    "name": "UI Ready",
+    "value": true
+  },
+  {
+    "utc": "2026-11-17T14:06:19.793257+00:00",
+    "elapsed_s": 117.489,
+    "name": "UI Pending",
+    "value": false
+  },
+  {
+    "utc": "2026-11-17T14:06:20.348463+00:00",
+    "elapsed_s": 118.044,
+    "name": "UI Acknowledgements",
+    "value": 2.0
+  },
+  {
+    "utc": "2026-11-17T14:06:20.348653+00:00",
+    "elapsed_s": 118.044,
+    "name": "UI Last Ack Time",
+    "value": 28.0
+  },
+  {
+    "utc": "2026-11-17T14:06:20.348807+00:00",
+    "elapsed_s": 118.045,
+    "name": "UI Requests",
+    "value": 2.0
+  },
+  {
+    "utc": "2026-11-17T14:06:23.252124+00:00",
+    "elapsed_s": 120.948,
+    "name": "UI Test Action",
+    "value": "turn_on"
+  },
+  {
+    "utc": "2026-11-17T14:06:23.307255+00:00",
+    "elapsed_s": 121.003,
+    "name": "UI Test State",
+    "value": "on"
+  },
+  {
+    "utc": "2026-11-17T14:06:24.052460+00:00",
+    "elapsed_s": 121.748,
+    "name": "UI Test Action",
+    "value": "turn_off"
+  },
+  {
+    "utc": "2026-11-17T14:06:24.125241+00:00",
+    "elapsed_s": 121.821,
+    "name": "UI Test State",
+    "value": "off"
+  },
+  {
+    "utc": "2026-11-17T14:06:24.346001+00:00",
+    "elapsed_s": 122.042,
+    "name": "UI Requests",
+    "value": 4.0
+  },
+  {
+    "utc": "2026-11-17T14:06:24.346119+00:00",
+    "elapsed_s": 122.042,
+    "name": "UI Acknowledgements",
+    "value": 4.0
+  },
+  {
+    "utc": "2026-11-17T14:06:24.346160+00:00",
+    "elapsed_s": 122.042,
+    "name": "UI Last Ack Time",
+    "value": 41.0
+  },
+  {
+    "utc": "2026-11-17T14:06:25.378744+00:00",
+    "elapsed_s": 123.075,
+    "name": "UI Test Action",
+    "value": "turn_on"
+  },
+  {
+    "utc": "2026-11-17T14:06:25.491671+00:00",
+    "elapsed_s": 123.188,
+    "name": "UI Ready",
+    "value": false
+  },
+  {
+    "utc": "2026-11-17T14:06:25.491754+00:00",
+    "elapsed_s": 123.188,
+    "name": "UI Pending",
+    "value": true
+  },
+  {
+    "utc": "2026-11-17T14:06:26.354289+00:00",
+    "elapsed_s": 124.05,
+    "name": "UI Requests",
+    "value": 5.0
+  },
+  {
+    "utc": "2026-11-17T14:06:26.813786+00:00",
+    "elapsed_s": 124.51,
+    "name": "UI Test State",
+    "value": "on"
+  },
+  {
+    "utc": "2026-11-17T14:06:26.937655+00:00",
+    "elapsed_s": 124.633,
+    "name": "UI Ready",
+    "value": true
+  },
+  {
+    "utc": "2026-11-17T14:06:26.937715+00:00",
+    "elapsed_s": 124.634,
+    "name": "UI Pending",
+    "value": false
+  },
+  {
+    "utc": "2026-11-17T14:06:27.347865+00:00",
+    "elapsed_s": 125.044,
+    "name": "UI Acknowledgements",
+    "value": 5.0
+  },
+  {
+    "utc": "2026-11-17T14:06:27.347998+00:00",
+    "elapsed_s": 125.044,
+    "name": "UI Last Ack Time",
+    "value": 1436.0
+  },
+  {
+    "utc": "2026-11-17T14:06:35.231179+00:00",
+    "elapsed_s": 132.927,
+    "name": "UI Test Action",
+    "value": "turn_off"
+  },
+  {
+    "utc": "2026-11-17T14:06:35.313111+00:00",
+    "elapsed_s": 133.009,
+    "name": "UI Test State",
+    "value": "off"
+  },
+  {
+    "utc": "2026-11-17T14:06:35.313156+00:00",
+    "elapsed_s": 133.009,
+    "name": "UI Last Ack Time",
+    "value": 21.0
+  },
+  {
+    "utc": "2026-11-17T14:06:35.313221+00:00",
+    "elapsed_s": 133.009,
+    "name": "UI Requests",
+    "value": 6.0
+  },
+  {
+    "utc": "2026-11-17T14:06:35.313228+00:00",
+    "elapsed_s": 133.009,
+    "name": "UI Acknowledgements",
+    "value": 6.0
+  },
+  {
+    "utc": "2026-11-17T14:06:36.660303+00:00",
+    "elapsed_s": 134.356,
+    "name": "UI Test Action",
+    "value": "turn_on"
+  },
+  {
+    "utc": "2026-11-17T14:06:36.777919+00:00",
+    "elapsed_s": 134.474,
+    "name": "UI Test State",
+    "value": "on"
+  },
+  {
+    "utc": "2026-11-17T14:06:37.382706+00:00",
+    "elapsed_s": 135.079,
+    "name": "UI Requests",
+    "value": 7.0
+  },
+  {
+    "utc": "2026-11-17T14:06:37.382786+00:00",
+    "elapsed_s": 135.079,
+    "name": "UI Acknowledgements",
+    "value": 7.0
+  },
+  {
+    "utc": "2026-11-17T14:06:43.916582+00:00",
+    "elapsed_s": 141.613,
+    "name": "UI Test Action",
+    "value": "turn_off"
+  },
+  {
+    "utc": "2026-11-17T14:06:44.033795+00:00",
+    "elapsed_s": 141.73,
+    "name": "UI Test State",
+    "value": "off"
+  },
+  {
+    "utc": "2026-11-17T14:06:44.349592+00:00",
+    "elapsed_s": 142.045,
+    "name": "UI Requests",
+    "value": 8.0
+  },
+  {
+    "utc": "2026-11-17T14:06:44.349692+00:00",
+    "elapsed_s": 142.045,
+    "name": "UI Last Ack Time",
+    "value": 14.0
+  },
+  {
+    "utc": "2026-11-17T14:06:44.349749+00:00",
+    "elapsed_s": 142.046,
+    "name": "UI Acknowledgements",
+    "value": 8.0
+  },
+  {
+    "utc": "2026-11-17T14:06:56.507330+00:00",
+    "elapsed_s": 154.203,
+    "name": "UI Test Action",
+    "value": "turn_on"
+  },
+  {
+    "utc": "2026-11-17T14:06:56.599292+00:00",
+    "elapsed_s": 154.295,
+    "name": "UI Test State",
+    "value": "on"
+  },
+  {
+    "utc": "2026-11-17T14:06:57.361791+00:00",
+    "elapsed_s": 155.058,
+    "name": "UI Acknowledgements",
+    "value": 9.0
+  },
+  {
+    "utc": "2026-11-17T14:06:57.361944+00:00",
+    "elapsed_s": 155.058,
+    "name": "UI Requests",
+    "value": 9.0
+  },
+  {
+    "utc": "2026-11-17T14:07:03.334004+00:00",
+    "elapsed_s": 161.03,
+    "name": "UI Cancellations",
+    "value": 1.0
+  },
+  {
+    "utc": "2026-11-17T14:07:05.350576+00:00",
+    "elapsed_s": 163.046,
+    "name": "UI Cancellations",
+    "value": 2.0
+  },
+  {
+    "utc": "2026-11-17T14:07:14.667482+00:00",
+    "elapsed_s": 172.363,
+    "name": "UI Test Action",
+    "value": "turn_off"
+  },
+  {
+    "utc": "2026-11-17T14:07:14.700070+00:00",
+    "elapsed_s": 172.396,
+    "name": "UI Test State",
+    "value": "off"
+  },
+  {
+    "utc": "2026-11-17T14:07:15.355020+00:00",
+    "elapsed_s": 173.051,
+    "name": "UI Acknowledgements",
+    "value": 10.0
+  },
+  {
+    "utc": "2026-11-17T14:07:15.355063+00:00",
+    "elapsed_s": 173.051,
+    "name": "UI Requests",
+    "value": 10.0
+  },
+  {
+    "utc": "2026-11-17T14:07:15.355086+00:00",
+    "elapsed_s": 173.051,
+    "name": "UI Last Ack Time",
+    "value": 16.0
+  },
+  {
+    "utc": "2026-11-17T14:07:15.379451+00:00",
+    "elapsed_s": 173.075,
+    "name": "UI Test Action",
+    "value": "turn_on"
+  },
+  {
+    "utc": "2026-11-17T14:07:15.461404+00:00",
+    "elapsed_s": 173.157,
+    "name": "UI Test State",
+    "value": "on"
+  },
+  {
+    "utc": "2026-11-17T14:07:16.337468+00:00",
+    "elapsed_s": 174.033,
+    "name": "UI Last Ack Time",
+    "value": 12.0
+  },
+  {
+    "utc": "2026-11-17T14:07:16.337555+00:00",
+    "elapsed_s": 174.033,
+    "name": "UI Acknowledgements",
+    "value": 11.0
+  },
+  {
+    "utc": "2026-11-17T14:07:16.337583+00:00",
+    "elapsed_s": 174.033,
+    "name": "UI Requests",
+    "value": 11.0
+  },
+  {
+    "utc": "2026-11-17T14:08:09.611477+00:00",
+    "elapsed_s": 227.307,
+    "name": "UI Test State",
+    "value": "off"
+  },
+  {
+    "utc": "2026-11-17T14:09:13.315601+00:00",
+    "elapsed_s": 291.011,
+    "name": "UI Test State",
+    "value": "on"
+  },
+  {
+    "utc": "2026-11-17T14:09:51.017124+00:00",
+    "elapsed_s": 328.713,
+    "name": "UI Test State",
+    "value": "off"
+  }
+]

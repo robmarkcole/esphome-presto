@@ -1,0 +1,1 @@
+UI gesture tests passed: release-only action, no optimistic state, cancellation, debounce, timeout, reconnect, timer wrap.

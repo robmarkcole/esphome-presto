@@ -1,0 +1,26 @@
+# Paste into the Home Assistant automation YAML editor after verifying the event entity ID.
+alias: Presto UI Test - apply touch request
+description: Apply fresh Presto touch requests only to the virtual Presto UI Test helper.
+triggers:
+  - trigger: state
+    entity_id: event.office_presto_baseline_ui_test_action
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.to_state is not none
+         and trigger.to_state.attributes.get('event_type') in ['turn_on', 'turn_off']
+         and 0 <= as_timestamp(now()) - as_timestamp(trigger.to_state.state, 0) < 2 }}
+actions:
+  - choose:
+      - conditions: "{{ trigger.to_state.attributes.event_type == 'turn_on' }}"
+        sequence:
+          - action: input_boolean.turn_on
+            target:
+              entity_id: input_boolean.presto_ui_test
+      - conditions: "{{ trigger.to_state.attributes.event_type == 'turn_off' }}"
+        sequence:
+          - action: input_boolean.turn_off
+            target:
+              entity_id: input_boolean.presto_ui_test
+mode: queued
+max: 5

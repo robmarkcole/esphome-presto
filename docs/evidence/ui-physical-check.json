@@ -1,0 +1,13 @@
+{
+  "source": "User physical observations in chat",
+  "report": "all ok",
+  "checks": [
+    "actual on/off state and button label",
+    "normal tap changes state",
+    "outside tap has no action",
+    "hold produces no action before release and one after release",
+    "inside-to-outside drag cancels",
+    "outside-to-inside drag does not arm",
+    "screen readable and stable"
+  ]
+}

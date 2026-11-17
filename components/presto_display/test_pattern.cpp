@@ -146,4 +146,28 @@ void PrestoDisplay::draw_touch_test(int x, int y, bool pressed, uint32_t downs, 
   old_y_ = 170;
   filled_rectangle(old_x_,old_y_,12,12,magenta);
 }
+void PrestoDisplay::draw_control_screen(int state, int status, bool pressed, bool ready) {
+  const int key=(state+1) | (status<<2) | (pressed<<5) | (ready<<6);
+  if (key == control_key_) return;
+  const Color black(0,0,0), white(255,255,255), green(0,220,100), grey(90,90,90);
+  if (control_key_ < 0) {
+    fill(black);
+    text_(36,12,"PRESTO UI TEST",white,2);
+    text_(72,38,"HOME ASSISTANT",grey);
+    text_(66,226,"VIRTUAL TEST ONLY",grey);
+  }
+  const char *state_text=state < 0 ? "UNKNOWN" : state ? "ON" : "OFF";
+  if (control_key_ < 0 || (control_key_ & 3) != (key & 3)) {
+    filled_rectangle(12,52,216,36,black);
+    text_(120-static_cast<int>(strlen(state_text))*9,56,state_text,state == 1 ? green : white,3);
+  }
+  const Color button=ready ? (pressed ? Color(40,130,220) : Color(10,60,120)) : Color(35,35,35);
+  filled_rectangle(24,108,192,68,button);
+  rectangle(24,108,192,68,ready ? white : grey);
+  const char *label=status == 3 ? "WAITING" : !ready ? "UNAVAILABLE" : state == 1 ? "TURN OFF" : "TURN ON";
+  text_(120-static_cast<int>(strlen(label))*6,134,label,white,2);
+  const char *statuses[]={"HA DISCONNECTED","TOUCH ERROR","WAITING FOR STATE","WAITING FOR HA","NO RESPONSE","CONNECTED"};
+  opaque_text_(12,194,statuses[status],status == 5 ? green : white,1,36);
+  control_key_=key;
+}
 }  // namespace esphome::presto_display

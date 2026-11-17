@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-11-17T14:04:22.304241+00:00",
+  "passed": true,
+  "test": "physical_ui_bidirectional_observation",
+  "observed_seconds": 439.52,
+  "api_probes": 214,
+  "rpc_median_ms": 10.81,
+  "rpc_max_ms": 1322.646,
+  "free_heap_min": 318192.0,
+  "ui_requests": 11.0,
+  "ui_acknowledgements": 11.0,
+  "ui_cancellations": 2.0,
+  "ui_timeouts": 0.0,
+  "finished_utc": "2026-11-17T14:11:41.824036+00:00",
+  "api_sample_count": 214,
+  "free_heap_max": 318912.0,
+  "max_loop_ms": 35.0,
+  "max_touch_bus_us": 3031.0,
+  "device_uptime_first_s": 41.15399932861328,
+  "device_uptime_last_s": 481.15399169921875
+}

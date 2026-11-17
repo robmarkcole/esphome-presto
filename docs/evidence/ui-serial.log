@@ -1,0 +1,311 @@
+MONITOR: opened USB serial
+[I][presto_display:274]: SCAN uptime_ms=5403 frames=286 renders=43 fps=57.14 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=321992 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=10404 frames=570 renders=93 fps=56.79 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=321760 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=15411 frames=855 renders=143 fps=56.92 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=321816 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[D][main:078]: HA_IMPORT elevation=13.59
+[D][main:949]: HA_IMPORT state=above_horizon
+[I][presto_test_ui:025]: UI_STATE ms=19208 state=off known=1 pending=0 requests=0 acks=0 ack_ms=0
+[I][presto_display:274]: SCAN uptime_ms=20411 frames=1139 renders=193 fps=56.80 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318912 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=25422 frames=1424 renders=243 fps=56.87 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318912 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=30429 frames=1709 renders=293 fps=56.92 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318912 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=35435 frames=1993 renders=343 fps=56.73 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318912 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=40436 frames=2277 renders=393 fps=56.79 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318912 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=45446 frames=2562 renders=443 fps=56.89 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318912 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=50457 frames=2847 renders=493 fps=56.87 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318304 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=55466 frames=3131 renders=544 fps=56.70 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318304 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=60481 frames=3416 renders=594 fps=56.83 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318304 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=65483 frames=3701 renders=644 fps=56.98 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318304 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=70490 frames=3985 renders=694 fps=56.72 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318304 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=75492 frames=4269 renders=744 fps=56.78 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318304 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=80496 frames=4554 renders=794 fps=56.95 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=85510 frames=4839 renders=844 fps=56.84 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=90522 frames=5124 renders=894 fps=56.86 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=95530 frames=5408 renders=944 fps=56.71 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=100536 frames=5693 renders=994 fps=56.93 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=105544 frames=5977 renders=1044 fps=56.71 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=110549 frames=6262 renders=1094 fps=56.94 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=115555 frames=6546 renders=1144 fps=56.73 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=120562 frames=6831 renders=1194 fps=56.92 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=125574 frames=7116 renders=1244 fps=56.86 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=130579 frames=7400 renders=1295 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=135581 frames=7684 renders=1345 fps=56.78 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318264 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[D][main:078]: HA_IMPORT elevation=13.24
+[I][presto_display:274]: SCAN uptime_ms=140595 frames=7969 renders=1395 fps=56.84 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318248 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=145600 frames=8254 renders=1445 fps=56.94 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318248 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=150613 frames=8539 renders=1495 fps=56.85 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318248 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=155618 frames=8823 renders=1545 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318248 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=160630 frames=9108 renders=1595 fps=56.86 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318248 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][touch_test:049]: TOUCH event=DOWN ms=163310 id=0 raw=169/283 xy=84/141 d=1 m=0 u=0
+[I][presto_test_ui:033]: UI_DOWN ms=163311 xy=84/141 armed=1
+[I][touch_test:061]: TOUCH event=UP ms=163445 xy=84/141 d=1 m=0 u=1
+[I][presto_test_ui:044]: UI_UP ms=163445 requests=1 cancels=0
+[I][presto_test_ui:047]: UI_REQUEST ms=163445 target=on count=1
+[I][presto_test_ui:025]: UI_STATE ms=163463 state=on known=1 pending=0 requests=1 acks=1 ack_ms=18
+[I][presto_test_ui:028]: UI_ACK ms=163463 count=1 latency_ms=18
+[I][touch_test:049]: TOUCH event=DOWN ms=164450 id=0 raw=120/286 xy=60/143 d=2 m=0 u=1
+[I][presto_test_ui:033]: UI_DOWN ms=164450 xy=60/143 armed=1
+[I][touch_test:061]: TOUCH event=UP ms=164562 xy=60/143 d=2 m=0 u=2
+[I][presto_test_ui:044]: UI_UP ms=164562 requests=2 cancels=0
+[I][presto_test_ui:047]: UI_REQUEST ms=164562 target=off count=2
+[I][presto_test_ui:025]: UI_STATE ms=164590 state=off known=1 pending=0 requests=2 acks=2 ack_ms=28
+[I][presto_test_ui:028]: UI_ACK ms=164590 count=2 latency_ms=28
+[I][presto_display:274]: SCAN uptime_ms=165632 frames=9392 renders=1645 fps=56.78 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][touch_test:049]: TOUCH event=DOWN ms=168089 id=0 raw=112/279 xy=56/139 d=3 m=0 u=2
+[I][presto_test_ui:033]: UI_DOWN ms=168090 xy=56/139 armed=1
+[I][touch_test:061]: TOUCH event=UP ms=168160 xy=56/139 d=3 m=0 u=3
+[I][presto_test_ui:044]: UI_UP ms=168161 requests=3 cancels=0
+[I][presto_test_ui:047]: UI_REQUEST ms=168161 target=on count=3
+[I][presto_test_ui:025]: UI_STATE ms=168190 state=on known=1 pending=0 requests=3 acks=3 ack_ms=29
+[I][presto_test_ui:028]: UI_ACK ms=168191 count=3 latency_ms=29
+[I][touch_test:049]: TOUCH event=DOWN ms=168914 id=0 raw=104/283 xy=52/141 d=4 m=0 u=3
+[I][presto_test_ui:033]: UI_DOWN ms=168915 xy=52/141 armed=1
+[I][touch_test:061]: TOUCH event=UP ms=168966 xy=52/141 d=4 m=0 u=4
+[I][presto_test_ui:044]: UI_UP ms=168967 requests=4 cancels=0
+[I][presto_test_ui:047]: UI_REQUEST ms=168967 target=off count=4
+[I][presto_test_ui:025]: UI_STATE ms=169008 state=off known=1 pending=0 requests=4 acks=4 ack_ms=41
+[I][presto_test_ui:028]: UI_ACK ms=169008 count=4 latency_ms=41
+[I][touch_test:049]: TOUCH event=DOWN ms=170215 id=0 raw=101/297 xy=50/148 d=5 m=0 u=4
+[I][presto_test_ui:033]: UI_DOWN ms=170215 xy=50/148 armed=1
+[I][touch_test:061]: TOUCH event=UP ms=170290 xy=50/148 d=5 m=0 u=5
+[I][presto_test_ui:044]: UI_UP ms=170290 requests=5 cancels=0
+[I][presto_test_ui:047]: UI_REQUEST ms=170291 target=on count=5
+[I][presto_display:274]: SCAN uptime_ms=170638 frames=9677 renders=1695 fps=56.93 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_test_ui:025]: UI_STATE ms=171726 state=on known=1 pending=0 requests=5 acks=5 ack_ms=1436
+[I][presto_test_ui:028]: UI_ACK ms=171726 count=5 latency_ms=1436
+[I][touch_test:049]: TOUCH event=DOWN ms=174371 id=0 raw=58/138 xy=29/69 d=6 m=0 u=5
+[I][presto_test_ui:033]: UI_DOWN ms=174371 xy=29/69 armed=0
+[I][touch_test:061]: TOUCH event=UP ms=174461 xy=29/69 d=6 m=0 u=6
+[I][presto_test_ui:044]: UI_UP ms=174461 requests=5 cancels=0
+[I][touch_test:049]: TOUCH event=DOWN ms=175122 id=0 raw=65/120 xy=32/60 d=7 m=0 u=6
+[I][presto_test_ui:033]: UI_DOWN ms=175122 xy=32/60 armed=0
+[I][touch_test:061]: TOUCH event=UP ms=175208 xy=32/60 d=7 m=0 u=7
+[I][presto_test_ui:044]: UI_UP ms=175209 requests=5 cancels=0
+[I][presto_display:274]: SCAN uptime_ms=175646 frames=9961 renders=1745 fps=56.71 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][touch_test:049]: TOUCH event=DOWN ms=175699 id=0 raw=54/106 xy=27/53 d=8 m=0 u=7
+[I][presto_test_ui:033]: UI_DOWN ms=175700 xy=27/53 armed=0
+[I][touch_test:061]: TOUCH event=UP ms=175787 xy=27/53 d=8 m=0 u=8
+[I][presto_test_ui:044]: UI_UP ms=175787 requests=5 cancels=0
+[I][touch_test:049]: TOUCH event=DOWN ms=177936 id=0 raw=111/415 xy=55/207 d=9 m=0 u=8
+[I][presto_test_ui:033]: UI_DOWN ms=177936 xy=55/207 armed=0
+[I][touch_test:061]: TOUCH event=UP ms=178044 xy=55/207 d=9 m=0 u=9
+[I][presto_test_ui:044]: UI_UP ms=178044 requests=5 cancels=0
+[I][touch_test:049]: TOUCH event=DOWN ms=178284 id=0 raw=108/417 xy=54/208 d=10 m=0 u=9
+[I][presto_test_ui:033]: UI_DOWN ms=178285 xy=54/208 armed=0
+[I][touch_test:061]: TOUCH event=UP ms=178372 xy=54/208 d=10 m=0 u=10
+[I][presto_test_ui:044]: UI_UP ms=178373 requests=5 cancels=0
+[I][touch_test:049]: TOUCH event=DOWN ms=178592 id=0 raw=205/448 xy=102/224 d=11 m=0 u=10
+[I][presto_test_ui:033]: UI_DOWN ms=178593 xy=102/224 armed=0
+[I][touch_test:061]: TOUCH event=UP ms=178698 xy=102/224 d=11 m=0 u=11
+[I][presto_test_ui:044]: UI_UP ms=178699 requests=5 cancels=0
+[I][touch_test:049]: TOUCH event=DOWN ms=178852 id=0 raw=240/408 xy=120/204 d=12 m=0 u=11
+[I][presto_test_ui:033]: UI_DOWN ms=178852 xy=120/204 armed=0
+[I][touch_test:061]: TOUCH event=UP ms=178924 xy=120/204 d=12 m=0 u=12
+[I][presto_test_ui:044]: UI_UP ms=178925 requests=5 cancels=0
+[I][touch_test:049]: TOUCH event=DOWN ms=179571 id=0 raw=60/129 xy=30/64 d=13 m=0 u=12
+[I][presto_test_ui:033]: UI_DOWN ms=179572 xy=30/64 armed=0
+[I][touch_test:061]: TOUCH event=UP ms=179696 xy=30/64 d=13 m=0 u=13
+[I][presto_test_ui:044]: UI_UP ms=179696 requests=5 cancels=0
+[I][touch_test:049]: TOUCH event=DOWN ms=180099 id=0 raw=152/306 xy=76/153 d=14 m=0 u=13
+[I][presto_test_ui:033]: UI_DOWN ms=180099 xy=76/153 armed=1
+[I][touch_test:061]: TOUCH event=UP ms=180134 xy=76/153 d=14 m=0 u=14
+[I][presto_test_ui:044]: UI_UP ms=180134 requests=6 cancels=0
+[I][presto_test_ui:047]: UI_REQUEST ms=180134 target=off count=6
+[I][presto_test_ui:025]: UI_STATE ms=180155 state=off known=1 pending=0 requests=6 acks=6 ack_ms=21
+[I][presto_test_ui:028]: UI_ACK ms=180156 count=6 latency_ms=21
+[I][presto_display:274]: SCAN uptime_ms=180649 frames=10246 renders=1795 fps=56.97 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][touch_test:049]: TOUCH event=DOWN ms=180768 id=0 raw=170/427 xy=85/213 d=15 m=0 u=14
+[I][presto_test_ui:033]: UI_DOWN ms=180769 xy=85/213 armed=0
+[I][touch_test:061]: TOUCH event=UP ms=180876 xy=85/213 d=15 m=0 u=15
+[I][presto_test_ui:044]: UI_UP ms=180877 requests=6 cancels=0
+[I][touch_test:049]: TOUCH event=DOWN ms=181482 id=0 raw=117/286 xy=58/143 d=16 m=0 u=15
+[I][presto_test_ui:033]: UI_DOWN ms=181482 xy=58/143 armed=1
+[I][touch_test:061]: TOUCH event=UP ms=181571 xy=58/143 d=16 m=0 u=16
+[I][presto_test_ui:044]: UI_UP ms=181572 requests=7 cancels=0
+[I][presto_test_ui:047]: UI_REQUEST ms=181572 target=on count=7
+[I][presto_test_ui:025]: UI_STATE ms=181593 state=on known=1 pending=0 requests=7 acks=7 ack_ms=21
+[I][presto_test_ui:028]: UI_ACK ms=181593 count=7 latency_ms=21
+[I][presto_display:274]: SCAN uptime_ms=185654 frames=10530 renders=1845 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][touch_test:049]: TOUCH event=DOWN ms=186140 id=0 raw=132/297 xy=66/148 d=17 m=0 u=16
+[I][presto_test_ui:033]: UI_DOWN ms=186140 xy=66/148 armed=1
+[I][touch_test:061]: TOUCH event=UP ms=188829 xy=66/148 d=17 m=0 u=17
+[I][presto_test_ui:044]: UI_UP ms=188829 requests=8 cancels=0
+[I][presto_test_ui:047]: UI_REQUEST ms=188829 target=off count=8
+[I][presto_test_ui:025]: UI_STATE ms=188843 state=off known=1 pending=0 requests=8 acks=8 ack_ms=14
+[I][presto_test_ui:028]: UI_ACK ms=188843 count=8 latency_ms=14
+[I][presto_display:274]: SCAN uptime_ms=190659 frames=10815 renders=1895 fps=56.94 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=195659 frames=11099 renders=1945 fps=56.80 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][touch_test:049]: TOUCH event=DOWN ms=199056 id=0 raw=126/289 xy=63/144 d=18 m=0 u=17
+[I][presto_test_ui:033]: UI_DOWN ms=199056 xy=63/144 armed=1
+[I][presto_display:274]: SCAN uptime_ms=200673 frames=11384 renders=1995 fps=56.84 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318184 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][touch_test:061]: TOUCH event=UP ms=201426 xy=63/144 d=18 m=0 u=18
+[I][presto_test_ui:044]: UI_UP ms=201427 requests=9 cancels=0
+[I][presto_test_ui:047]: UI_REQUEST ms=201427 target=on count=9
+[I][presto_test_ui:025]: UI_STATE ms=201441 state=on known=1 pending=0 requests=9 acks=9 ack_ms=14
+[I][presto_test_ui:028]: UI_ACK ms=201441 count=9 latency_ms=14
+[I][presto_display:274]: SCAN uptime_ms=205673 frames=11668 renders=2045 fps=56.80 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][touch_test:049]: TOUCH event=DOWN ms=207119 id=0 raw=114/295 xy=57/147 d=19 m=0 u=18
+[I][presto_test_ui:033]: UI_DOWN ms=207120 xy=57/147 armed=1
+[I][touch_test:055]: TOUCH event=MOVE ms=207844 id=0 raw=111/281 xy=55/140 d=19 m=1 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=207863 id=0 raw=108/268 xy=54/134 d=19 m=2 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=207881 id=0 raw=106/256 xy=53/128 d=19 m=3 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=207899 id=0 raw=101/229 xy=50/114 d=19 m=4 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=207934 id=0 raw=97/204 xy=48/102 d=19 m=5 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=207953 id=0 raw=95/190 xy=47/95 d=19 m=6 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=207971 id=0 raw=88/159 xy=44/79 d=19 m=7 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=207998 id=0 raw=84/143 xy=42/71 d=19 m=8 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=208017 id=0 raw=76/119 xy=38/59 d=19 m=9 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=208035 id=0 raw=73/111 xy=36/55 d=19 m=10 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=208054 id=0 raw=70/105 xy=35/52 d=19 m=11 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=208072 id=0 raw=66/95 xy=33/47 d=19 m=12 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=208090 id=0 raw=63/89 xy=31/44 d=19 m=13 u=18
+[I][touch_test:055]: TOUCH event=MOVE ms=208109 id=0 raw=62/85 xy=31/42 d=19 m=14 u=18
+[I][touch_test:061]: TOUCH event=UP ms=208125 xy=31/42 d=19 m=14 u=19
+[I][presto_test_ui:044]: UI_UP ms=208125 requests=9 cancels=1
+[I][touch_test:049]: TOUCH event=DOWN ms=208964 id=0 raw=140/310 xy=70/155 d=20 m=14 u=19
+[I][presto_test_ui:033]: UI_DOWN ms=208964 xy=70/155 armed=1
+[I][touch_test:055]: TOUCH event=MOVE ms=209527 id=0 raw=138/305 xy=69/152 d=20 m=15 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209546 id=0 raw=135/291 xy=67/145 d=20 m=16 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209563 id=0 raw=134/285 xy=67/142 d=20 m=17 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209581 id=0 raw=130/267 xy=65/133 d=20 m=18 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209616 id=0 raw=121/216 xy=60/108 d=20 m=19 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209635 id=0 raw=118/199 xy=59/99 d=20 m=20 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209652 id=0 raw=115/180 xy=57/90 d=20 m=21 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209670 id=0 raw=106/139 xy=53/69 d=20 m=22 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209698 id=0 raw=93/107 xy=46/53 d=20 m=23 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209716 id=0 raw=87/95 xy=43/47 d=20 m=24 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209734 id=0 raw=81/84 xy=40/42 d=20 m=25 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209752 id=0 raw=76/74 xy=38/37 d=20 m=26 u=19
+[I][touch_test:055]: TOUCH event=MOVE ms=209770 id=0 raw=54/24 xy=27/12 d=20 m=27 u=19
+[I][touch_test:061]: TOUCH event=UP ms=209787 xy=27/12 d=20 m=27 u=20
+[I][presto_test_ui:044]: UI_UP ms=209787 requests=9 cancels=2
+[I][presto_display:274]: SCAN uptime_ms=210683 frames=11953 renders=2095 fps=56.89 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][touch_test:049]: TOUCH event=DOWN ms=214089 id=0 raw=119/444 xy=59/222 d=21 m=27 u=20
+[I][presto_test_ui:033]: UI_DOWN ms=214090 xy=59/222 armed=0
+[I][touch_test:055]: TOUCH event=MOVE ms=214463 id=0 raw=119/433 xy=59/216 d=21 m=28 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214482 id=0 raw=119/428 xy=59/214 d=21 m=29 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214500 id=0 raw=119/413 xy=59/206 d=21 m=30 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214518 id=0 raw=119/391 xy=59/195 d=21 m=31 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214537 id=0 raw=119/378 xy=59/189 d=21 m=32 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214555 id=0 raw=119/366 xy=59/183 d=21 m=33 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214573 id=0 raw=119/353 xy=59/176 d=21 m=34 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214592 id=0 raw=119/331 xy=59/165 d=21 m=35 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214610 id=0 raw=119/321 xy=59/160 d=21 m=36 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214628 id=0 raw=118/313 xy=59/156 d=21 m=37 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214663 id=0 raw=118/298 xy=59/149 d=21 m=38 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214682 id=0 raw=117/295 xy=58/147 d=21 m=39 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214700 id=0 raw=117/292 xy=58/146 d=21 m=40 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214718 id=0 raw=117/289 xy=58/144 d=21 m=41 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214754 id=0 raw=117/287 xy=58/143 d=21 m=42 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=214971 id=0 raw=115/286 xy=57/143 d=21 m=43 u=20
+[I][touch_test:055]: TOUCH event=MOVE ms=215008 id=0 raw=115/285 xy=57/142 d=21 m=44 u=20
+[I][touch_test:061]: TOUCH event=UP ms=215077 xy=57/142 d=21 m=44 u=21
+[I][presto_test_ui:044]: UI_UP ms=215077 requests=9 cancels=2
+[I][presto_display:274]: SCAN uptime_ms=215697 frames=12238 renders=2146 fps=56.84 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][touch_test:049]: TOUCH event=DOWN ms=215768 id=0 raw=136/453 xy=68/226 d=22 m=44 u=21
+[I][presto_test_ui:033]: UI_DOWN ms=215769 xy=68/226 armed=0
+[I][touch_test:055]: TOUCH event=MOVE ms=216057 id=0 raw=134/437 xy=67/218 d=22 m=45 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216075 id=0 raw=134/424 xy=67/212 d=22 m=46 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216093 id=0 raw=132/404 xy=66/202 d=22 m=47 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216111 id=0 raw=131/385 xy=65/192 d=22 m=48 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216130 id=0 raw=128/354 xy=64/177 d=22 m=49 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216149 id=0 raw=127/343 xy=63/171 d=22 m=50 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216180 id=0 raw=125/328 xy=62/164 d=22 m=51 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216198 id=0 raw=124/323 xy=62/161 d=22 m=52 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216217 id=0 raw=124/317 xy=62/158 d=22 m=53 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216234 id=0 raw=123/316 xy=61/158 d=22 m=54 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216252 id=0 raw=123/315 xy=61/157 d=22 m=55 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216489 id=0 raw=121/314 xy=60/157 d=22 m=56 u=21
+[I][touch_test:055]: TOUCH event=MOVE ms=216542 id=0 raw=121/312 xy=60/156 d=22 m=57 u=21
+[I][touch_test:061]: TOUCH event=UP ms=216559 xy=60/156 d=22 m=57 u=22
+[I][presto_test_ui:044]: UI_UP ms=216560 requests=9 cancels=2
+[I][touch_test:049]: TOUCH event=DOWN ms=219497 id=0 raw=123/286 xy=61/143 d=23 m=57 u=22
+[I][presto_test_ui:033]: UI_DOWN ms=219497 xy=61/143 armed=1
+[I][touch_test:061]: TOUCH event=UP ms=219585 xy=61/143 d=23 m=57 u=23
+[I][presto_test_ui:044]: UI_UP ms=219585 requests=10 cancels=2
+[I][presto_test_ui:047]: UI_REQUEST ms=219585 target=off count=10
+[I][presto_test_ui:025]: UI_STATE ms=219601 state=off known=1 pending=0 requests=10 acks=10 ack_ms=16
+[I][presto_test_ui:028]: UI_ACK ms=219601 count=10 latency_ms=16
+[I][touch_test:049]: TOUCH event=DOWN ms=220262 id=0 raw=105/294 xy=52/147 d=24 m=57 u=23
+[I][presto_test_ui:033]: UI_DOWN ms=220262 xy=52/147 armed=1
+[I][touch_test:061]: TOUCH event=UP ms=220298 xy=52/147 d=24 m=57 u=24
+[I][presto_test_ui:044]: UI_UP ms=220298 requests=11 cancels=2
+[I][presto_test_ui:047]: UI_REQUEST ms=220298 target=on count=11
+[I][presto_test_ui:025]: UI_STATE ms=220311 state=on known=1 pending=0 requests=11 acks=11 ack_ms=12
+[I][presto_test_ui:028]: UI_ACK ms=220311 count=11 latency_ms=12
+[I][presto_display:274]: SCAN uptime_ms=220703 frames=12522 renders=2196 fps=56.73 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=225707 frames=12806 renders=2246 fps=56.75 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=230708 frames=13091 renders=2296 fps=56.99 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=235713 frames=13375 renders=2346 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=240728 frames=13660 renders=2396 fps=56.83 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=245743 frames=13945 renders=2446 fps=56.83 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=250748 frames=14229 renders=2496 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=255750 frames=14514 renders=2546 fps=56.98 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=260755 frames=14798 renders=2596 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=265755 frames=15082 renders=2646 fps=56.80 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=270766 frames=15367 renders=2696 fps=56.87 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_test_ui:025]: UI_STATE ms=274414 state=off known=1 pending=0 requests=11 acks=11 ack_ms=12
+[I][presto_display:274]: SCAN uptime_ms=275777 frames=15652 renders=2746 fps=56.87 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=280782 frames=15936 renders=2796 fps=56.74 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=285787 frames=16221 renders=2846 fps=56.94 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=290790 frames=16505 renders=2896 fps=56.77 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=295791 frames=16789 renders=2946 fps=56.79 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=300802 frames=17074 renders=2997 fps=56.87 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=305809 frames=17359 renders=3047 fps=56.92 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=310822 frames=17644 renders=3097 fps=56.85 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318232 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=315834 frames=17928 renders=3147 fps=56.66 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=320847 frames=18213 renders=3197 fps=56.85 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=325854 frames=18498 renders=3247 fps=56.92 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=330860 frames=18782 renders=3297 fps=56.73 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=335870 frames=19067 renders=3347 fps=56.89 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_test_ui:025]: UI_STATE ms=338115 state=on known=1 pending=0 requests=11 acks=11 ack_ms=12
+[I][presto_display:274]: SCAN uptime_ms=340882 frames=19352 renders=3397 fps=56.86 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=345895 frames=19637 renders=3448 fps=56.85 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=350895 frames=19921 renders=3498 fps=56.80 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=355902 frames=20206 renders=3548 fps=56.92 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=360917 frames=20491 renders=3598 fps=56.83 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=365924 frames=20775 renders=3648 fps=56.72 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=370932 frames=21060 renders=3698 fps=56.91 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_test_ui:025]: UI_STATE ms=375829 state=off known=1 pending=0 requests=11 acks=11 ack_ms=12
+[I][presto_display:274]: SCAN uptime_ms=375946 frames=21345 renders=3748 fps=56.84 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[D][main:078]: HA_IMPORT elevation=12.89
+[I][presto_display:274]: SCAN uptime_ms=380947 frames=21629 renders=3798 fps=56.79 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=385947 frames=21913 renders=3848 fps=56.80 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=390961 frames=22198 renders=3898 fps=56.84 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=395974 frames=22483 renders=3948 fps=56.85 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=400984 frames=22768 renders=3998 fps=56.89 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=405992 frames=23052 renders=4048 fps=56.71 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=410996 frames=23337 renders=4098 fps=56.95 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=416012 frames=23622 renders=4149 fps=56.82 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=421019 frames=23906 renders=4199 fps=56.72 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=426033 frames=24191 renders=4249 fps=56.84 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=431048 frames=24476 renders=4299 fps=56.83 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=436053 frames=24761 renders=4349 fps=56.94 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=441056 frames=25045 renders=4399 fps=56.77 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=446064 frames=25330 renders=4449 fps=56.91 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=451076 frames=25614 renders=4499 fps=56.66 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=456086 frames=25899 renders=4549 fps=56.89 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=461091 frames=26184 renders=4599 fps=56.94 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=466092 frames=26468 renders=4649 fps=56.79 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=471108 frames=26753 renders=4700 fps=56.82 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=476117 frames=27037 renders=4750 fps=56.70 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=481127 frames=27322 renders=4800 fps=56.89 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=486141 frames=27607 renders=4850 fps=56.84 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318192 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=491154 frames=27892 renders=4900 fps=56.85 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=496156 frames=28176 renders=4950 fps=56.78 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=501158 frames=28461 renders=5000 fps=56.98 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=506170 frames=28745 renders=5050 fps=56.66 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=511185 frames=29030 renders=5100 fps=56.83 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=516200 frames=29315 renders=5150 fps=56.83 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=521203 frames=29600 renders=5201 fps=56.97 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=526218 frames=29885 renders=5251 fps=56.83 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=531233 frames=30170 renders=5301 fps=56.83 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=536246 frames=30455 renders=5351 fps=56.85 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=541250 frames=30739 renders=5401 fps=56.75 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=546256 frames=31024 renders=5451 fps=56.93 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=551273 frames=31309 renders=5501 fps=56.81 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=556280 frames=31593 renders=5551 fps=56.72 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=561281 frames=31877 renders=5601 fps=56.79 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=566290 frames=32162 renders=5651 fps=56.90 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=571294 frames=32446 renders=5701 fps=56.75 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=576308 frames=32731 renders=5752 fps=56.84 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0
+[I][presto_display:274]: SCAN uptime_ms=581311 frames=33016 renders=5802 fps=56.97 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=318800 max_render_us=22793 fb=0x200151f8 sm=0/1 dma=0/1 pio_claims=0/3/1 dma_claims=f overlay_paints=0

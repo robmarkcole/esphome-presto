@@ -1,0 +1,19 @@
+{
+  "configuration": "presto-ui.yaml",
+  "esphome": "2026.10.2",
+  "arduino_pico": "6.1.1",
+  "pico_sdk": "2.3.0",
+  "gcc": "16.1.0",
+  "static_ram_bytes": 84068,
+  "flash_bytes": 474776,
+  "framebuffer_bytes": 115200,
+  "guard_bytes": 32,
+  "framebuffer_address": "0x200151f8",
+  "firmware_sha256": "002b2b3b24c890d2f637aba06ccd7a52c789f51bb18968a9eedbc6ecdb227116",
+  "build_time": "2026-11-17 14:01:29 +0000",
+  "helper_entity_id": "input_boolean.presto_ui_test",
+  "event_entity_id": "event.office_presto_baseline_ui_test_action",
+  "ha_automation_id": "1794924299489",
+  "ha_automation_name": "Presto UI Test - apply touch request",
+  "home_assistant_service_permission_changed": false
+}
