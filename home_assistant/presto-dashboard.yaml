@@ -1,0 +1,86 @@
+# Home Assistant package. Set the hourly provider and add the RDM secret in HA.
+template:
+  - triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: time_pattern
+        minutes: "/10"
+    actions:
+      - variables:
+          provider: weather.forecast_home
+      - action: weather.get_forecasts
+        target:
+          entity_id: "{{ provider }}"
+        data:
+          type: hourly
+        response_variable: outlook
+    sensor:
+      - name: Presto Forecast
+        unique_id: presto_hourly_forecast
+        state: >-
+          {% set stamp = as_timestamp(now()) | int %}
+          {% set slots = outlook.get(provider, {}).get('forecast', []) or [] %}
+          {% set hour = stamp - stamp % 3600 %}
+          {% set first = as_timestamp(slots[0].datetime | default(none), 0) if slots else 0 %}
+          {% set start = hour + 3600 if first == hour + 3600 else hour %}
+          {% set ns = namespace(hours=[], wet='', peak=-1, temps=[], snow=false) %}
+          {% for f in slots %}
+            {% set t = as_timestamp(f.datetime | default(none), 0) | int %}
+            {% if start <= t < start + 21600 and t not in ns.hours %}
+              {% set condition = f.condition | default('', true) %}
+              {% set amount = f.precipitation | default(none) | float(-1) %}
+              {% set chance = f.precipitation_probability | default(none) | int(-1) %}
+              {% if amount >= 0 or condition in ['sunny','clear-night','cloudy','partlycloudy',
+                   'fog','windy','windy-variant','rainy','pouring','lightning-rainy','snowy-rainy','snowy','hail'] %}
+                {% set ns.hours = ns.hours + [t] %}
+              {% endif %}
+              {% if condition in ['snowy','hail'] %}
+                {% set ns.snow = true %}
+              {% elif not ns.wet and (amount > 0 or condition in ['rainy','pouring','lightning-rainy','snowy-rainy']) %}
+                {% set ns.wet = t | timestamp_custom('%H:%M', true) %}
+              {% endif %}
+              {% set ns.peak = [chance, ns.peak] | max %}
+              {% if f.temperature is defined and f.temperature is number %}
+                {% set ns.temps = ns.temps + [f.temperature | round(0) | int] %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% if ns.wet %}
+            {% set title = 'RAIN ' ~ ns.wet %}
+          {% elif ns.snow %}
+            {% set title = 'SNOW OR HAIL' %}
+          {% elif ns.peak > 0 %}
+            {% set title = 'PRECIP ' ~ ns.peak ~ '%' %}
+          {% elif ns.hours | length == 6 %}
+            {% set title = 'DRY' %}
+          {% else %}
+            {% set title = 'INCOMPLETE' %}
+          {% endif %}
+          {% set unit = state_attr(provider, 'temperature_unit') | default('', true) | replace('°','') %}
+          {% set temps = ((ns.temps|min) ~ '-' ~ (ns.temps|max) ~ unit) if ns.temps else '' %}
+          {{ stamp }}|{{ title }}|{{ temps }}{{ (' MAX ' ~ ns.peak ~ '%') if ns.wet and ns.peak >= 0 else '' }}
+
+sensor:
+  - platform: rest
+    name: Presto Departures
+    unique_id: presto_wcp_waterloo
+    resource: "https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepBoardWithDetails/WCP?numRows=3&timeWindow=120&filterCrs=WAT&filterType=to"
+    headers:
+      x-apikey: !secret presto_rdm_key
+      Accept: application/json
+    scan_interval: 60
+    timeout: 15
+    value_template: >-
+      {% set b = value_json.get('GetDepBoardWithDetailsResult', value_json) %}
+      {% set stamp = as_timestamp(b.get('generatedAt'), 0) | int %}
+      {% set ns = namespace(rows=[]) %}
+      {% for s in (b.get('trainServices') or [])[:3] %}
+        {% set status = 'CANCELLED' if s.get('isCancelled') else (s.get('etd') or '--') | upper %}
+        {% set platform = (s.get('platform') or '-') | string | upper %}
+        {% set ns.rows = ns.rows + ['%-5.5s %-9.9s %2.2s' | format(s.std, status, platform)] %}
+      {% endfor %}
+      {% if stamp and b.get('crs') == 'WCP' and b.get('areServicesAvailable', true) %}
+        {{ stamp }}|{{ ns.rows | join('|') if ns.rows else 'NONE IN NEXT 2H' }}
+      {% else %}
+        unavailable
+      {% endif %}

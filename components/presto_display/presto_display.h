@@ -11,6 +11,7 @@ class PrestoDisplay : public display::DisplayBuffer {
   void set_psram_480(bool value) { psram_480_ = value; width_ = value ? 480 : 240; }
   void set_render_scale(int value) { render_scale_ = value; }
   int touch_divisor() const { return width_ / 240; }
+  void opaque_text_(int x, int y, const char *text, Color color, int scale, int cells);
   void draw_resolution_test();
   void draw_voice_screen(int state, bool details, bool pressed, bool ready, bool ha_connected,
                          bool wifi_connected, uint32_t uptime, uint32_t heap, uint32_t transitions);
@@ -53,7 +54,6 @@ class PrestoDisplay : public display::DisplayBuffer {
   void stop_();
   bool guards_ok_() const;
   void text_(int x, int y, const char *text, Color color, int scale = 1);
-  void opaque_text_(int x, int y, const char *text, Color color, int scale, int cells);
 
   void *raw_allocation_{nullptr};
   uint32_t *allocation_{nullptr};

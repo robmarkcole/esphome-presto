@@ -5,43 +5,27 @@ as a Home Assistant touchscreen through ESPHome's encrypted native API.
 
 **The working configuration combines a 240×240 SRAM display, touch, Wi-Fi and
 Home Assistant state updates.** The logical image is doubled to fill the physical
-480×480 panel. The current demo shows the live status of an existing Home Assistant
-voice satellite, with touch navigation between status and device details.
+480×480 panel. The new demo shows the **next six hours of weather** and
+**Worcester Park departures towards London Waterloo** on one screen.
 
-This is an experimental external-component project. The installed **VOICE-2**
-firmware is entering a user-run trial over several days; those endurance results
-are not available yet. Hardware results below were recorded on **17 November 2026**.
+## Forecast and departure board
 
-## Voice assistant status POC
+<img src="docs/images/dashboard.png" width="360" alt="Sample screen showing rain at 10:00 and three Worcester Park departures to London Waterloo">
 
-<img src="docs/images/presto-voice-status.jpg" alt="Pimoroni Presto running the Assist status POC, showing OFFICE VOICE, READY and the DETAILS button" width="640">
+*Host-rendered preview using sample data.*
 
-*Photo of the running POC: 240×240 SRAM output doubled onto the physical panel.*
+[Set up the dashboard](docs/dashboard.md) with
+[`presto-dashboard.yaml`](presto-dashboard.yaml) and the
+[Home Assistant package](home_assistant/presto-dashboard.yaml). The screen
+highlights the first forecast rain hour and shows the temperature range,
+then lists up to three departures with live estimates, cancellations and platforms.
+Home Assistant fetches the hourly forecast and National Rail Darwin data.
+The board flags stale or unavailable feeds independently.
 
-Use [`presto-voice.yaml`](presto-voice.yaml) with an existing HA Assist satellite.
-The tested device is **Home Assistant Voice 09482b** in **Office**. The Presto
-imports its real state through the native API:
-
-| Satellite state | Presto screen |
-| --- | --- |
-| `idle` | READY |
-| `listening` | LISTENING, blue animation |
-| `processing` | THINKING, amber animation |
-| `responding` | SPEAKING, green animation |
-| Unavailable, unknown or disconnected | Explicit unavailable, unknown or offline state |
-
-Tap **DETAILS** to see state, connectivity, uptime, free heap and state-change
-count; **BACK** returns to status. Navigation happens on release, with hold,
-drag-out, outside-start and multiple-contact handling. Reconnection waits for a
-fresh HA state, while a legitimately unchanged idle state remains valid.
-
-The Presto is a **read-only companion display** for this demo. Its touch buttons
-only navigate locally. The existing voice satellite handles the microphone,
-wake word, speech recognition and spoken response; no audio processing runs on
-the Presto, and no new HA control permission is required.
-
-See the [setup and implementation guide](docs/voice.md) and
-[detailed POC results](docs/voice-results.md).
+This experimental dashboard still needs live hardware verification. The
+hardware milestones below were recorded on **17 November 2026**. The previous
+[voice status demo](docs/voice.md) and its [results](docs/voice-results.md)
+remain available.
 
 ## What has been achieved
 
@@ -83,21 +67,20 @@ was **not** a voice-demo endurance test.
 ## Build and use
 
 Start with the [baseline setup, backup and recovery instructions](docs/baseline.md).
-The voice demo retains that device identity and HA pairing. Set the `voice_entity`
-substitution in `presto-voice.yaml` to the Assist satellite you want to display.
-The sample screen title is `OFFICE VOICE`.
+The dashboard retains that device identity and HA pairing. Configure the
+[Home Assistant package and entity IDs](docs/dashboard.md) first.
 
 1. Create the ignored `secrets.yaml` using [`secrets.example.yaml`](secrets.example.yaml).
 2. Enter the 2.4 GHz Wi-Fi credentials and native API encryption key.
 3. Build using the repository wrapper:
 
    ```sh
-   scripts/esphome.sh compile presto-voice.yaml
+   scripts/esphome.sh compile presto-dashboard.yaml
    ```
 
 4. Install through the documented [guarded OTA or USB recovery workflow](docs/maintenance.md).
-5. Pair with Home Assistant if this is a new device, then verify real satellite
-   state updates and DETAILS/BACK navigation.
+5. Pair with Home Assistant if this is a new device, then verify the rain forecast,
+   departure times and reconnect behaviour.
 
 The tested toolchain is pinned to **ESPHome 2026.10.2, Arduino-Pico 6.1.1,
 Pico SDK 2.3.0 and GCC 16.1.0**, with Raspberry Pi platform commit
@@ -106,10 +89,11 @@ and device backups out of Git. Sanitized observations are in [`docs/evidence`](d
 
 ## Configuration guide
 
-Each example isolates a tested milestone; choose the one matching your purpose.
+Choose a configuration for the dashboard or an earlier milestone.
 
 | Configuration | Purpose |
 | --- | --- |
+| [`presto-dashboard.yaml`](presto-dashboard.yaml) | Current forecast and Worcester Park demo, pending hardware verification |
 | [`presto-baseline.yaml`](presto-baseline.yaml) | Minimal Wi-Fi and encrypted API |
 | [`presto-display.yaml`](presto-display.yaml) | Display isolation, without Wi-Fi/API |
 | [`presto-combined.yaml`](presto-combined.yaml) | Display/network coexistence and HA Sun state |
@@ -117,17 +101,17 @@ Each example isolates a tested milestone; choose the one matching your purpose.
 | [`presto-ui.yaml`](presto-ui.yaml) | One virtual HA helper control |
 | [`presto-maintenance.yaml`](presto-maintenance.yaml) | Helper UI with guarded persistence and encrypted OTA |
 | [`presto-psram.yaml`](presto-psram.yaml) | PSRAM stress test with SRAM scanout; not the daily-use demo |
-| [`presto-voice.yaml`](presto-voice.yaml) | Current read-only voice status POC, with PSRAM disabled |
+| [`presto-voice.yaml`](presto-voice.yaml) | Earlier read-only voice status POC, with PSRAM disabled |
 | [`presto-wifi-test.yaml`](presto-wifi-test.yaml) | Diagnostic image that deliberately interrupts Wi-Fi |
 
 ## Current architecture
 
 ```text
-Existing voice satellite ↔ Home Assistant Assist
-                                  │ real satellite state
+Hourly weather + Darwin → Home Assistant package
+                                  │ forecast and departure states
                        encrypted ESPHome native API
                                   │ Wi-Fi
-                         Presto status UI + touch
+                         Presto dashboard
                                   │
                    240×240 RGB565 SRAM framebuffer
                                   │ PIO/DMA pixel/row doubling
@@ -141,13 +125,7 @@ inhibit. Display and CYW43 resources are tracked in the
 the [audit](docs/flash-audit.md). Vendor-derived code retains its notices in
 [`NOTICE`](NOTICE) and the component license.
 
-## Multi-day trial and next decision
-
-The current firmware is being left on the Presto for normal use. Useful things
-to note during the trial are unexpected reboots, a voice status that stays stuck,
-missed/incorrect navigation, flicker or corruption, and failure to recover when
-HA or Wi-Fi reconnects. The details page shows uptime and free heap. Record the trial results
-before choosing the next milestone.
+## Upstream work
 
 Upstream contribution remains a future step, following the trial and a
 human-led design discussion with ESPHome maintainers. The portable driver and
