@@ -364,6 +364,17 @@ void PrestoDisplay::fill(Color color) {
   const uint16_t rgb = ((color.r & 0xf8u) << 8) | ((color.g & 0xfcu) << 3) | (color.b >> 3);
   std::fill_n(pixels_, pixel_count_, __builtin_bswap16(rgb));
 }
+// Clearing large dashboard sections pixel by pixel can block the ESPHome loop
+// for several frames. Only use byte fills for untransformed indexed pixels.
+void PrestoDisplay::clear_region(int x, int y, int w, int h) {
+  if (pixels_ == nullptr || w <= 0 || h <= 0) return;
+  if (!indexed_480_ || render_scale_ != 1 || get_rotation() != display::DISPLAY_ROTATION_0_DEGREES ||
+      is_clipping() || x < 0 || y < 0 || x > width_ - w || y > width_ - h) {
+    filled_rectangle(x, y, w, h, Color(0, 0, 0));
+    return;
+  }
+  for (int row = y; row < y + h; ++row) memset(buffer_ + row * width_ + x, 0, w);
+}
 void PrestoDisplay::draw_absolute_pixel_internal(int x, int y, Color color) {
   if (pixels_ == nullptr || x < 0 || y < 0 || x*render_scale_ >= width_ || y*render_scale_ >= width_) return;
   if (indexed_480_) {

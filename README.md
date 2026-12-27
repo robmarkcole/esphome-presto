@@ -3,16 +3,16 @@
 A hardware-tested proof of concept for using the [Pimoroni Presto](https://github.com/pimoroni/presto)
 as a Home Assistant touchscreen through ESPHome's encrypted native API.
 
-**The working configuration combines a 240×240 SRAM display, touch, Wi-Fi and
-Home Assistant state updates.** The logical image is doubled to fill the physical
-480×480 panel. The new demo shows the **next six hours of weather** and
+The default 240×240 SRAM image is doubled to fill the display. The experimental
+480×480 dashboard uses every pixel for text and hourly weather icons.
+Both show the **next six hours of weather** and
 **Malden Manor departures towards London Waterloo** on one screen.
 
 ## Forecast and departure board
 
-<img src="docs/images/dashboard.png" width="360" alt="Sample screen showing rain at 10:00 and three Malden Manor departures to London Waterloo">
+<img src="docs/images/dashboard-480.png" width="480" alt="Sample screen showing rain at noon and three Malden Manor departures to London Waterloo">
 
-*Host-rendered preview using sample data.*
+*Native 480×480 layout rendered on the host using sample data. [240×240 preview](docs/images/dashboard.png).*
 
 [Set up the dashboard](docs/dashboard.md) with
 [`presto-dashboard.yaml`](presto-dashboard.yaml) and the
@@ -26,6 +26,7 @@ The board flags stale or unavailable feeds independently.
 For the experimental full-resolution version, use
 [`presto-indexed-480.yaml`](presto-indexed-480.yaml). It drives 480×480
 independent pixels from an 8-bit SRAM framebuffer at about 35.5 Hz.
+Update the HA package to populate the six hourly icons and temperatures.
 See [native display tests and limits](docs/indexed-480.md).
 
 The original hardware milestones below were recorded on **17 November 2026**. The previous

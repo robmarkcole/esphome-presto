@@ -28,14 +28,26 @@ def forecast(hours):
 
 
 hours = [dict(datetime=1800000000 + i * 3600, temperature=8 + i, condition="cloudy") for i in range(6)]
-assert forecast(hours) == "1800001200|DRY|8-13C"
+assert forecast(hours) == ("1800001200|DRY|8-13C|08:00/cloud/8,09:00/cloud/9,10:00/cloud/10,"
+                           "11:00/cloud/11,12:00/cloud/12,13:00/cloud/13")
+assert "08:00/moon/-" in forecast([dict(datetime=1800000000, condition="clear-night")])
+for condition, icon in [
+    ("sunny", "sun"), ("partlycloudy", "part"), ("fog", "fog"), ("windy-variant", "wind"),
+    ("pouring", "rain"), ("lightning-rainy", "storm"), ("snowy-rainy", "sleet"),
+    ("hail", "snow"), ("snowy", "snow"), ("exceptional", "unknown"),
+]:
+    slot = dict(hours[0], condition=condition, temperature=-2)
+    assert forecast([slot]).endswith(f"|08:00/{icon}/-2")
+assert forecast(hours * 4) == forecast(hours)
+assert len(forecast(hours)) < 255
 assert "INCOMPLETE" in forecast(hours[:2])
 assert "INCOMPLETE" in forecast([])
 assert "DRY" in forecast([dict(h, datetime=h["datetime"] + 3600) for h in hours])
 hours[2].update(precipitation_probability=75)
 assert "PRECIP 75%" in forecast(hours)
 hours[2].update(precipitation=0.3)
-assert forecast(hours) == "1800001200|RAIN 10:00|8-13C MAX 75%"
+assert forecast(hours).startswith("1800001200|RAIN 10:00|8-13C MAX 75%|")
+assert "10:00/rain/10" in forecast(hours)
 hours[1].update(condition="rainy")
 assert "RAIN 09:00" in forecast(hours)
 

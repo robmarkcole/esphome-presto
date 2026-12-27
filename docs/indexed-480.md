@@ -59,11 +59,11 @@ blanks without writing preferences. Verify the pause and resume messages on
 serial. The API check covers frame and render progress, HA connection, guards,
 stalls, incomplete frames and the persistence counter.
 
-Look for **480X480** at top right. The bottom strip runs from red, green and
-blue blocks to alternating single-pixel columns, rows and a checkerboard.
-Check the strip up close and check the text for colour errors, repeated or
-shifted lines and flicker. The trial uses a single buffer and a lower refresh
-rate. The dashboard updates on changes and has no touch controls.
+Update the [HA package](dashboard.md) before checking the hourly icons.
+Compare the displayed time, temperature and condition for each hour
+against `sensor.presto_forecast`. Check the smaller text for missing
+strokes, shifted lines or flicker. The dashboard redraws changed sections
+of a single buffer and has no touch controls.
 
 To revert, upload the saved dashboard BIN using the guarded workflow or
 restore its UF2 over USB BOOTSEL.
@@ -92,6 +92,20 @@ The longest reported dashboard draw on INDEX-2 took 68 ms. The 35.5 Hz figure
 measures hardware refresh. The dashboard checks its inputs once per second
 and redraws changed text. It has not been tested for full-screen animation.
 
-These are short functional checks. Physical image quality, indexed touch
-mapping, cold boots and a full combined soak remain separate checks before
-changing the default.
+The owner confirmed the INDEX-2 image looked good. Subsequent builds
+replace its resolution label and reference strip with the local clock,
+hourly weather icons, temperatures and a larger departures board.
+
+The first native weather layout (INDEX-3) took up to 194 ms to redraw on
+connection. INDEX-4 clears changed rectangles a row at a time in SRAM.
+The maximum observed draw took 41.5 ms with live weather and a valid
+empty departures list. See the [filtered serial log](evidence/indexed/weather.log)
+and [one-minute API check](evidence/indexed/api-weather.json). A first check
+started 4.2 seconds after reboot before HA reconnected, so it failed the
+continuous connection check. The repeat with both feeds connected measured
+35.52 Hz with no recorded stalls or incomplete frames. The build used 85,168
+bytes of static SRAM and 582,324 reported flash bytes. Hourly weather
+data came from HA. The populated train layout was checked with sample data.
+
+These are short functional checks. Indexed touch mapping, cold boots and
+a full combined soak remain separate checks before changing the default.

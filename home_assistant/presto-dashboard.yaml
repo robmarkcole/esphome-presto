@@ -3,6 +3,8 @@ template:
   - triggers:
       - trigger: homeassistant
         event: start
+      - trigger: event
+        event_type: event_template_reloaded
       - trigger: time_pattern
         minutes: "/10"
     actions:
@@ -23,7 +25,11 @@ template:
           {% set hour = stamp - stamp % 3600 %}
           {% set first = as_timestamp(slots[0].datetime | default(none), 0) if slots else 0 %}
           {% set start = hour + 3600 if first == hour + 3600 else hour %}
-          {% set ns = namespace(hours=[], wet='', peak=-1, temps=[], snow=false) %}
+          {% set icons = {'sunny':'sun', 'clear-night':'moon', 'cloudy':'cloud',
+                          'partlycloudy':'part', 'fog':'fog', 'windy':'wind', 'windy-variant':'wind',
+                          'rainy':'rain', 'pouring':'rain', 'lightning-rainy':'storm', 'lightning':'storm',
+                          'snowy-rainy':'sleet', 'snowy':'snow', 'hail':'snow'} %}
+          {% set ns = namespace(hours=[], details=[], wet='', peak=-1, temps=[], snow=false) %}
           {% for f in slots %}
             {% set t = as_timestamp(f.datetime | default(none), 0) | int %}
             {% if start <= t < start + 21600 and t not in ns.hours %}
@@ -43,6 +49,14 @@ template:
               {% if f.temperature is defined and f.temperature is number %}
                 {% set ns.temps = ns.temps + [f.temperature | round(0) | int] %}
               {% endif %}
+              {% if ns.details | length < 6 %}
+                {% set icon = icons.get(condition, 'unknown') %}
+                {% if amount > 0 and icon not in ['snow','sleet','storm'] %}
+                  {% set icon = 'rain' %}
+                {% endif %}
+                {% set temp = f.temperature | round(0) | int if f.temperature is defined and f.temperature is number else '-' %}
+                {% set ns.details = ns.details + [(t | timestamp_custom('%H:%M', true)) ~ '/' ~ icon ~ '/' ~ temp] %}
+              {% endif %}
             {% endif %}
           {% endfor %}
           {% if ns.wet %}
@@ -58,7 +72,7 @@ template:
           {% endif %}
           {% set unit = state_attr(provider, 'temperature_unit') | default('', true) | replace('°','') %}
           {% set temps = ((ns.temps|min) ~ '-' ~ (ns.temps|max) ~ unit) if ns.temps else '' %}
-          {{ stamp + 1200 }}|{{ title }}|{{ temps }}{{ (' MAX ' ~ ns.peak ~ '%') if ns.wet and ns.peak >= 0 else '' }}
+          {{ stamp + 1200 }}|{{ title }}|{{ temps }}{{ (' MAX ' ~ ns.peak ~ '%') if ns.wet and ns.peak >= 0 else '' }}|{{ ns.details | join(',') }}
 
   # State-based template. HA tracks updates to the existing summary entity.
   - sensor:

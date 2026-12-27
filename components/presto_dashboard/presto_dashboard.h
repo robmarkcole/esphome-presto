@@ -5,6 +5,10 @@
 #include "model.h"
 
 namespace esphome::presto_dashboard {
+struct Fonts {
+  display::BaseFont *small, *body, *title, *hero;
+};
+
 class Dashboard : public Component, public presto_display::MaintenanceUI {
  public:
   std::string forecast, departures;
@@ -12,10 +16,12 @@ class Dashboard : public Component, public presto_display::MaintenanceUI {
   void set_maintenance(bool active) override { paused_ = active; }
   void reset_feeds() { forecast.clear(); departures.clear(); }
   void draw(bool connected, int64_t now);
+  void draw_native(bool connected, int64_t now, const std::string &clock, Fonts fonts);
 
  protected:
   presto_display::PrestoDisplay *panel_{nullptr};
   bool paused_{false};
   Lines previous_{};
+  std::string previous_clock_, previous_hours_;
 };
 }

@@ -1,12 +1,39 @@
 # Experimental native 480x480 SRAM scanout. Keep presto-dashboard.yaml as rollback.
 substitutions:
-  maintenance_revision: INDEX-2
+  maintenance_revision: INDEX-4
 packages:
   dashboard: !include presto-dashboard.yaml
+
+font:
+  - file: fonts/DMSans-600.ttf
+    id: ui_small
+    size: 18
+    bpp: 4
+    glyphs: &dashboard_glyphs " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%+,-./:?°–"
+  - file: fonts/DMSans-600.ttf
+    id: ui_body
+    size: 22
+    bpp: 4
+    glyphs: *dashboard_glyphs
+  - file: fonts/DMSans-700.ttf
+    id: ui_title
+    size: 31
+    bpp: 4
+    glyphs: *dashboard_glyphs
+  - file: fonts/DMSans-700.ttf
+    id: ui_hero
+    size: 46
+    bpp: 4
+    glyphs: *dashboard_glyphs
 
 display:
   - id: !extend panel
     indexed_480: true
+    lambda: |-
+      auto now = id(ha_clock).now();
+      id(dashboard).draw_native(id(ha_client_count) > 0, now.is_valid() ? now.timestamp : 0,
+                                now.is_valid() ? now.strftime("%a %d %b   %H:%M") : "",
+                                {id(ui_small), id(ui_body), id(ui_title), id(ui_hero)});
 
 sensor:
   - platform: template

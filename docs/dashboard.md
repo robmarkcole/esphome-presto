@@ -33,16 +33,24 @@ has touch controls. The original
    illustrative Unix expiry timestamps follow.
 
    ```text
-   1800001200|RAIN 10:00|8-13C MAX 75%
+   1800001200|RAIN 10:00|8-13C MAX 75%|08:00/cloud/8,09:00/cloud/9,10:00/rain/10,11:00/part/11,12:00/sun/12,13:00/sun/13
    1800000180|09:31 ON TIME    2|09:47 CANCELLED  -|10:01 10:06      1
    ```
+
+For an existing installation, replace the package in place, check the
+configuration and reload **Template entities** in Developer Tools → YAML.
+The forecast now includes up to six comma-separated entries after the
+summary. Each gives the local hour, condition and temperature. The 240×240
+dashboard ignores this extra field. The native dashboard shows just the
+summary until HA supplies hourly data.
 
 ## Firmware
 
 Follow [baseline setup](baseline.md) for Wi-Fi and the existing encrypted
 API key in the repository's local `secrets.yaml`. Update entity substitutions
 in [presto-dashboard.yaml](../presto-dashboard.yaml) if HA assigned different IDs.
-Run `scripts/esphome.sh compile presto-dashboard.yaml` and follow the
+Run `scripts/esphome.sh compile presto-dashboard.yaml` for the default build or
+`scripts/esphome.sh compile presto-indexed-480.yaml` for native 480×480. Follow the
 [guarded installation instructions](maintenance.md). The dashboard reuses
 the paired node identity. It reads HA states and time over the native API.
 No HA action permission is needed.
@@ -57,6 +65,10 @@ No HA action permission is needed.
   PRECIP alone means a chance without an explicit wet prediction. DRY requires
   six usable slots. INCOMPLETE indicates missing coverage. The range uses the
   provider's temperature unit.
+- The native layout uses [DM Sans](../fonts/README.md) in four sizes, a
+  local clock and one icon per supplied hour. A question mark indicates
+  an unknown condition. A dash indicates a missing temperature. The hour
+  labels follow HA local time. The firmware clock uses Europe/London.
 - Compare the next three scheduled times, expected times or cancellations and
   platforms against Malden Manor departures towards London Waterloo. A dash
   means an unknown platform. NO TRAINS FOUND means the integration returned an
