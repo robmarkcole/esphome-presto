@@ -1,0 +1,24 @@
+; Adapted from Pimoroni Presto, MIT, Copyright (c) 2024 Pimoroni Ltd.
+; Palette address generator based on DmitryGR's implementation.
+; Shift out low byte first. Right-shift IN and autopush at 30 bits leave
+; two zero low bits, giving (X << 10) | (index << 2).
+.program st7701_palette
+.wrap_target
+  out y, 8
+  in y, 8
+  in x, 22
+.wrap
+
+; One pre-expanded SRAM word per pixel. Four cycles per pixel, matching
+; the output phase of st7701_parallel at twice the timing SM rate.
+.program st7701_indexed
+.side_set 1
+.wrap_target
+  mov x, y          side 1
+  wait 1 irq 4      side 1
+loop:
+  out isr, 32       side 1
+  mov pins, ::isr   side 1 [1]
+  jmp x-- loop      side 1
+  mov pins, null    side 1
+.wrap

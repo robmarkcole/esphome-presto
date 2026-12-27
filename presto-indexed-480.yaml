@@ -1,0 +1,28 @@
+# Experimental native 480x480 SRAM scanout. Keep presto-dashboard.yaml as rollback.
+substitutions:
+  maintenance_revision: INDEX-2
+packages:
+  dashboard: !include presto-dashboard.yaml
+
+display:
+  - id: !extend panel
+    indexed_480: true
+
+sensor:
+  - platform: template
+    name: Incomplete Frames
+    entity_category: diagnostic
+    update_interval: 10s
+    lambda: return id(panel).get_incomplete_frames();
+
+# Exercise the same scanout pause/resume path without writing preferences.
+button:
+  - platform: template
+    name: Test Display Resume
+    entity_category: diagnostic
+    on_press:
+      - lambda: |-
+          if (!id(flash_guard).get_busy() && id(panel).is_scanning() &&
+              id(panel).pause_for_flash("indexed-test")) {
+            if (!id(panel).resume_after_flash()) ESP_LOGE("indexed", "Display resume failed");
+          }

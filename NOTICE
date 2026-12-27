@@ -13,6 +13,8 @@ adapt the ST7701 RGB565 driver and PIO programs from Pimoroni Presto commit
 b96a8cbe3ff0b22213141e3d3810e8217a288b89, MIT, Copyright (c) 2024 Pimoroni Ltd.
 The original scanout implementation is due to Michael Bell and Phil Howard.
 The MIT notice is included at components/presto_display/LICENSE.
-Local adaptations exclude MicroPython/palette mode, use an ESPHome framebuffer
-and lifecycle, shared IRQ handlers and scoped resource cleanup. SRAM remains the
-working scanout path; opt-in direct PSRAM scanout is a failed experiment.
+Local adaptations exclude MicroPython and use an ESPHome framebuffer and
+lifecycle, shared IRQ handlers and scoped resource cleanup. The optional indexed
+mode adapts Pimoroni's palette PIO (based on work by DmitryGR) with low-byte-first
+indices, contiguous frame DMA and RGB565 output. Direct PSRAM scanout remains
+a failed experiment.

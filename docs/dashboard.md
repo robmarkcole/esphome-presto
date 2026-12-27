@@ -1,7 +1,8 @@
 # Forecast and Malden Manor departures
 
-The single screen uses the qualified 240×240 SRAM path. The dashboard itself
-still needs a live hardware check. It has no touch controls. The original
+The default uses the qualified 240×240 SRAM path. The [experimental native
+dashboard](indexed-480.md) uses the same two HA sensors. Neither dashboard
+has touch controls. The original
 [voice example](voice.md) is available separately.
 
 ## Home Assistant

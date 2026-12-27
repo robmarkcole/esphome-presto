@@ -23,8 +23,12 @@ The package reads the existing Home Assistant weather entity and
 My Rail Commute summary sensor. It needs no additional rail credentials.
 The board flags stale or unavailable feeds independently.
 
-This experimental dashboard still needs live hardware verification. The
-hardware milestones below were recorded on **17 November 2026**. The previous
+For the experimental full-resolution version, use
+[`presto-indexed-480.yaml`](presto-indexed-480.yaml). It drives 480×480
+independent pixels from an 8-bit SRAM framebuffer at about 35.5 Hz.
+See [native display tests and limits](docs/indexed-480.md).
+
+The original hardware milestones below were recorded on **17 November 2026**. The previous
 [voice status demo](docs/voice.md) and its [results](docs/voice-results.md)
 remain available.
 
@@ -52,8 +56,7 @@ was **not** a voice-demo endurance test.
 - **240×240 SRAM scanout is the accepted path.** Direct 480×480 RGB565 DMA from
   PSRAM produced FIFO stalls and visible corruption, even at a reduced pixel
   clock. [`presto-480.yaml`](presto-480.yaml) is a failed-experiment reproducer,
-  not an accepted operating configuration. A possible indexed-SRAM path remains
-  [unimplemented](docs/psram.md).
+  kept separately from the [indexed SRAM trial](docs/indexed-480.md).
 - **The display is single-buffered.** General tear-free rendering is not
   guaranteed. Brief voice phases can finish before the next draw; the display
   follows the latest real state instead of replaying an expired phase.
@@ -94,7 +97,8 @@ Choose a configuration for the dashboard or an earlier milestone.
 
 | Configuration | Purpose |
 | --- | --- |
-| [`presto-dashboard.yaml`](presto-dashboard.yaml) | Current forecast and Malden Manor demo, pending hardware verification |
+| [`presto-dashboard.yaml`](presto-dashboard.yaml) | Default 240×240 forecast and Malden Manor demo |
+| [`presto-indexed-480.yaml`](presto-indexed-480.yaml) | Native dashboard trial with 256 colours in SRAM |
 | [`presto-baseline.yaml`](presto-baseline.yaml) | Minimal Wi-Fi and encrypted API |
 | [`presto-display.yaml`](presto-display.yaml) | Display isolation, without Wi-Fi/API |
 | [`presto-combined.yaml`](presto-combined.yaml) | Display/network coexistence and HA Sun state |
