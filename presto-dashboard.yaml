@@ -1,0 +1,51 @@
+# Read-only companion to home_assistant/presto-dashboard.yaml.
+substitutions:
+  forecast_entity: sensor.presto_forecast
+  departures_entity: sensor.presto_departures
+  maintenance_ui_id: dashboard
+  maintenance_revision: BOARD-1
+
+packages:
+  combined: !include presto-combined.yaml
+  maintenance: !include packages/presto-maintenance-core.yaml
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [presto_dashboard]
+
+presto_dashboard:
+  id: dashboard
+  display_id: panel
+
+time:
+  - platform: homeassistant
+    id: ha_clock
+    timezone: Europe/London
+
+api:
+  on_client_disconnected:
+    - lambda: |-
+        if (client_info.rfind("Home Assistant", 0) == 0) id(dashboard).reset_feeds();
+
+text_sensor:
+  - platform: homeassistant
+    id: forecast_feed
+    entity_id: ${forecast_entity}
+    internal: true
+    on_value:
+      - lambda: id(dashboard).forecast = x;
+  - platform: homeassistant
+    id: departure_feed
+    entity_id: ${departures_entity}
+    internal: true
+    on_value:
+      - lambda: id(dashboard).departures = x;
+
+display:
+  - id: !extend panel
+    update_interval: 1s
+    lambda: |-
+      const auto now = id(ha_clock).now();
+      id(dashboard).draw(id(ha_client_count) > 0, now.is_valid() ? now.timestamp : 0);

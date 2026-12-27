@@ -1,0 +1,21 @@
+[I][presto_display:406]: SCAN uptime_ms=5467 frames=180 renders=5 fps=35.93 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=204376 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[D][homeassistant.text_sensor:015]: 'sensor.presto_forecast': Got state [value omitted]
+[D][homeassistant.text_sensor:015]: 'sensor.presto_departures': Got state [value omitted]
+[I][presto_display:435]: FLASH_DISPLAY_PAUSED reason=indexed-test frames=307 dma_busy=0/0 color_busy=0
+[I][presto_display:469]: FLASH_RESUME_PRIMING latches=0x00000000 frames_advanced=2
+[I][presto_display:475]: FLASH_DISPLAY_RESUMED frames=309 guards=OK
+[I][presto_display:406]: SCAN uptime_ms=14114 frames=486 renders=13 fps=35.39 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=19116 frames=664 renders=18 fps=35.59 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=24118 frames=842 renders=23 fps=35.59 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=29130 frames=1020 renders=28 fps=35.51 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=34134 frames=1198 renders=33 fps=35.57 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=39134 frames=1375 renders=38 fps=35.40 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=44139 frames=1553 renders=43 fps=35.56 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=49151 frames=1731 renders=48 fps=35.51 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[D][homeassistant.text_sensor:015]: 'sensor.presto_departures': Got state [value omitted]
+[I][presto_display:406]: SCAN uptime_ms=54162 frames=1909 renders=53 fps=35.52 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=59174 frames=2087 renders=58 fps=35.51 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=64177 frames=2265 renders=63 fps=35.58 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=200680 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=69181 frames=2442 renders=68 fps=35.37 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=201216 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=74194 frames=2620 renders=73 fps=35.51 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=201216 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0
+[I][presto_display:406]: SCAN uptime_ms=79202 frames=2798 renders=78 fps=35.54 guards=OK pixel_stall_windows=0 timing_stall_windows=0 heap=201216 max_render_us=68013 fb=0x20015308 sm=0/1 dma=1/2 pio_claims=0/7/1 dma_claims=1f overlay_paints=0

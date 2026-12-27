@@ -1,0 +1,112 @@
+# Home Assistant package. Format existing Met.no and My Rail Commute data for ESPHome.
+template:
+  - triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: event
+        event_type: event_template_reloaded
+      - trigger: time_pattern
+        minutes: "/10"
+    actions:
+      - variables:
+          provider: weather.forecast_home
+      - action: weather.get_forecasts
+        target:
+          entity_id: "{{ provider }}"
+        data:
+          type: hourly
+        response_variable: outlook
+    sensor:
+      - name: Presto Forecast
+        unique_id: presto_hourly_forecast
+        state: >-
+          {% set stamp = as_timestamp(now()) | int %}
+          {% set slots = outlook.get(provider, {}).get('forecast', []) or [] %}
+          {% set hour = stamp - stamp % 3600 %}
+          {% set first = as_timestamp(slots[0].datetime | default(none), 0) if slots else 0 %}
+          {% set start = hour + 3600 if first == hour + 3600 else hour %}
+          {% set icons = {'sunny':'sun', 'clear-night':'moon', 'cloudy':'cloud',
+                          'partlycloudy':'part', 'fog':'fog', 'windy':'wind', 'windy-variant':'wind',
+                          'rainy':'rain', 'pouring':'rain', 'lightning-rainy':'storm', 'lightning':'storm',
+                          'snowy-rainy':'sleet', 'snowy':'snow', 'hail':'snow'} %}
+          {% set ns = namespace(hours=[], details=[], wet='', peak=-1, temps=[], snow=false) %}
+          {% for f in slots %}
+            {% set t = as_timestamp(f.datetime | default(none), 0) | int %}
+            {% if start <= t < start + 21600 and t not in ns.hours %}
+              {% set condition = f.condition | default('', true) %}
+              {% set amount = f.precipitation | default(none) | float(-1) %}
+              {% set chance = f.precipitation_probability | default(none) | int(-1) %}
+              {% if amount >= 0 or condition in ['sunny','clear-night','cloudy','partlycloudy',
+                   'fog','windy','windy-variant','rainy','pouring','lightning-rainy','snowy-rainy','snowy','hail'] %}
+                {% set ns.hours = ns.hours + [t] %}
+              {% endif %}
+              {% if condition in ['snowy','hail'] %}
+                {% set ns.snow = true %}
+              {% elif not ns.wet and (amount > 0 or condition in ['rainy','pouring','lightning-rainy','snowy-rainy']) %}
+                {% set ns.wet = t | timestamp_custom('%H:%M', true) %}
+              {% endif %}
+              {% set ns.peak = [chance, ns.peak] | max %}
+              {% if f.temperature is defined and f.temperature is number %}
+                {% set ns.temps = ns.temps + [f.temperature | round(0) | int] %}
+              {% endif %}
+              {% if ns.details | length < 6 %}
+                {% set icon = icons.get(condition, 'unknown') %}
+                {% if amount > 0 and icon not in ['snow','sleet','storm'] %}
+                  {% set icon = 'rain' %}
+                {% endif %}
+                {% set temp = f.temperature | round(0) | int if f.temperature is defined and f.temperature is number else '-' %}
+                {% set ns.details = ns.details + [(t | timestamp_custom('%H:%M', true)) ~ '/' ~ icon ~ '/' ~ temp] %}
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          {% if ns.wet %}
+            {% set title = 'RAIN ' ~ ns.wet %}
+          {% elif ns.snow %}
+            {% set title = 'SNOW OR HAIL' %}
+          {% elif ns.peak > 0 %}
+            {% set title = 'PRECIP ' ~ ns.peak ~ '%' %}
+          {% elif ns.hours | length == 6 %}
+            {% set title = 'DRY' %}
+          {% else %}
+            {% set title = 'INCOMPLETE' %}
+          {% endif %}
+          {% set unit = state_attr(provider, 'temperature_unit') | default('', true) | replace('°','') %}
+          {% set temps = ((ns.temps|min) ~ '-' ~ (ns.temps|max) ~ unit) if ns.temps else '' %}
+          {{ stamp + 1200 }}|{{ title }}|{{ temps }}{{ (' MAX ' ~ ns.peak ~ '%') if ns.wet and ns.peak >= 0 else '' }}|{{ ns.details | join(',') }}
+
+  # State-based template. HA tracks updates to the existing summary entity.
+  - sensor:
+      - name: Presto Departures
+        unique_id: presto_mal_waterloo
+        state: >-
+          {% set route = 'sensor.malden_manor_to_london_waterloo_summary' %}
+          {% set trains = state_attr(route, 'all_trains') %}
+          {% set updated = as_timestamp(state_attr(route, 'last_updated'), 0) | int %}
+          {% set due = as_timestamp(state_attr(route, 'next_update'), 0) | int %}
+          {% if has_value(route) and state_attr(route, 'origin') == 'MAL'
+                and state_attr(route, 'destination') == 'WAT'
+                and trains is sequence and trains is not string and trains is not mapping
+                and updated > 0 and due > updated %}
+            {% set ns = namespace(rows=[]) %}
+            {% for train in trains[:3] %}
+              {% set scheduled = train.get('scheduled_departure') or '--:--' %}
+              {% set expected = train.get('expected_departure') %}
+              {% if train.get('is_cancelled') or train.get('status') == 'cancelled' %}
+                {% set status = 'CANCELLED' %}
+              {% elif expected and expected != scheduled %}
+                {% set status = expected | upper %}
+              {% elif train.get('status') == 'delayed' %}
+                {% set status = 'DELAYED' %}
+              {% elif train.get('status') == 'on_time' %}
+                {% set status = 'ON TIME' %}
+              {% else %}
+                {% set status = '--' %}
+              {% endif %}
+              {% set platform = (train.get('platform') or '-') | string | upper %}
+              {% set ns.rows = ns.rows + ['%-5.5s %-9.9s %2.2s' | format(scheduled, status, platform)] %}
+            {% endfor %}
+            {% set expires = [due + 60, updated + 960] | min %}
+            {{ expires }}|{{ ns.rows | join('|') if ns.rows else 'NO TRAINS FOUND' }}
+          {% else %}
+            unavailable
+          {% endif %}

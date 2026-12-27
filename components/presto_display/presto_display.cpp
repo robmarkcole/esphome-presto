@@ -1,7 +1,9 @@
 // Adapted from Pimoroni Presto ST7701 driver, MIT, Copyright (c) 2024 Pimoroni Ltd.
 // Original scanout implementation: Michael Bell and Phil Howard (Gadgetoid).
-// Local port: single SRAM RGB565 buffer, ESPHome lifecycle, shared IRQ ownership.
+// Local port: single RGB565 or indexed buffer, ESPHome lifecycle, shared IRQ ownership.
 #include "presto_display.h"
+#include "indexed_color.h"
+#include "st7701_indexed.pio.h"
 #include "st7701_parallel.pio.h"
 #include "st7701_timing.pio.h"
 #include "esphome/core/application.h"
@@ -58,7 +60,7 @@ void __not_in_flash_func(PrestoDisplay::drive_timing_)() {
       case 3:  // 480 physical pixels
         if (timing_row_ == V_DISPLAY)
           instruction = (instruction & 0xffff0000u) | 0xd001u;
-        else if (timing_row_ >= V_BACK - 1 && timing_row_ < V_DISPLAY)
+        else if (!indexed_480_ && timing_row_ >= V_BACK - 1 && timing_row_ < V_DISPLAY)
           instruction = (instruction & 0xffff0000u) | 0xd000u;
         instruction |= (480u - 3) << 16;
         if (++timing_row_ >= V_TOTAL) timing_row_ = 0;
@@ -83,6 +85,20 @@ void __not_in_flash_func(PrestoDisplay::start_frame_)() {
   // Both pending CPU flags belong to us. Never clear unrelated PIO flags.
   pio_interrupt_clear(pio_, 0);
   pio_interrupt_clear(pio_, 1);
+  if (indexed_480_) {
+    // One contiguous DMA transfer per frame, no next-line pointer or line IRQ.
+    // At vertical blank both SMs have consumed a whole number of words and
+    // the address channel is waiting on the empty palette RX FIFO.
+    if (dma_channel_is_busy(pixel_dma_) || dma_channel_is_busy(color_dma_) ||
+        !pio_sm_is_tx_fifo_empty(pio_, pixel_sm_) || !pio_sm_is_tx_fifo_empty(pio_, palette_sm_) ||
+        !pio_sm_is_rx_fifo_empty(pio_, palette_sm_)) {
+      incomplete_frames_ = incomplete_frames_ + 1;
+    } else {
+      dma_channel_set_read_addr(pixel_dma_, buffer_, true);
+    }
+    frames_ = frames_ + 1;
+    return;
+  }
   // RP2350-E5: disable both chained channels before aborting either one.
   hw_clear_bits(&dma_hw->ch[pixel_dma_].ctrl_trig, DMA_CH0_CTRL_TRIG_EN_BITS);
   hw_clear_bits(&dma_hw->ch[reload_dma_].ctrl_trig, DMA_CH0_CTRL_TRIG_EN_BITS);
@@ -99,6 +115,63 @@ void __not_in_flash_func(PrestoDisplay::start_frame_)() {
   dma_channel_set_read_addr(pixel_dma_, pixels_, true);
   pio_sm_set_enabled(pio_, pixel_sm_, true);
   frames_ = frames_ + 1;
+}
+
+void PrestoDisplay::configure_indexed_() {
+  auto sm = st7701_palette_program_get_default_config(palette_offset_);
+  sm_config_set_out_shift(&sm, true, true, 32);
+  sm_config_set_in_shift(&sm, true, true, 30);
+  pio_sm_init(pio_, palette_sm_, palette_offset_, &sm);
+  pio_sm_put(pio_, palette_sm_, reinterpret_cast<uintptr_t>(palette_) >> 10);
+  pio_sm_exec_wait_blocking(pio_, palette_sm_, pio_encode_out(pio_x, 32));
+
+  // Four consecutive indices per word, least significant byte first.
+  auto input = dma_channel_get_default_config(pixel_dma_);
+  channel_config_set_transfer_data_size(&input, DMA_SIZE_32);
+  channel_config_set_dreq(&input, pio_get_dreq(pio_, palette_sm_, true));
+  dma_channel_configure(pixel_dma_, &input, &pio_->txf[palette_sm_], buffer_, frame_bytes_ / 4, false);
+
+  // A decoded address triggers one colour fetch. Completing the fetch
+  // re-arms the address channel, so neither channel outruns its FIFO.
+  auto color = dma_channel_get_default_config(color_dma_);
+  channel_config_set_transfer_data_size(&color, DMA_SIZE_32);
+  channel_config_set_read_increment(&color, false);
+  channel_config_set_dreq(&color, pio_get_dreq(pio_, pixel_sm_, true));
+  channel_config_set_chain_to(&color, reload_dma_);
+  dma_channel_configure(color_dma_, &color, &pio_->txf[pixel_sm_], nullptr, 1, false);
+
+  auto address = dma_channel_get_default_config(reload_dma_);
+  channel_config_set_transfer_data_size(&address, DMA_SIZE_32);
+  channel_config_set_read_increment(&address, false);
+  channel_config_set_dreq(&address, pio_get_dreq(pio_, palette_sm_, false));
+  dma_channel_configure(reload_dma_, &address, &dma_hw->ch[color_dma_].al3_read_addr_trig,
+                        &pio_->rxf[palette_sm_], 1, false);
+}
+
+// Called with display IRQ sources masked. RP2350-E5 requires disabling
+// the entire trigger chain before aborting any of its members.
+void PrestoDisplay::disable_dma_() {
+  const int channels[] = {pixel_dma_, reload_dma_, color_dma_};
+  for (int ch : channels)
+    if (ch >= 0) hw_clear_bits(&dma_hw->ch[ch].ctrl_trig, DMA_CH0_CTRL_TRIG_EN_BITS);
+  for (int ch : channels)
+    if (ch >= 0) dma_channel_abort(ch);
+}
+
+uint32_t PrestoDisplay::sm_mask_() const {
+  return (1u << timing_sm_) | (1u << pixel_sm_) | (indexed_480_ ? 1u << palette_sm_ : 0u);
+}
+
+void PrestoDisplay::prime_dma_() {
+  hw_set_bits(&dma_hw->ch[reload_dma_].ctrl_trig, DMA_CH0_CTRL_TRIG_EN_BITS);
+  if (indexed_480_) {
+    hw_set_bits(&dma_hw->ch[color_dma_].ctrl_trig, DMA_CH0_CTRL_TRIG_EN_BITS);
+    dma_channel_start(reload_dma_);
+  } else {
+    next_line_addr_ = pixels_;
+  }
+  hw_set_bits(&dma_hw->ch[pixel_dma_].ctrl_trig, DMA_CH0_CTRL_TRIG_EN_BITS);
+  dma_channel_set_read_addr(pixel_dma_, buffer_, true);
 }
 
 void PrestoDisplay::setup() {
@@ -119,7 +192,9 @@ void PrestoDisplay::setup() {
     mark_failed();
   };
   pixel_count_ = width_ * width_;
-  const size_t bytes = pixel_count_ * sizeof(uint16_t) + 32;
+  frame_bytes_ = pixel_count_ * (indexed_480_ ? 1 : sizeof(uint16_t));
+  // Reserve space after the trailing guard for a 1 KiB aligned lookup table.
+  const size_t bytes = frame_bytes_ + 32 + (indexed_480_ ? 1024 + 1023 : 0);
   if (psram_480_) {
 #ifdef RP2350_PSRAM_CS
     if (rp2040.getPSRAMSize() != 8388608) return fail("480 mode requires detected 8 MiB PSRAM");
@@ -140,9 +215,15 @@ void PrestoDisplay::setup() {
     allocation_ = reinterpret_cast<uint32_t *>(((begin + 63u) & ~31u) + 0x04000000u);
   }
   pixels_ = reinterpret_cast<uint16_t *>(allocation_ + 4);
-  for (int i=0;i<4;++i) { allocation_[i]=GUARD; allocation_[4+pixel_count_/2+i]=GUARD; }
-  memset(pixels_, 0, pixel_count_ * sizeof(uint16_t));
+  for (int i=0;i<4;++i) { allocation_[i]=GUARD; allocation_[4+frame_bytes_/4+i]=GUARD; }
+  memset(pixels_, 0, frame_bytes_);
   buffer_ = reinterpret_cast<uint8_t *>(pixels_);
+
+  if (indexed_480_) {
+    auto *palette = reinterpret_cast<uint32_t *>((begin + frame_bytes_ + 32 + 1023) & ~uintptr_t(1023));
+    for (unsigned i = 0; i < 256; ++i) palette[i] = palette_word(i);
+    palette_ = palette;
+  }
 
   if (irq_get_exclusive_handler(PIO1_IRQ_0) != nullptr || irq_get_exclusive_handler(PIO1_IRQ_1) != nullptr)
     return fail("PIO1 IRQ has an exclusive owner; refusing to replace it");
@@ -151,8 +232,17 @@ void PrestoDisplay::setup() {
   if (timing_sm_ < 0 || pixel_sm_ < 0) return fail("PIO1 needs two free state machines");
   if (!pio_can_add_program(pio_, &st7701_timing_program)) return fail("Timing PIO program does not fit");
   timing_offset_ = pio_add_program(pio_, &st7701_timing_program);
-  if (!pio_can_add_program(pio_, &st7701_parallel_program)) return fail("Pixel PIO program does not fit");
-  pixel_offset_ = pio_add_program(pio_, &st7701_parallel_program);
+  const auto *pixel_program = indexed_480_ ? &st7701_indexed_program : &st7701_parallel_program;
+  if (!pio_can_add_program(pio_, pixel_program)) return fail("Pixel PIO program does not fit");
+  pixel_offset_ = pio_add_program(pio_, pixel_program);
+  if (indexed_480_) {
+    palette_sm_ = pio_claim_unused_sm(pio_, false);
+    if (palette_sm_ < 0 || !pio_can_add_program(pio_, &st7701_palette_program))
+      return fail("Indexed 480 needs a third PIO1 SM and palette program space");
+    palette_offset_ = pio_add_program(pio_, &st7701_palette_program);
+    color_dma_ = dma_claim_unused_channel(false);
+    if (color_dma_ < 0) return fail("No DMA channel for palette lookup");
+  }
   pixel_dma_ = dma_claim_unused_channel(false);
   reload_dma_ = dma_claim_unused_channel(false);
   if (pixel_dma_ < 0 || reload_dma_ < 0) return fail("Two free DMA channels are required");
@@ -180,18 +270,19 @@ void PrestoDisplay::setup() {
   }
   pio_sm_set_consecutive_pindirs(pio_, pixel_sm_, DATA0, 16, true);
   pio_sm_set_consecutive_pindirs(pio_, pixel_sm_, HSYNC, 4, true);
-  // Conservative full-resolution trial: 6.25 MHz PCLK / 23.68 Hz at 150 MHz.
+  // Indexed: 16 system clocks per lookup at 9.375 MHz PCLK (35.52 Hz).
   // No QMI timing override or CPU overclock. Pixel SM runs twice the timing rate.
-  const uint divider = psram_480_ ? 12 : (clock_get_hz(clk_sys) + 33999999u) / 34000000u;
-  auto config = st7701_parallel_program_get_default_config(pixel_offset_);
+  const uint divider = psram_480_ ? 12 : indexed_480_ ? 8 : (clock_get_hz(clk_sys) + 33999999u) / 34000000u;
+  auto config = indexed_480_ ? st7701_indexed_program_get_default_config(pixel_offset_)
+                             : st7701_parallel_program_get_default_config(pixel_offset_);
   sm_config_set_out_pins(&config, DATA0, 16);
   sm_config_set_sideset_pins(&config, DE);
   sm_config_set_fifo_join(&config, PIO_FIFO_JOIN_TX);
   sm_config_set_out_shift(&config, true, true, 32);
   sm_config_set_in_shift(&config, false, false, 32);
-  sm_config_set_clkdiv(&config, psram_480_ ? divider / 2 : divider);
+  sm_config_set_clkdiv(&config, width_ == 480 ? divider / 2 : divider);
   pio_sm_init(pio_, pixel_sm_, pixel_offset_, &config);
-  pio_sm_put(pio_, pixel_sm_, width_ / 2 - 1);
+  pio_sm_put(pio_, pixel_sm_, (indexed_480_ ? width_ : width_ / 2) - 1);
   pio_sm_exec_wait_blocking(pio_, pixel_sm_, pio_encode_out(pio_y, 32));
 
   config = st7701_timing_program_get_default_config(timing_offset_);
@@ -201,17 +292,21 @@ void PrestoDisplay::setup() {
   sm_config_set_out_shift(&config, false, true, 32);
   sm_config_set_clkdiv(&config, divider);
   pio_sm_init(pio_, timing_sm_, timing_offset_, &config);
-  auto dma_config = dma_channel_get_default_config(pixel_dma_);
-  channel_config_set_transfer_data_size(&dma_config, DMA_SIZE_32);
-  channel_config_set_dreq(&dma_config, pio_get_dreq(pio_, pixel_sm_, true));
-  channel_config_set_bswap(&dma_config, true);
-  channel_config_set_chain_to(&dma_config, reload_dma_);
-  dma_channel_configure(pixel_dma_, &dma_config, &pio_->txf[pixel_sm_], nullptr, width_ / 2, false);
-  dma_config = dma_channel_get_default_config(reload_dma_);
-  channel_config_set_transfer_data_size(&dma_config, DMA_SIZE_32);
-  channel_config_set_read_increment(&dma_config, false);
-  dma_channel_configure(reload_dma_, &dma_config, &dma_hw->ch[pixel_dma_].al3_read_addr_trig,
-                        &next_line_addr_, 1, false);
+  if (indexed_480_) {
+    configure_indexed_();
+  } else {
+    auto dma_config = dma_channel_get_default_config(pixel_dma_);
+    channel_config_set_transfer_data_size(&dma_config, DMA_SIZE_32);
+    channel_config_set_dreq(&dma_config, pio_get_dreq(pio_, pixel_sm_, true));
+    channel_config_set_bswap(&dma_config, true);
+    channel_config_set_chain_to(&dma_config, reload_dma_);
+    dma_channel_configure(pixel_dma_, &dma_config, &pio_->txf[pixel_sm_], nullptr, width_ / 2, false);
+    dma_config = dma_channel_get_default_config(reload_dma_);
+    channel_config_set_transfer_data_size(&dma_config, DMA_SIZE_32);
+    channel_config_set_read_increment(&dma_config, false);
+    dma_channel_configure(reload_dma_, &dma_config, &dma_hw->ch[pixel_dma_].al3_read_addr_trig,
+                          &next_line_addr_, 1, false);
+  }
 
   instance_ = this;
   drive_timing_();  // Prefill while the timing state machine is disabled.
@@ -228,22 +323,25 @@ void PrestoDisplay::setup() {
   pio_set_irq1_source_enabled(pio_, static_cast<pio_interrupt_source_t>(pis_sm0_tx_fifo_not_full + timing_sm_), true);
   irq_set_enabled(PIO1_IRQ_0, true);
   irq_set_enabled(PIO1_IRQ_1, true);
-  next_line_addr_ = pixels_;
-  dma_channel_set_read_addr(pixel_dma_, pixels_, true);
+  prime_dma_();
   running_ = true;
-  pio_enable_sm_mask_in_sync(pio_, (1u << pixel_sm_) | (1u << timing_sm_));
-  delay(40);  // Keep the backlight off for the first two frames.
+  pio_enable_sm_mask_in_sync(pio_, sm_mask_());
+  delay(indexed_480_ ? 65 : 40);  // Prime scanout before enabling the backlight.
   const uint32_t stall_mask = (1u << (24 + pixel_sm_)) | (1u << (24 + timing_sm_));
   ESP_LOGI(TAG, "Startup FIFO stall latches=0x%08x", static_cast<unsigned>(pio_->fdebug & stall_mask));
   pio_->fdebug = stall_mask;
   pwm_set_gpio_level(BACKLIGHT, 3100);
   ESP_LOGI(TAG, "Framebuffer=%p guards=32, PIO1 timing_sm=%d pixel_sm=%d offsets=%d/%d DMA=%d/%d divider=%u",
            pixels_, timing_sm_, pixel_sm_, timing_offset_, pixel_offset_, pixel_dma_, reload_dma_, divider);
+  if (indexed_480_)
+    ESP_LOGI(TAG, "Indexed SRAM bytes=%u palette=%p sm=%d offset=%d color_dma=%d", frame_bytes_,
+             palette_, palette_sm_, palette_offset_, color_dma_);
   last_report_ms_ = millis();
 }
 
 void PrestoDisplay::dump_config() {
-  ESP_LOGCONFIG(TAG, "Presto %dx%d RGB565 %s framebuffer, no core1",width_,width_,psram_480_ ? "PSRAM experimental" : "SRAM");
+  ESP_LOGCONFIG(TAG, "Presto %dx%d %s framebuffer, no core1", width_, width_,
+                indexed_480_ ? "indexed SRAM" : psram_480_ ? "RGB565 PSRAM experimental" : "RGB565 SRAM");
 #ifdef USE_WIFI
   ESP_LOGCONFIG(TAG, "Wi-Fi enabled; display and CYW43 claim their own PIO/DMA resources");
 #else
@@ -259,11 +357,33 @@ void PrestoDisplay::update() {
 }
 void PrestoDisplay::fill(Color color) {
   if (pixels_ == nullptr) return;
+  if (indexed_480_) {
+    memset(buffer_, palette_index(color.r, color.g, color.b), frame_bytes_);
+    return;
+  }
   const uint16_t rgb = ((color.r & 0xf8u) << 8) | ((color.g & 0xfcu) << 3) | (color.b >> 3);
   std::fill_n(pixels_, pixel_count_, __builtin_bswap16(rgb));
 }
+// Clearing large dashboard sections pixel by pixel can block the ESPHome loop
+// for several frames. Only use byte fills for untransformed indexed pixels.
+void PrestoDisplay::clear_region(int x, int y, int w, int h) {
+  if (pixels_ == nullptr || w <= 0 || h <= 0) return;
+  if (!indexed_480_ || render_scale_ != 1 || get_rotation() != display::DISPLAY_ROTATION_0_DEGREES ||
+      is_clipping() || x < 0 || y < 0 || x > width_ - w || y > width_ - h) {
+    filled_rectangle(x, y, w, h, Color(0, 0, 0));
+    return;
+  }
+  for (int row = y; row < y + h; ++row) memset(buffer_ + row * width_ + x, 0, w);
+}
 void PrestoDisplay::draw_absolute_pixel_internal(int x, int y, Color color) {
   if (pixels_ == nullptr || x < 0 || y < 0 || x*render_scale_ >= width_ || y*render_scale_ >= width_) return;
+  if (indexed_480_) {
+    const uint8_t index = palette_index(color.r, color.g, color.b);
+    for (int dy = 0; dy < render_scale_; ++dy)
+      for (int dx = 0; dx < render_scale_; ++dx)
+        buffer_[(y * render_scale_ + dy) * width_ + x * render_scale_ + dx] = index;
+    return;
+  }
   const uint16_t rgb = __builtin_bswap16(((color.r & 0xf8u) << 8) | ((color.g & 0xfcu) << 3) | (color.b >> 3));
   for (int dy=0;dy<render_scale_;++dy)
     for (int dx=0;dx<render_scale_;++dx)
@@ -271,7 +391,7 @@ void PrestoDisplay::draw_absolute_pixel_internal(int x, int y, Color color) {
 }
 bool PrestoDisplay::guards_ok_() const {
   for (int i=0;i<4;++i)
-    if (allocation_[i]!=GUARD || allocation_[4+pixel_count_/2+i]!=GUARD) return false;
+    if (allocation_[i]!=GUARD || allocation_[4+frame_bytes_/4+i]!=GUARD) return false;
   return true;
 }
 
@@ -318,15 +438,14 @@ bool PrestoDisplay::pause_for_flash(const char *reason) {
     pio_set_irq1_source_enabled(pio_,static_cast<pio_interrupt_source_t>(pis_sm0_tx_fifo_not_full+timing_sm_),false);
     pio_sm_set_enabled(pio_,pixel_sm_,false);
     pio_sm_set_enabled(pio_,timing_sm_,false);
-    // E5: disable both chained channels before aborting either.
-    hw_clear_bits(&dma_hw->ch[pixel_dma_].ctrl_trig,DMA_CH0_CTRL_TRIG_EN_BITS);
-    hw_clear_bits(&dma_hw->ch[reload_dma_].ctrl_trig,DMA_CH0_CTRL_TRIG_EN_BITS);
-    dma_channel_abort(pixel_dma_);
-    dma_channel_abort(reload_dma_);
+    if (indexed_480_) pio_sm_set_enabled(pio_, palette_sm_, false);
+    disable_dma_();
     pio_interrupt_clear(pio_,0); pio_interrupt_clear(pio_,1); pio_interrupt_clear(pio_,4);
     flash_paused_=true;
   }
-  ESP_LOGI(TAG,"FLASH_DISPLAY_PAUSED reason=%s frames=%u dma_busy=%d/%d",reason,frames_,dma_channel_is_busy(pixel_dma_),dma_channel_is_busy(reload_dma_));
+  ESP_LOGI(TAG, "FLASH_DISPLAY_PAUSED reason=%s frames=%u dma_busy=%d/%d color_busy=%d", reason, frames_,
+           dma_channel_is_busy(pixel_dma_), dma_channel_is_busy(reload_dma_),
+           indexed_480_ && dma_channel_is_busy(color_dma_));
   return true;
 }
 bool PrestoDisplay::resume_after_flash() {
@@ -337,8 +456,14 @@ bool PrestoDisplay::resume_after_flash() {
     pio_sm_clear_fifos(pio_,pixel_sm_); pio_sm_clear_fifos(pio_,timing_sm_);
     pio_sm_restart(pio_,pixel_sm_); pio_sm_restart(pio_,timing_sm_);
     pio_sm_exec(pio_,pixel_sm_,pio_encode_jmp(pixel_offset_));
-    pio_sm_put(pio_,pixel_sm_,width_ / 2 - 1);
+    pio_sm_put(pio_,pixel_sm_,(indexed_480_ ? width_ : width_ / 2) - 1);
     pio_sm_exec_wait_blocking(pio_,pixel_sm_,pio_encode_out(pio_y,32));
+    if (indexed_480_) {
+      // Discard both FIFOs and partial indices. X retains the palette base.
+      pio_sm_clear_fifos(pio_, palette_sm_);
+      pio_sm_restart(pio_, palette_sm_);
+      pio_sm_exec(pio_, palette_sm_, pio_encode_jmp(palette_offset_));
+    }
     pio_sm_exec(pio_,timing_sm_,pio_encode_jmp(timing_offset_));
     timing_row_=0; timing_phase_=0; display_row_=0;
     pio_interrupt_clear(pio_,0); pio_interrupt_clear(pio_,1); pio_interrupt_clear(pio_,4);
@@ -346,14 +471,11 @@ bool PrestoDisplay::resume_after_flash() {
     pio_set_irq0_source_enabled(pio_,pis_interrupt0,true);
     pio_set_irq0_source_enabled(pio_,pis_interrupt1,true);
     pio_set_irq1_source_enabled(pio_,static_cast<pio_interrupt_source_t>(pis_sm0_tx_fifo_not_full+timing_sm_),true);
-    next_line_addr_=pixels_;
-    hw_set_bits(&dma_hw->ch[reload_dma_].ctrl_trig,DMA_CH0_CTRL_TRIG_EN_BITS);
-    hw_set_bits(&dma_hw->ch[pixel_dma_].ctrl_trig,DMA_CH0_CTRL_TRIG_EN_BITS);
-    dma_channel_set_read_addr(pixel_dma_,pixels_,true);
+    prime_dma_();
     flash_paused_=false;
-    pio_enable_sm_mask_in_sync(pio_,(1u<<pixel_sm_) | (1u<<timing_sm_));
+    pio_enable_sm_mask_in_sync(pio_, sm_mask_());
   }
-  delay(40); // Backlight stays off while two new frames prime the restarted pipeline.
+  delay(indexed_480_ ? 65 : 40);
   const uint32_t mask=(1u<<(24+pixel_sm_)) | (1u<<(24+timing_sm_));
   ESP_LOGI(TAG,"FLASH_RESUME_PRIMING latches=0x%08x frames_advanced=%u",static_cast<unsigned>(pio_->fdebug & mask),frames_-before);
   pio_->fdebug=mask;
@@ -376,13 +498,19 @@ void PrestoDisplay::stop_() {
   }
   if (pixel_sm_ >= 0) pio_sm_set_enabled(pio_, pixel_sm_, false);
   if (timing_sm_ >= 0) pio_sm_set_enabled(pio_, timing_sm_, false);
-  if (pixel_dma_ >= 0) hw_clear_bits(&dma_hw->ch[pixel_dma_].ctrl_trig, DMA_CH0_CTRL_TRIG_EN_BITS);
-  if (reload_dma_ >= 0) hw_clear_bits(&dma_hw->ch[reload_dma_].ctrl_trig, DMA_CH0_CTRL_TRIG_EN_BITS);
-  if (pixel_dma_ >= 0) { dma_channel_abort(pixel_dma_); dma_channel_unclaim(pixel_dma_); pixel_dma_ = -1; }
-  if (reload_dma_ >= 0) { dma_channel_abort(reload_dma_); dma_channel_unclaim(reload_dma_); reload_dma_ = -1; }
+  if (palette_sm_ >= 0) pio_sm_set_enabled(pio_, palette_sm_, false);
+  disable_dma_();
+  if (pixel_dma_ >= 0) { dma_channel_unclaim(pixel_dma_); pixel_dma_ = -1; }
+  if (reload_dma_ >= 0) { dma_channel_unclaim(reload_dma_); reload_dma_ = -1; }
+  if (color_dma_ >= 0) { dma_channel_unclaim(color_dma_); color_dma_ = -1; }
+  if (palette_sm_ >= 0) { pio_sm_clear_fifos(pio_, palette_sm_); pio_sm_unclaim(pio_, palette_sm_); palette_sm_ = -1; }
+  if (palette_offset_ >= 0) { pio_remove_program(pio_, &st7701_palette_program, palette_offset_); palette_offset_ = -1; }
   if (pixel_sm_ >= 0) { pio_sm_clear_fifos(pio_, pixel_sm_); pio_sm_unclaim(pio_, pixel_sm_); pixel_sm_ = -1; }
   if (timing_sm_ >= 0) { pio_sm_clear_fifos(pio_, timing_sm_); pio_sm_unclaim(pio_, timing_sm_); timing_sm_ = -1; }
-  if (pixel_offset_ >= 0) { pio_remove_program(pio_, &st7701_parallel_program, pixel_offset_); pixel_offset_ = -1; }
+  if (pixel_offset_ >= 0) {
+    pio_remove_program(pio_, indexed_480_ ? &st7701_indexed_program : &st7701_parallel_program, pixel_offset_);
+    pixel_offset_ = -1;
+  }
   if (timing_offset_ >= 0) { pio_remove_program(pio_, &st7701_timing_program, timing_offset_); timing_offset_ = -1; }
   // Failed setup may not have claimed these global PIO IRQ flags at all.
   if (instance_ == this) {

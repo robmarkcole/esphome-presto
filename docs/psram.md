@@ -70,7 +70,13 @@ by two. A one-native-pixel stripe band and moving dot exercise independent
 480-column addressing. UI health rules disable HA commands after FIFO stalls.
 Single buffering still permits tearing; no tear-free guarantee is made.
 
-## Safer next implementation
+## Indexed SRAM follow-up
+
+The proposal below was subsequently implemented in
+[the native dashboard trial](indexed-480.md). The earlier PSRAM measurements
+and the acceptance criteria for changing the default still apply.
+
+### Original proposal
 
 Keep continuous scanout and all IRQ dependencies in SRAM. A promising next step
 is a **480×480 8-bit indexed SRAM framebuffer** with a SRAM palette and a vendor-
