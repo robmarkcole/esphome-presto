@@ -1,7 +1,7 @@
 # Opt-in radar trial. Same guarded OTA and read-only dashboard as the native build.
 substitutions:
-  maintenance_revision: INDEX-RADAR-2
-  radar_url: http://homeassistant.local:8123/local/presto-radar.jpg
+  maintenance_revision: INDEX-RADAR-3
+  radar_url: http://homeassistant.local:8123/local/presto-local-radar.jpg
 
 packages:
   native: !include presto-dashboard.yaml
@@ -30,6 +30,13 @@ binary_sensor:
     entity_category: diagnostic
     lambda: return id(radar_cycle).visible;
 
+font:
+  - file: fonts/DMSans-600.ttf
+    id: radar_credit
+    size: 16
+    bpp: 4
+    glyphs: " ./MORSVabceimnoprstuw()"
+
 image:
   - platform: online_image
     id: rain_map
@@ -37,15 +44,15 @@ image:
     type: RGB565
     byte_order: little_endian
     format: JPEG
-    resize: 192x210
-    buffer_size: 16384
+    resize: 208x208
+    buffer_size: 24576
     update_interval: never
     on_download_finished:
       - lambda: |-
           auto *map = id(rain_map);
-          if (map->is_loaded() && map->get_width() == 192 && map->get_height() == 210) {
-            id(radar_cycle).accept(map->get_data_start(), 192 * 210 * 2, millis());
-            ESP_LOGI("radar", "Ready 192x210 cached=%d frame=%08x", cached, id(radar_cycle).fingerprint);
+          if (map->is_loaded() && map->get_width() == 208 && map->get_height() == 208) {
+            id(radar_cycle).accept(map->get_data_start(), 208 * 208 * 2, millis());
+            ESP_LOGI("radar", "Ready 208x208 cached=%d frame=%08x", cached, id(radar_cycle).fingerprint);
           }
 
 interval:
@@ -71,15 +78,15 @@ display:
                      map->is_loaded() && !map->is_decoding())) {
         if (cycle.visible) return;
         it.fill(Color(0, 0, 0));
-        it.print(20, 3, id(ui_small), Color(84, 204, 255), "UK RAIN RADAR");
+        it.print(20, 3, id(ui_small), Color(84, 204, 255), "Malden Manor / 50 km radius");
         it.print(460, 3, id(ui_small), Color(241, 246, 255), TextAlign::TOP_RIGHT,
                  now.strftime("%H:%M").c_str());
-        if (!id(panel).draw_rgb565_le_2x(48, 30, 192, 210, map->get_data_start())) {
+        if (!id(panel).draw_rgb565_le_2x(32, 32, 208, 208, map->get_data_start())) {
           id(dashboard).invalidate();
           return;
         }
-        it.print(240, 453, id(ui_small), Color(180, 205, 225), TextAlign::TOP_CENTER,
-                 "Weatherdata.ie / Met Office / CC BY-SA 4.0");
+        it.print(240, 454, id(radar_credit), Color(180, 205, 225), TextAlign::TOP_CENTER,
+                 "RainViewer.com / (c) OpenStreetMap contributors");
         cycle.visible = true;
         ESP_LOGI("radar", "Map drawn frame=%08x", cycle.fingerprint);
         return;

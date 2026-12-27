@@ -1,11 +1,10 @@
-# Set up camera.uk_rain_radar with Generic Camera first. See docs/radar.md.
-# Only the public weather map goes under www. Keep the GIF in HA media.
+# Use the observed PNG from Rain Radar Nowcast, not the projected GIF frames.
+# Choose a public map centre because the resized copy is served under /local.
 camera:
   - platform: ffmpeg
     name: Presto Radar Frame
-    input: /media/presto-radar.gif
-    # The snapshot action takes one frame. Reverse puts the newest scan first.
-    extra_arguments: "-vf reverse,scale=192:210 -pix_fmt yuvj420p -q:v 3"
+    input: /media/presto-local-radar.png
+    extra_arguments: "-vf scale=208:208:flags=lanczos,eq=gamma=0.5:saturation=1.6,unsharp=5:5:0.5 -pix_fmt yuvj420p -q:v 3"
 
 automation:
   - id: presto_refresh_radar
@@ -14,16 +13,22 @@ automation:
     triggers:
       - trigger: homeassistant
         event: start
+      - trigger: state
+        entity_id: camera.malden_manor_radar
+        to: "idle"
       - trigger: time_pattern
         minutes: "/5"
+    conditions:
+      - condition: template
+        value_template: "{{ has_value('camera.malden_manor_radar') }}"
     actions:
       - action: camera.snapshot
         target:
-          entity_id: camera.uk_rain_radar
+          entity_id: camera.malden_manor_radar
         data:
-          filename: /media/presto-radar.gif
+          filename: /media/presto-local-radar.png
       - action: camera.snapshot
         target:
           entity_id: camera.presto_radar_frame
         data:
-          filename: /config/www/presto-radar.jpg
+          filename: /config/www/presto-local-radar.jpg
