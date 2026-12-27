@@ -1,51 +1,56 @@
-# Read-only companion to home_assistant/presto-dashboard.yaml.
+# Native 480x480 dashboard with an indexed SRAM framebuffer.
 substitutions:
-  forecast_entity: sensor.presto_forecast
-  departures_entity: sensor.presto_departures
-  maintenance_ui_id: dashboard
-  maintenance_revision: BOARD-1
+  maintenance_revision: INDEX-4
 
 packages:
-  combined: !include presto-combined.yaml
-  maintenance: !include packages/presto-maintenance-core.yaml
+  dashboard: !include packages/presto-dashboard-core.yaml
 
-external_components:
-  - source:
-      type: local
-      path: components
-    components: [presto_dashboard]
-
-presto_dashboard:
-  id: dashboard
-  display_id: panel
-
-time:
-  - platform: homeassistant
-    id: ha_clock
-    timezone: Europe/London
-
-api:
-  on_client_disconnected:
-    - lambda: |-
-        if (client_info.rfind("Home Assistant", 0) == 0) id(dashboard).reset_feeds();
-
-text_sensor:
-  - platform: homeassistant
-    id: forecast_feed
-    entity_id: ${forecast_entity}
-    internal: true
-    on_value:
-      - lambda: id(dashboard).forecast = x;
-  - platform: homeassistant
-    id: departure_feed
-    entity_id: ${departures_entity}
-    internal: true
-    on_value:
-      - lambda: id(dashboard).departures = x;
+font:
+  - file: fonts/DMSans-600.ttf
+    id: ui_small
+    size: 18
+    bpp: 4
+    glyphs: &dashboard_glyphs " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%+,-./:?°–"
+  - file: fonts/DMSans-600.ttf
+    id: ui_body
+    size: 22
+    bpp: 4
+    glyphs: *dashboard_glyphs
+  - file: fonts/DMSans-700.ttf
+    id: ui_title
+    size: 31
+    bpp: 4
+    glyphs: *dashboard_glyphs
+  - file: fonts/DMSans-700.ttf
+    id: ui_hero
+    size: 46
+    bpp: 4
+    glyphs: *dashboard_glyphs
 
 display:
   - id: !extend panel
-    update_interval: 1s
+    indexed_480: true
     lambda: |-
-      const auto now = id(ha_clock).now();
-      id(dashboard).draw(id(ha_client_count) > 0, now.is_valid() ? now.timestamp : 0);
+      auto now = id(ha_clock).now();
+      id(dashboard).draw_native(id(ha_client_count) > 0, now.is_valid() ? now.timestamp : 0,
+                                now.is_valid() ? now.strftime("%a %d %b   %H:%M") : "",
+                                {id(ui_small), id(ui_body), id(ui_title), id(ui_hero)});
+
+sensor:
+  - platform: template
+    name: Incomplete Frames
+    entity_category: diagnostic
+    update_interval: 10s
+    lambda: return id(panel).get_incomplete_frames();
+
+# Exercise the same scanout pause/resume path without writing preferences.
+button:
+  - platform: template
+    name: Test Display Resume
+    entity_category: diagnostic
+    on_press:
+      - lambda: |-
+          if (!id(flash_guard).get_busy() && id(panel).is_scanning() &&
+              id(panel).pause_for_flash("indexed-test")) {
+            if (!id(panel).resume_after_flash()) ESP_LOGE("indexed", "Display resume failed");
+          }
