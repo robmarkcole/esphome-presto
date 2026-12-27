@@ -9,7 +9,7 @@ void Dashboard::draw(bool connected, int64_t now) {
     panel_->fill(Color(0, 0, 0));
     panel_->opaque_text_(12, 10, "NEXT 6 HOURS", blue, 2, 12);
     panel_->filled_rectangle(12, 81, 216, 2, blue);
-    panel_->opaque_text_(12, 94, "WORCESTER PARK", gold, 2, 14);
+    panel_->opaque_text_(12, 94, "MALDEN MANOR", gold, 2, 12);
     panel_->opaque_text_(12, 116, "TO LONDON WATERLOO", white, 1, 18);
     panel_->opaque_text_(12, 135, "DUE         EXPECTED            PLAT", gold, 1, 36);
   }

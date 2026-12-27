@@ -6,11 +6,11 @@ as a Home Assistant touchscreen through ESPHome's encrypted native API.
 **The working configuration combines a 240×240 SRAM display, touch, Wi-Fi and
 Home Assistant state updates.** The logical image is doubled to fill the physical
 480×480 panel. The new demo shows the **next six hours of weather** and
-**Worcester Park departures towards London Waterloo** on one screen.
+**Malden Manor departures towards London Waterloo** on one screen.
 
 ## Forecast and departure board
 
-<img src="docs/images/dashboard.png" width="360" alt="Sample screen showing rain at 10:00 and three Worcester Park departures to London Waterloo">
+<img src="docs/images/dashboard.png" width="360" alt="Sample screen showing rain at 10:00 and three Malden Manor departures to London Waterloo">
 
 *Host-rendered preview using sample data.*
 
@@ -19,7 +19,8 @@ Home Assistant state updates.** The logical image is doubled to fill the physica
 [Home Assistant package](home_assistant/presto-dashboard.yaml). The screen
 highlights the first forecast rain hour and shows the temperature range,
 then lists up to three departures with live estimates, cancellations and platforms.
-Home Assistant fetches the hourly forecast and National Rail Darwin data.
+The package reads the existing Home Assistant weather entity and
+My Rail Commute summary sensor. It needs no additional rail credentials.
 The board flags stale or unavailable feeds independently.
 
 This experimental dashboard still needs live hardware verification. The
@@ -93,7 +94,7 @@ Choose a configuration for the dashboard or an earlier milestone.
 
 | Configuration | Purpose |
 | --- | --- |
-| [`presto-dashboard.yaml`](presto-dashboard.yaml) | Current forecast and Worcester Park demo, pending hardware verification |
+| [`presto-dashboard.yaml`](presto-dashboard.yaml) | Current forecast and Malden Manor demo, pending hardware verification |
 | [`presto-baseline.yaml`](presto-baseline.yaml) | Minimal Wi-Fi and encrypted API |
 | [`presto-display.yaml`](presto-display.yaml) | Display isolation, without Wi-Fi/API |
 | [`presto-combined.yaml`](presto-combined.yaml) | Display/network coexistence and HA Sun state |
@@ -107,7 +108,7 @@ Choose a configuration for the dashboard or an earlier milestone.
 ## Current architecture
 
 ```text
-Hourly weather + Darwin → Home Assistant package
+Weather + My Rail Commute → Home Assistant package
                                   │ forecast and departure states
                        encrypted ESPHome native API
                                   │ Wi-Fi

@@ -1,4 +1,4 @@
-# Home Assistant package. Set the hourly provider and add the RDM secret in HA.
+# Home Assistant package. Format existing Met.no and My Rail Commute data for ESPHome.
 template:
   - triggers:
       - trigger: homeassistant
@@ -58,29 +58,41 @@ template:
           {% endif %}
           {% set unit = state_attr(provider, 'temperature_unit') | default('', true) | replace('°','') %}
           {% set temps = ((ns.temps|min) ~ '-' ~ (ns.temps|max) ~ unit) if ns.temps else '' %}
-          {{ stamp }}|{{ title }}|{{ temps }}{{ (' MAX ' ~ ns.peak ~ '%') if ns.wet and ns.peak >= 0 else '' }}
+          {{ stamp + 1200 }}|{{ title }}|{{ temps }}{{ (' MAX ' ~ ns.peak ~ '%') if ns.wet and ns.peak >= 0 else '' }}
 
-sensor:
-  - platform: rest
-    name: Presto Departures
-    unique_id: presto_wcp_waterloo
-    resource: "https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepBoardWithDetails/WCP?numRows=3&timeWindow=120&filterCrs=WAT&filterType=to"
-    headers:
-      x-apikey: !secret presto_rdm_key
-      Accept: application/json
-    scan_interval: 60
-    timeout: 15
-    value_template: >-
-      {% set b = value_json.get('GetDepBoardWithDetailsResult', value_json) %}
-      {% set stamp = as_timestamp(b.get('generatedAt'), 0) | int %}
-      {% set ns = namespace(rows=[]) %}
-      {% for s in (b.get('trainServices') or [])[:3] %}
-        {% set status = 'CANCELLED' if s.get('isCancelled') else (s.get('etd') or '--') | upper %}
-        {% set platform = (s.get('platform') or '-') | string | upper %}
-        {% set ns.rows = ns.rows + ['%-5.5s %-9.9s %2.2s' | format(s.std, status, platform)] %}
-      {% endfor %}
-      {% if stamp and b.get('crs') == 'WCP' and b.get('areServicesAvailable', true) %}
-        {{ stamp }}|{{ ns.rows | join('|') if ns.rows else 'NONE IN NEXT 2H' }}
-      {% else %}
-        unavailable
-      {% endif %}
+  # State-based template. HA tracks updates to the existing summary entity.
+  - sensor:
+      - name: Presto Departures
+        unique_id: presto_mal_waterloo
+        state: >-
+          {% set route = 'sensor.malden_manor_to_london_waterloo_summary' %}
+          {% set trains = state_attr(route, 'all_trains') %}
+          {% set updated = as_timestamp(state_attr(route, 'last_updated'), 0) | int %}
+          {% set due = as_timestamp(state_attr(route, 'next_update'), 0) | int %}
+          {% if has_value(route) and state_attr(route, 'origin') == 'MAL'
+                and state_attr(route, 'destination') == 'WAT'
+                and trains is sequence and trains is not string and trains is not mapping
+                and updated > 0 and due > updated %}
+            {% set ns = namespace(rows=[]) %}
+            {% for train in trains[:3] %}
+              {% set scheduled = train.get('scheduled_departure') or '--:--' %}
+              {% set expected = train.get('expected_departure') %}
+              {% if train.get('is_cancelled') or train.get('status') == 'cancelled' %}
+                {% set status = 'CANCELLED' %}
+              {% elif expected and expected != scheduled %}
+                {% set status = expected | upper %}
+              {% elif train.get('status') == 'delayed' %}
+                {% set status = 'DELAYED' %}
+              {% elif train.get('status') == 'on_time' %}
+                {% set status = 'ON TIME' %}
+              {% else %}
+                {% set status = '--' %}
+              {% endif %}
+              {% set platform = (train.get('platform') or '-') | string | upper %}
+              {% set ns.rows = ns.rows + ['%-5.5s %-9.9s %2.2s' | format(scheduled, status, platform)] %}
+            {% endfor %}
+            {% set expires = [due + 60, updated + 960] | min %}
+            {{ expires }}|{{ ns.rows | join('|') if ns.rows else 'NO TRAINS FOUND' }}
+          {% else %}
+            unavailable
+          {% endif %}
