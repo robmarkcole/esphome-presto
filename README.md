@@ -13,20 +13,37 @@ encrypted native API.
 
 | Firmware | What appears on the 480×480 panel | Display refresh |
 | --- | --- | --- |
-| [Native 480×480](presto-indexed-480.yaml) · experimental | Clock, six hourly weather icons and temperatures, [DM Sans](fonts/README.md) text and colour-coded departures | 35.5 Hz |
-| [240×240](presto-dashboard.yaml) · default | Forecast summary and departures with each pixel doubled in both directions | 56.8 Hz |
+| [Native 480×480](presto-dashboard.yaml) · default | Clock, six hourly weather icons and temperatures, [DM Sans](fonts/README.md) text and colour-coded departures | 35.5 Hz |
+| [240×240](presto-dashboard-240.yaml) · fallback | Forecast summary and departures with each pixel doubled in both directions | 56.8 Hz |
 
 Both dashboards are read-only. They show the first wet hour, temperature
 range, scheduled and expected departure times, cancellations and platforms.
 Each feed expires independently. **No trains found** means the rail integration
 returned an empty list for its current search window.
 
-The [native display trial](docs/indexed-480.md) uses an 8-bit index per pixel
-and a 256-colour palette in internal SRAM. In a [one-minute hardware check](docs/evidence/indexed/api-weather.json)
-the panel refreshed at **35.52 Hz** with Home Assistant connected, intact
-framebuffer guards, zero stalls and zero incomplete frames. The board received
-six live weather entries and an empty departures list. The populated train
-rows in the preview use sample data.
+**Upgrading from the earlier dashboard?** Building `presto-dashboard.yaml`
+now selects native 480×480. Use `presto-dashboard-240.yaml` to keep the
+doubled layout. Existing `presto-indexed-480.yaml` commands still work.
+
+## One-hour 480×480 soak test
+
+On 27 December 2026, a Presto running `INDEX-4` received live Home Assistant
+data for an hour. The [indexed display driver](docs/indexed-480.md) uses one
+byte per pixel and a 256-colour palette in internal SRAM.
+
+| Measurement | Result |
+| --- | --- |
+| Panel refresh | **35.52 Hz** over 127,870 frames |
+| Display faults | **0** pixel stalls, **0** timing stalls, **0** incomplete frames |
+| Memory | Framebuffer guards intact. Median free heap was **199,944 bytes** in all six ten-minute intervals. |
+| Connectivity | No reboots or Home Assistant disconnects |
+| Live updates | 6 forecast updates with six hours each and 20 valid rail updates with no trains listed |
+
+One API request took 4.53 seconds. USB readings showed that the display
+continued refreshing during the delay. The forecast stayed dry and no trains
+were listed, so the preview uses sample data for rain and populated rows.
+See the [test method and limits](docs/indexed-480.md#one-hour-soak-test)
+and [recorded results](docs/evidence/indexed/soak-1h.json).
 
 ## Build and use
 
@@ -34,20 +51,20 @@ rows in the preview use sample data.
    local `secrets.yaml`. Keep the existing encryption key for a paired device.
 2. [Install the Home Assistant package](docs/dashboard.md) using the existing
    hourly weather entity and My Rail Commute summary. No additional rail
-   credentials are needed. If upgrading, replace the package and reload
-   **Template entities** to enable hourly icons.
+   credentials are needed. If your forecast sensor only provides a summary,
+   update the package and reload **Template entities** to enable hourly icons.
 3. Check `sensor.presto_forecast` and `sensor.presto_departures` in Home Assistant.
    Choose **one** build command. Both configurations share the same output
    directory, so save any rollback images before building.
 
    ```sh
-   # Native 480×480 dashboard shown above
-   scripts/esphome.sh compile presto-indexed-480.yaml
+   # Default native 480×480 dashboard
+   scripts/esphome.sh compile presto-dashboard.yaml
    ```
 
    ```sh
-   # Default 240×240 dashboard
-   scripts/esphome.sh compile presto-dashboard.yaml
+   # Optional 240×240 fallback
+   scripts/esphome.sh compile presto-dashboard-240.yaml
    ```
 
 4. Follow the [guarded installation and recovery guide](docs/maintenance.md).
@@ -76,10 +93,9 @@ and device backups out of Git. Sanitized observations are in [`docs/evidence`](d
 
 ## Working limits
 
-- **240×240 SRAM scanout is the accepted path.** Direct 480×480 RGB565 DMA from
-  PSRAM produced FIFO stalls and visible corruption, even at a reduced pixel
-  clock. [`presto-480.yaml`](presto-480.yaml) is a failed-experiment reproducer,
-  kept separately from the [indexed SRAM trial](docs/indexed-480.md).
+- **Use internal SRAM for display output.** The separate
+  [`presto-480.yaml`](presto-480.yaml) reproduces the failed direct RGB565
+  PSRAM experiment, which caused FIFO stalls and visible corruption.
 - **The display is single-buffered.** General tear-free rendering is not
   guaranteed. The native dashboard checks for changes once a second and
   redraws only the affected regions.
@@ -87,9 +103,9 @@ and device backups out of Git. Sanitized observations are in [`docs/evidence`](d
   pause during maintenance. Periodic preference sync and safe mode are disabled
   in the guarded examples. This does not establish safety for arbitrary extra
   flash writers, power-loss-atomic preferences or A/B firmware rollback.
-- **Native 480×480 remains experimental.** Cold boots, touch mapping and an
-  extended combined test are still outstanding for this mode. The earlier
-  one-hour test covered the 240×240 display with Wi-Fi and Home Assistant.
+- **The new default applies to the read-only dashboard.** Native cold boots,
+  touch mapping and overnight stability still need testing. The interactive
+  examples keep their existing display configurations.
 
 ## Configuration guide
 
@@ -97,8 +113,9 @@ The [voice status demo](docs/voice.md) and earlier hardware tests remain availab
 
 | Configuration | Purpose |
 | --- | --- |
-| [`presto-dashboard.yaml`](presto-dashboard.yaml) | Default 240×240 forecast and Malden Manor demo |
-| [`presto-indexed-480.yaml`](presto-indexed-480.yaml) | Native dashboard trial with 256 colours in SRAM |
+| [`presto-dashboard.yaml`](presto-dashboard.yaml) | Default 480×480 forecast and Malden Manor dashboard |
+| [`presto-dashboard-240.yaml`](presto-dashboard-240.yaml) | 240×240 fallback with doubled pixels |
+| [`presto-indexed-480.yaml`](presto-indexed-480.yaml) | Compatibility alias for the default dashboard |
 | [`presto-baseline.yaml`](presto-baseline.yaml) | Minimal Wi-Fi and encrypted API |
 | [`presto-display.yaml`](presto-display.yaml) | Display isolation, without Wi-Fi/API |
 | [`presto-combined.yaml`](presto-combined.yaml) | Display/network coexistence and HA Sun state |

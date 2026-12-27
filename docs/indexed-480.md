@@ -1,12 +1,13 @@
-# Native 480×480 dashboard trial
+# Native 480×480 dashboard
 
-[`presto-indexed-480.yaml`](../presto-indexed-480.yaml) is the opt-in SRAM
-configuration. It uses the [same Home Assistant feeds](dashboard.md) and
-encrypted pairing as the default dashboard. The earlier
-[`presto-480.yaml`](../presto-480.yaml) reproduces the failed PSRAM experiment.
-Keep the working 240×240 image for rollback.
+[`presto-dashboard.yaml`](../presto-dashboard.yaml) selects the native
+indexed SRAM display by default. [`presto-indexed-480.yaml`](../presto-indexed-480.yaml)
+remains a compatibility alias. The [240×240 fallback](../presto-dashboard-240.yaml)
+uses the same [Home Assistant feeds](dashboard.md) and encrypted pairing.
+The earlier [`presto-480.yaml`](../presto-480.yaml) reproduces the failed
+PSRAM experiment.
 
-| Property | Default dashboard | Indexed trial |
+| Property | 240×240 fallback | 480×480 default |
 | --- | --- | --- |
 | Logical pixels | 240×240, doubled in both directions | 480×480 |
 | Pixel storage | RGB565 | 8-bit index into 256 RGB565 colours |
@@ -49,8 +50,8 @@ Copy the previous BIN and UF2 to a private location first because the builds
 share an output directory. Use the existing Wi-Fi and API secrets.
 
 ```sh
-scripts/esphome.sh compile presto-indexed-480.yaml
-scripts/esphome.sh upload presto-indexed-480.yaml --device presto-baseline.local
+scripts/esphome.sh compile presto-dashboard.yaml
+scripts/esphome.sh upload presto-dashboard.yaml --device presto-baseline.local
 uv run --no-project --python 3.13 --with-requirements requirements.lock python scripts/check_indexed.py presto-baseline.local --pause
 ```
 
@@ -65,8 +66,35 @@ against `sensor.presto_forecast`. Check the smaller text for missing
 strokes, shifted lines or flicker. The dashboard redraws changed sections
 of a single buffer and has no touch controls.
 
-To revert, upload the saved dashboard BIN using the guarded workflow or
-restore its UF2 over USB BOOTSEL.
+To revert to 240×240, build and install `presto-dashboard-240.yaml` or use
+a saved 240×240 image. Use guarded OTA for the BIN or USB BOOTSEL for the UF2.
+
+## One-hour soak test
+
+The [recorded results](evidence/indexed/soak-1h.json) cover 09:34:55 to
+10:34:55 UTC on 27 December 2026. The board was already running the
+[INDEX-4 image](evidence/indexed/images.json) when monitoring began. A
+read-only observer took 361 encrypted API samples about ten seconds apart
+and captured 720 USB display reports about five seconds apart.
+
+- The frame counter advanced by 127,870 over 3,600.01 seconds of device
+  uptime, averaging 35.52 Hz. The dashboard ran 3,600 update cycles.
+  Neither stall counter increased. The incomplete frame count stayed at
+  zero, and all framebuffer guard checks passed.
+- Both sources reported a minimum free heap of 199,944 bytes and the same
+  median in every ten-minute interval. No sustained loss was observed.
+  These samples cannot exclude fragmentation or brief allocation failures.
+- Home Assistant stayed connected. All six weather messages supplied six
+  hourly slots, and all 20 rail messages reported no trains. Neither feed
+  expired between updates. This run did not exercise a wet forecast or
+  populated train rows.
+- Median API response time was 9.17 ms. One request took 4.53 seconds at
+  10:25 UTC. The USB reports spanning that delay recorded 178 more frames
+  and five more update cycles in 5.01 seconds with unchanged free heap.
+
+This test monitored counters and feed updates. It did not inspect the
+physical image or test cold boots, indexed touch mapping or overnight use.
+The default change is limited to the read-only dashboard.
 
 ## Hardware observations on 27 December 2026
 
@@ -106,6 +134,3 @@ continuous connection check. The repeat with both feeds connected measured
 35.52 Hz with no recorded stalls or incomplete frames. The build used 85,168
 bytes of static SRAM and 582,324 reported flash bytes. Hourly weather
 data came from HA. The populated train layout was checked with sample data.
-
-These are short functional checks. Indexed touch mapping, cold boots and
-a full combined soak remain separate checks before changing the default.

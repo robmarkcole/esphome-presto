@@ -1,0 +1,12 @@
+# Fallback with a doubled 240x240 RGB565 framebuffer in SRAM.
+substitutions:
+  maintenance_revision: BOARD-1
+
+packages:
+  dashboard: !include packages/presto-dashboard-core.yaml
+
+display:
+  - id: !extend panel
+    lambda: |-
+      const auto now = id(ha_clock).now();
+      id(dashboard).draw(id(ha_client_count) > 0, now.is_valid() ? now.timestamp : 0);

@@ -1,0 +1,125 @@
+{
+  "revision": "INDEX-4",
+  "start_utc": "2026-12-27T09:34:55.399+00:00",
+  "last_utc": "2026-12-27T10:34:55.415+00:00",
+  "completed": true,
+  "wall_seconds": 3600.003,
+  "device_elapsed_s": 3600.01,
+  "api_samples": 361,
+  "serial_scans": 720,
+  "max_api_gap_s": 14.507,
+  "max_usb_gap_s": 5.027,
+  "api_counter_max_age_s": 9.759,
+  "api_events": {
+    "connected": 1,
+    "started": 1,
+    "sample": 361,
+    "finished": 1
+  },
+  "usb_events": {
+    "usb_connected": 1,
+    "scan": 720,
+    "departures": 20,
+    "forecast": 6
+  },
+  "anomalies": {},
+  "display": {
+    "frames": 127870,
+    "renders": 3600,
+    "hz": 35.51935,
+    "serial_hz": {
+      "min": 35.33,
+      "median": 35.52,
+      "max": 35.71
+    },
+    "serial_counter_decreases": {
+      "uptime_ms": 0,
+      "frames": 0,
+      "renders": 0
+    },
+    "serial_frozen_frames": 0,
+    "serial_frozen_renders": 0,
+    "pixel_stall_windows": 0,
+    "timing_stall_windows": 0,
+    "incomplete_frames": 0,
+    "guards_ok": true,
+    "max_draw_ms_at_start": 41.498,
+    "max_draw_ms_at_end": 41.498
+  },
+  "heap_bytes_api": {
+    "min": 199944,
+    "median": 199944,
+    "max": 200472,
+    "start": 200472,
+    "end": 199944,
+    "first5min_median": 199944.0,
+    "last5min_median": 199944.0,
+    "median_change": 0.0,
+    "ten_minute_medians": [
+      199944.0,
+      199944.0,
+      199944.0,
+      199944.0,
+      199944.0,
+      199944.0
+    ]
+  },
+  "heap_bytes_serial": {
+    "min": 199944,
+    "median": 199944.0,
+    "max": 199992,
+    "start": 199992,
+    "end": 199944,
+    "first5min_median": 199944.0,
+    "last5min_median": 199944.0,
+    "median_change": 0.0,
+    "ten_minute_medians": [
+      199944.0,
+      199944.0,
+      199944.0,
+      199944.0,
+      199944.0,
+      199944.0
+    ]
+  },
+  "api_connected_all": true,
+  "ha_connected_all": true,
+  "ha_forecast": {
+    "count": 6,
+    "valid": 6,
+    "first_utc": "2026-12-27T09:40:00.435+00:00",
+    "last_utc": "2026-12-27T10:30:00.469+00:00",
+    "max_gap_s": 600.042,
+    "expired_intervals": 0,
+    "first_hours": [
+      "10:00"
+    ],
+    "status_counts": {
+      "DRY": 6
+    }
+  },
+  "ha_departures": {
+    "count": 20,
+    "valid": 20,
+    "first_utc": "2026-12-27T09:35:03.790+00:00",
+    "last_utc": "2026-12-27T10:31:04.500+00:00",
+    "max_gap_s": 300.027,
+    "expired_intervals": 0,
+    "nonempty_updates": 0
+  },
+  "rpc_ms": {
+    "min": 5.3,
+    "median": 9.17,
+    "max": 4532.03
+  },
+  "loop_ms": {
+    "min": 18.0,
+    "median": 18.0,
+    "max": 23.0
+  },
+  "wifi_dbm": {
+    "min": -77.0,
+    "median": -66.0,
+    "max": -60.0
+  }
+}

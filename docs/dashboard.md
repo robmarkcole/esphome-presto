@@ -1,8 +1,8 @@
 # Forecast and Malden Manor departures
 
-The default uses the qualified 240×240 SRAM path. The [experimental native
-dashboard](indexed-480.md) uses the same two HA sensors. Neither dashboard
-has touch controls. The original
+The [default 480×480 dashboard](../presto-dashboard.yaml) uses an
+[indexed framebuffer in SRAM](indexed-480.md). The [240×240 fallback](../presto-dashboard-240.yaml)
+uses the same two HA sensors. Both are read-only. The original
 [voice example](voice.md) is available separately.
 
 ## Home Assistant
@@ -47,11 +47,17 @@ summary until HA supplies hourly data.
 ## Firmware
 
 Follow [baseline setup](baseline.md) for Wi-Fi and the existing encrypted
-API key in the repository's local `secrets.yaml`. Update entity substitutions
-in [presto-dashboard.yaml](../presto-dashboard.yaml) if HA assigned different IDs.
-Run `scripts/esphome.sh compile presto-dashboard.yaml` for the default build or
-`scripts/esphome.sh compile presto-indexed-480.yaml` for native 480×480. Follow the
-[guarded installation instructions](maintenance.md). The dashboard reuses
+API key in the repository's local `secrets.yaml`. If HA assigned different IDs,
+update `forecast_entity` and `departures_entity` in the
+[shared dashboard package](../packages/presto-dashboard-core.yaml).
+
+- `scripts/esphome.sh compile presto-dashboard.yaml` now builds native 480×480.
+  The earlier `presto-indexed-480.yaml` filename remains an alias.
+- `scripts/esphome.sh compile presto-dashboard-240.yaml` builds the previous
+  240×240 layout. Switch to this filename to keep that resolution.
+
+Both builds use the same output directory. Save any rollback images first.
+Follow the [guarded installation instructions](maintenance.md). The dashboard reuses
 the paired node identity. It reads HA states and time over the native API.
 No HA action permission is needed.
 

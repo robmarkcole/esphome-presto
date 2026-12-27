@@ -72,9 +72,10 @@ Single buffering still permits tearing; no tear-free guarantee is made.
 
 ## Indexed SRAM follow-up
 
-The proposal below was subsequently implemented in
-[the native dashboard trial](indexed-480.md). The earlier PSRAM measurements
-and the acceptance criteria for changing the default still apply.
+The [read-only dashboard](indexed-480.md) now defaults to indexed SRAM after
+a [one-hour soak](indexed-480.md#one-hour-soak-test). The PSRAM findings
+still apply to direct RGB565 DMA. The interactive examples retain their
+existing configurations.
 
 ### Original proposal
 
@@ -95,11 +96,11 @@ proven worst-case refill deadlines. A 15 MHz panel line lasts only 35.33 µs;
 the measured 960-byte copy maxima exceed that, so a simple ISR `memcpy` is not
 an established safe solution. More buffering or a slower clock alone is not proof.
 
-Acceptance for either future path: no PSRAM accesses by scanout DMA/IRQs; zero
-FIFO stalls under rendering, touch and real API/Wi-Fi traffic; correct single-
-pixel patterns and corner/centre mapping; preserved flash pause/resume, encrypted
-OTA and USB recovery; cold boots; and a fresh combined soak/physical visual check.
-Do not change the default from 240×240 until those tests pass.
+Before changing the interactive examples, verify that scanout DMA and IRQs
+avoid PSRAM and that rendering, touch and live API traffic run with zero
+FIFO stalls. Check single-pixel patterns, corner and centre mapping, flash
+pause and resume, encrypted OTA, USB recovery and cold boots. Repeat the
+combined soak with touch enabled and inspect the panel during the test.
 
 ## Primary sources
 
