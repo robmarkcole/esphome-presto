@@ -1,56 +1,78 @@
 # ESPHome for Pimoroni Presto
 
-A hardware-tested proof of concept for using the [Pimoroni Presto](https://github.com/pimoroni/presto)
-as a Home Assistant touchscreen through ESPHome's encrypted native API.
+The [Pimoroni Presto](https://github.com/pimoroni/presto) shows **when rain is
+forecast in the next six hours** and **up to three trains from Malden Manor
+to London Waterloo**. Home Assistant supplies both feeds over ESPHome’s
+encrypted native API.
 
-The default 240×240 SRAM image is doubled to fill the display. The experimental
-480×480 dashboard uses every pixel for text and hourly weather icons.
-Both show the **next six hours of weather** and
-**Malden Manor departures towards London Waterloo** on one screen.
+<img src="docs/images/dashboard-480.png" width="480" alt="Native dashboard showing rain at noon, six hourly forecasts and three Malden Manor departures including a cancellation">
 
-## Forecast and departure board
+*Host-rendered 480×480 preview with sample data. [View the 240×240 layout](docs/images/dashboard.png).*
 
-<img src="docs/images/dashboard-480.png" width="480" alt="Sample screen showing rain at noon and three Malden Manor departures to London Waterloo">
+## Choose a dashboard
 
-*Native 480×480 layout rendered on the host using sample data. [240×240 preview](docs/images/dashboard.png).*
+| Firmware | What appears on the 480×480 panel | Display refresh |
+| --- | --- | --- |
+| [Native 480×480](presto-indexed-480.yaml) · experimental | Clock, six hourly weather icons and temperatures, [DM Sans](fonts/README.md) text and colour-coded departures | 35.5 Hz |
+| [240×240](presto-dashboard.yaml) · default | Forecast summary and departures with each pixel doubled in both directions | 56.8 Hz |
 
-[Set up the dashboard](docs/dashboard.md) with
-[`presto-dashboard.yaml`](presto-dashboard.yaml) and the
-[Home Assistant package](home_assistant/presto-dashboard.yaml). The screen
-highlights the first forecast rain hour and shows the temperature range,
-then lists up to three departures with live estimates, cancellations and platforms.
-The package reads the existing Home Assistant weather entity and
-My Rail Commute summary sensor. It needs no additional rail credentials.
-The board flags stale or unavailable feeds independently.
+Both dashboards are read-only. They show the first wet hour, temperature
+range, scheduled and expected departure times, cancellations and platforms.
+Each feed expires independently. **No trains found** means the rail integration
+returned an empty list for its current search window.
 
-For the experimental full-resolution version, use
-[`presto-indexed-480.yaml`](presto-indexed-480.yaml). It drives 480×480
-independent pixels from an 8-bit SRAM framebuffer at about 35.5 Hz.
-Update the HA package to populate the six hourly icons and temperatures.
-See [native display tests and limits](docs/indexed-480.md).
+The [native display trial](docs/indexed-480.md) uses an 8-bit index per pixel
+and a 256-colour palette in internal SRAM. In a [one-minute hardware check](docs/evidence/indexed/api-weather.json)
+the panel refreshed at **35.52 Hz** with Home Assistant connected, intact
+framebuffer guards, zero stalls and zero incomplete frames. The board received
+six live weather entries and an empty departures list. The populated train
+rows in the preview use sample data.
 
-The original hardware milestones below were recorded on **17 November 2026**. The previous
-[voice status demo](docs/voice.md) and its [results](docs/voice-results.md)
-remain available.
+## Build and use
+
+1. Follow the [baseline guide](docs/baseline.md) for the toolchain, backup and
+   local `secrets.yaml`. Keep the existing encryption key for a paired device.
+2. [Install the Home Assistant package](docs/dashboard.md) using the existing
+   hourly weather entity and My Rail Commute summary. No additional rail
+   credentials are needed. If upgrading, replace the package and reload
+   **Template entities** to enable hourly icons.
+3. Check `sensor.presto_forecast` and `sensor.presto_departures` in Home Assistant.
+   Choose **one** build command. Both configurations share the same output
+   directory, so save any rollback images before building.
+
+   ```sh
+   # Native 480×480 dashboard shown above
+   scripts/esphome.sh compile presto-indexed-480.yaml
+   ```
+
+   ```sh
+   # Default 240×240 dashboard
+   scripts/esphome.sh compile presto-dashboard.yaml
+   ```
+
+4. Follow the [guarded installation and recovery guide](docs/maintenance.md).
+   Pair a new device with Home Assistant, then compare the display with the two
+   sensor states. The [native dashboard checks](docs/indexed-480.md#run-and-check)
+   cover refresh rate, stalls and the Home Assistant connection.
+
+The tested toolchain is pinned to **ESPHome 2026.10.2, Arduino-Pico 6.1.1,
+Pico SDK 2.3.0 and GCC 16.1.0**, with Raspberry Pi platform commit
+`5d4561a05e3b212660ac6fdd3fbfb328d1988aa1`. Keep `secrets.yaml`, firmware images
+and device backups out of Git. Sanitized observations are in [`docs/evidence`](docs/evidence).
 
 ## What has been achieved
 
 | Milestone | Hardware-tested result | Evidence |
 | --- | --- | --- |
-| Board and networking | Pinned RP2350B board build; Wi-Fi, encrypted native API and HA pairing; verified original firmware backup | [Baseline](docs/hardware-results.md) |
-| Display | 240×240 RGB565 framebuffer in SRAM; correct colour bars, text, animation and cold-boot recovery | [Display](docs/display-results.md) |
-| Display + Wi-Fi + HA | Real HA Sun state on screen; one-hour combined soak and two confirmed cold boots | [Combined](docs/combined-results.md) |
+| Board and networking | Pinned RP2350B build, Wi-Fi, encrypted native API, HA pairing and a verified original firmware backup | [Baseline](docs/hardware-results.md) |
+| Display | 240×240 RGB565 framebuffer in SRAM with correct colour bars, text, animation and cold-boot recovery | [Display](docs/display-results.md) |
+| Display + Wi-Fi + HA | Live HA Sun state on screen, a one-hour combined test and two confirmed cold boots | [Combined](docs/combined-results.md) |
 | Touch | Corner/centre mapping and reliable down/move/up events while display/networking run | [Touch](docs/touch-results.md) |
 | Touch control | Virtual HA helper control, release-only actions, cancellation and real bidirectional state updates | [UI](docs/ui-results.md) |
 | Flash safety and recovery | Guarded persistence, encrypted OTA, interrupted staging recovery and physical USB BOOTSEL recovery | [Maintenance](docs/maintenance-results.md) |
-| PSRAM investigation | 8 MiB detected; three complete checks of a 2 MiB allocation alongside SRAM display/networking; cache and allocation-order hazards identified | [PSRAM](docs/psram-results.md) |
-| Voice status POC | Six initial real voice cycles, plus one final-firmware cycle after a cold boot; touch navigation, encrypted OTA and Wi-Fi/API recovery | [Voice](docs/voice-results.md) |
-
-The initial voice observation ran for **517 seconds**, with no display FIFO
-stalls, touch-bus errors or unexpected API disconnects. The final cold-boot voice
-cycle drew all four phases, and the closing API health check also passed.
-These are separate functional observations: the earlier one-hour combined soak
-was **not** a voice-demo endurance test.
+| PSRAM investigation | 8 MiB detected. Three checks of a 2 MiB allocation ran alongside the display and networking. Cache and allocation-order hazards remain. | [PSRAM](docs/psram-results.md) |
+| Voice status POC | Six initial voice cycles, one more after a cold boot, touch navigation, encrypted OTA and Wi-Fi/API recovery | [Voice](docs/voice-results.md) |
+| Native dashboard | 480×480 indexed SRAM scanout, live HA forecasts and guarded OTA on the Presto | [Native display](docs/indexed-480.md) |
 
 ## Working limits
 
@@ -59,42 +81,19 @@ was **not** a voice-demo endurance test.
   clock. [`presto-480.yaml`](presto-480.yaml) is a failed-experiment reproducer,
   kept separately from the [indexed SRAM trial](docs/indexed-480.md).
 - **The display is single-buffered.** General tear-free rendering is not
-  guaranteed. Brief voice phases can finish before the next draw; the display
-  follows the latest real state instead of replaying an expired phase.
+  guaranteed. The native dashboard checks for changes once a second and
+  redraws only the affected regions.
 - **Flash writes need the audited guard.** Display scanout and touch navigation
   pause during maintenance. Periodic preference sync and safe mode are disabled
   in the guarded examples. This does not establish safety for arbitrary extra
   flash writers, power-loss-atomic preferences or A/B firmware rollback.
-- **Further qualification remains.** The twenty-request target and multi-day
-  endurance run are not complete. LVGL, on-device voice/audio, production-device
-  touch controls and optional peripherals are outside the tested POC.
-
-## Build and use
-
-Start with the [baseline setup, backup and recovery instructions](docs/baseline.md).
-The dashboard retains that device identity and HA pairing. Configure the
-[Home Assistant package and entity IDs](docs/dashboard.md) first.
-
-1. Create the ignored `secrets.yaml` using [`secrets.example.yaml`](secrets.example.yaml).
-2. Enter the 2.4 GHz Wi-Fi credentials and native API encryption key.
-3. Build using the repository wrapper:
-
-   ```sh
-   scripts/esphome.sh compile presto-dashboard.yaml
-   ```
-
-4. Install through the documented [guarded OTA or USB recovery workflow](docs/maintenance.md).
-5. Pair with Home Assistant if this is a new device, then verify the rain forecast,
-   departure times and reconnect behaviour.
-
-The tested toolchain is pinned to **ESPHome 2026.10.2, Arduino-Pico 6.1.1,
-Pico SDK 2.3.0 and GCC 16.1.0**, with Raspberry Pi platform commit
-`5d4561a05e3b212660ac6fdd3fbfb328d1988aa1`. Keep `secrets.yaml`, firmware images
-and device backups out of Git. Sanitized observations are in [`docs/evidence`](docs/evidence).
+- **Native 480×480 remains experimental.** Cold boots, touch mapping and an
+  extended combined test are still outstanding for this mode. The earlier
+  one-hour test covered the 240×240 display with Wi-Fi and Home Assistant.
 
 ## Configuration guide
 
-Choose a configuration for the dashboard or an earlier milestone.
+The [voice status demo](docs/voice.md) and earlier hardware tests remain available.
 
 | Configuration | Purpose |
 | --- | --- |
@@ -106,30 +105,31 @@ Choose a configuration for the dashboard or an earlier milestone.
 | [`presto-touch.yaml`](presto-touch.yaml) | Touch targets and diagnostics |
 | [`presto-ui.yaml`](presto-ui.yaml) | One virtual HA helper control |
 | [`presto-maintenance.yaml`](presto-maintenance.yaml) | Helper UI with guarded persistence and encrypted OTA |
-| [`presto-psram.yaml`](presto-psram.yaml) | PSRAM stress test with SRAM scanout; not the daily-use demo |
+| [`presto-psram.yaml`](presto-psram.yaml) | PSRAM stress test with SRAM scanout |
 | [`presto-voice.yaml`](presto-voice.yaml) | Earlier read-only voice status POC, with PSRAM disabled |
 | [`presto-wifi-test.yaml`](presto-wifi-test.yaml) | Diagnostic image that deliberately interrupts Wi-Fi |
 
 ## Current architecture
 
 ```text
-Weather + My Rail Commute → Home Assistant package
-                                  │ forecast and departure states
-                       encrypted ESPHome native API
-                                  │ Wi-Fi
-                         Presto dashboard
-                                  │
-                   240×240 RGB565 SRAM framebuffer
-                                  │ PIO/DMA pixel/row doubling
-                        480×480 ST7701 panel
+Weather + My Rail Commute
+            │
+     Home Assistant package
+            │ encrypted ESPHome native API over Wi-Fi
+     Presto dashboard
+            ├── 240×240 RGB565 in SRAM → PIO/DMA pixel and row doubling
+            └── 480×480 indexed SRAM   → PIO/DMA palette lookup
+                                         ↓
+                                480×480 ST7701 panel
 ```
 
-ESPHome handles networking, entities and HA subscriptions. Local components
-provide the Presto-specific board/display/touch integration and maintenance
-inhibit. Display and CYW43 resources are tracked in the
-[resource map](docs/combined-resource-map.md); flash handling is documented in
-the [audit](docs/flash-audit.md). Vendor-derived code retains its notices in
-[`NOTICE`](NOTICE) and the component license.
+ESPHome handles networking and entity subscriptions. Local components
+manage display timing, touch in the interactive examples and pauses for
+flash writes. See the [240×240 resource map](docs/combined-resource-map.md),
+[480×480 data path](docs/indexed-480.md#data-path) and
+[flash audit](docs/flash-audit.md). Vendor-derived code retains its notices in
+[`NOTICE`](NOTICE) and the component license. DM Sans is bundled under the
+[SIL Open Font License](fonts/OFL.txt).
 
 ## Upstream work
 
