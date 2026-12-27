@@ -15,6 +15,11 @@ class Dashboard : public Component, public presto_display::MaintenanceUI {
   void set_display(presto_display::PrestoDisplay *panel) { panel_ = panel; }
   void set_maintenance(bool active) override { paused_ = active; }
   void reset_feeds() { forecast.clear(); departures.clear(); }
+  void invalidate() {
+    previous_ = {};
+    previous_clock_.clear();
+    previous_hours_.clear();
+  }
   void draw(bool connected, int64_t now);
   void draw_native(bool connected, int64_t now, const std::string &clock, Fonts fonts);
 

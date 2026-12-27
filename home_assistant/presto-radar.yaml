@@ -1,0 +1,29 @@
+# Set up camera.uk_rain_radar with Generic Camera first. See docs/radar.md.
+# Only the public weather map goes under www. Keep the GIF in HA media.
+camera:
+  - platform: ffmpeg
+    name: Presto Radar Frame
+    input: /media/presto-radar.gif
+    # The snapshot action takes one frame. Reverse puts the newest scan first.
+    extra_arguments: "-vf reverse,scale=192:210 -pix_fmt yuvj420p -q:v 3"
+
+automation:
+  - id: presto_refresh_radar
+    alias: Presto refresh radar
+    mode: single
+    triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: time_pattern
+        minutes: "/5"
+    actions:
+      - action: camera.snapshot
+        target:
+          entity_id: camera.uk_rain_radar
+        data:
+          filename: /media/presto-radar.gif
+      - action: camera.snapshot
+        target:
+          entity_id: camera.presto_radar_frame
+        data:
+          filename: /config/www/presto-radar.jpg

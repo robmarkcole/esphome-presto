@@ -21,6 +21,10 @@ range, scheduled and expected departure times, cancellations and platforms.
 Each feed expires independently. **No trains found** means the rail integration
 returned an empty list for its current search window.
 
+The optional [UK radar screensaver](docs/radar.md) shows the latest available
+radar frame for 15 seconds each minute. It needs an additional HA package
+and the [radar firmware](presto-radar.yaml).
+
 **Upgrading from the earlier dashboard?** Building `presto-dashboard.yaml`
 now selects native 480×480. Use `presto-dashboard-240.yaml` to keep the
 doubled layout. Existing `presto-indexed-480.yaml` commands still work.

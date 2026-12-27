@@ -1,0 +1,31 @@
+{
+  "before": {
+    "Home Assistant Connected": true,
+    "Display Guards": true,
+    "Free Heap": 84648.0,
+    "Uptime": 11.430000305175781,
+    "Display Frames": 384.0,
+    "Display Renders": 11.0,
+    "Pixel Stall Windows": 0.0,
+    "Timing Stall Windows": 0.0,
+    "Persistence Value": 10.0,
+    "Incomplete Frames": 0.0,
+    "Maintenance Revision": "INDEX-RADAR-2"
+  },
+  "after": {
+    "Home Assistant Connected": true,
+    "Display Guards": true,
+    "Free Heap": 84088.0,
+    "Uptime": 351.4309997558594,
+    "Display Frames": 12460.0,
+    "Display Renders": 341.0,
+    "Pixel Stall Windows": 0.0,
+    "Timing Stall Windows": 0.0,
+    "Persistence Value": 10.0,
+    "Incomplete Frames": 0.0,
+    "Maintenance Revision": "INDEX-RADAR-2"
+  },
+  "fps": 35.52,
+  "pause_requested": false,
+  "passed": true
+}

@@ -1,0 +1,94 @@
+# Opt-in radar trial. Same guarded OTA and read-only dashboard as the native build.
+substitutions:
+  maintenance_revision: INDEX-RADAR-2
+  radar_url: http://homeassistant.local:8123/local/presto-radar.jpg
+
+packages:
+  native: !include presto-dashboard.yaml
+
+http_request:
+  # RP2 only supports unverified TLS. Fetch the public map over local HTTP.
+  verify_ssl: false
+  follow_redirects: false
+  timeout: 4s
+
+globals:
+  - id: radar_cycle
+    type: presto_radar::Cycle
+    restore_value: false
+
+switch:
+  - platform: template
+    id: radar_enabled
+    name: Radar Screensaver
+    optimistic: true
+    restore_mode: ALWAYS_ON
+
+binary_sensor:
+  - platform: template
+    name: Radar Visible
+    entity_category: diagnostic
+    lambda: return id(radar_cycle).visible;
+
+image:
+  - platform: online_image
+    id: rain_map
+    url: ${radar_url}
+    type: RGB565
+    byte_order: little_endian
+    format: JPEG
+    resize: 192x210
+    buffer_size: 16384
+    update_interval: never
+    on_download_finished:
+      - lambda: |-
+          auto *map = id(rain_map);
+          if (map->is_loaded() && map->get_width() == 192 && map->get_height() == 210) {
+            id(radar_cycle).accept(map->get_data_start(), 192 * 210 * 2, millis());
+            ESP_LOGI("radar", "Ready 192x210 cached=%d frame=%08x", cached, id(radar_cycle).fingerprint);
+          }
+
+interval:
+  - interval: 5min
+    startup_delay: 12s
+    then:
+      - if:
+          condition:
+            and:
+              - wifi.connected:
+              - switch.is_on: radar_enabled
+          then:
+            - component.update: rain_map
+
+display:
+  - id: !extend panel
+    lambda: |-
+      auto now = id(ha_clock).now();
+      auto &cycle = id(radar_cycle);
+      auto *map = id(rain_map);
+      bool connected = id(ha_client_count) > 0;
+      if (cycle.show(millis(), now.second, connected && now.is_valid() && id(radar_enabled).state &&
+                     map->is_loaded() && !map->is_decoding())) {
+        if (cycle.visible) return;
+        it.fill(Color(0, 0, 0));
+        it.print(20, 3, id(ui_small), Color(84, 204, 255), "UK RAIN RADAR");
+        it.print(460, 3, id(ui_small), Color(241, 246, 255), TextAlign::TOP_RIGHT,
+                 now.strftime("%H:%M").c_str());
+        if (!id(panel).draw_rgb565_le_2x(48, 30, 192, 210, map->get_data_start())) {
+          id(dashboard).invalidate();
+          return;
+        }
+        it.print(240, 453, id(ui_small), Color(180, 205, 225), TextAlign::TOP_CENTER,
+                 "Weatherdata.ie / Met Office / CC BY-SA 4.0");
+        cycle.visible = true;
+        ESP_LOGI("radar", "Map drawn frame=%08x", cycle.fingerprint);
+        return;
+      }
+      if (cycle.visible) {
+        cycle.visible = false;
+        id(dashboard).invalidate();
+        ESP_LOGI("radar", "Returning to dashboard");
+      }
+      id(dashboard).draw_native(connected, now.is_valid() ? now.timestamp : 0,
+                                now.is_valid() ? now.strftime("%a %d %b   %H:%M") : "",
+                                {id(ui_small), id(ui_body), id(ui_title), id(ui_hero)});
