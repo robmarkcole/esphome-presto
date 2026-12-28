@@ -1,31 +1,17 @@
-# Local radar screensaver
+# Animated local radar screensaver
 
 [presto-radar.yaml](../presto-radar.yaml) extends the 480×480 dashboard.
-During the last 15 seconds of each minute it shows observed rain on a
-dark map centred on Malden Manor station. The dashed inner circle marks
-50 km. The header shows **current local time**. Scans can be several
-minutes older. The Presto uses a still, while the separate animated HA
-camera can also show projected frames.
+The radar stays on while fresh data is available. **Tap anywhere** to see
+the weather and departures. The animation resumes 60 seconds after the
+last tap. Home Assistant's **Show Dashboard** button runs the same action.
+Turn off **Radar Screensaver** for a permanent dashboard until the next
+boot. **Radar Visible** reports the active page.
 
-## How the map works
-
-- The [480×368 basemap](../assets/malden-manor.png) lives in flash. It
-  uses roads, built-up areas, water and coastlines from z8 vector tiles by
-  [OpenFreeMap](https://openfreemap.org/) © [OpenMapTiles](https://openmaptiles.org/)
-  with data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
-  under the Open Database License. The device makes no map tile requests.
-- The map uses Web Mercator at the same scale as the integration’s 265×265
-  source grid at zoom 7. At screen scale the full square is 480×480.
-  The viewport crops 56 rows from the top and bottom, showing about
-  202 km east to west and 155 km north to south.
-- Home Assistant publishes a 200×200 PNG. The board uses 80,000 bytes for
-  the RGB565 scan and composites one row at a time into the indexed display.
-  It filters out neutral decorations and covers the camera’s red dot with a
-  gold marker. Town labels, the clock and the legend render at panel resolution.
-- The colour scale is qualitative. The [colour mapping](../components/presto_dashboard/radar.h)
-  estimates relative strength from the camera’s blended Universal Blue
-  colours. Faint returns may disappear and the camera’s rings, text and
-  markers can obscure small patches. Use HA for the original scan and alerts.
+The map opens on the latest observation, then plays seven scans from
+oldest to newest in ten-minute increments. Each step lasts about 650 ms.
+The latest scan pauses for two seconds. **Scan** gives the observation
+time in London and the larger clock shows the current time. The gold
+segment below the map tracks playback. The loop excludes forecasts.
 
 ## Home Assistant
 
@@ -33,42 +19,39 @@ camera can also show projected frames.
    [Rain Radar Nowcast v1.6.0](https://github.com/brunocpadua/rain-radar-nowcast/releases/tag/v1.6.0)
    through HACS or copy the release’s `custom_components/rain_radar_nowcast`
    directory into HA’s `custom_components` folder. Restart Home Assistant.
-   This third-party integration runs inside HA and polls every five minutes.
-   It uses the [RainViewer API](https://www.rainviewer.com/api.html) for
-   personal use. No API key is needed.
-2. Add Rain Radar Nowcast in **Settings → Devices & services** or configure
-   the existing **Malden Manor** entry. Select the station (51.385, −0.261),
-   set the radius to **100 km** and turn **Show map off**. This also removes
-   streets from both HA cameras. Verify `camera.malden_manor_radar` shows
-   a neutral background. A coloured background can be mistaken for rain.
-   The location, radius and projection must match the bundled map and
-   [label positions](../components/presto_dashboard/radar_map.h).
-
-   **Privacy** — The integration defaults to HA’s home location and marks
-   the centre on the image. Choose a public landmark before enabling the
-   package. Anyone who can reach the HA server can read files under
-   `/local/` without signing in. Avoid personal cameras or private locations.
-3. Install the [radar package](../home_assistant/presto-radar.yaml) beside
-   the dashboard package. With named includes, add
+   This third-party integration polls the [RainViewer API](https://www.rainviewer.com/api.html)
+   every five minutes for personal use. No API key is needed.
+2. Configure **Malden Manor** at the public station (51.385, −0.261),
+   **100 km** radius, **Show map** off. Both HA cameras lose the street map.
+   Keep the integration's supplied DejaVu Sans font and HA's London time zone.
+   Verify that `camera.malden_manor_radar_loop` has a neutral background and
+   `sensor.malden_manor_minutes_until_rain` has a `radar_time` attribute.
+   The sensor state itself can be unknown when no rain is expected.
+3. Copy [presto_radar_loop.py](../home_assistant/presto_radar_loop.py) to
+   `/config/presto_radar_loop.py`. It uses Python 3 and Pillow inside HA Core.
+   Install the [radar package](../home_assistant/presto-radar.yaml) beside
+   the dashboard package. With named includes add
    `presto_radar: !include presto-radar.yaml` under the existing
    `homeassistant.packages` mapping and put the file in the configuration
    directory. For `!include_dir_named packages`, use `packages/presto_radar.yaml`.
-   If upgrading from an earlier radar demo, replace the existing package.
-   The old Generic Camera can stay installed independently.
-4. Check configuration and restart HA. The automation runs when the camera
-   becomes available, at startup and every five minutes. It saves the
-   observed PNG to `/media/presto-local-radar.png`. HA’s
-   [shell command](https://www.home-assistant.io/integrations/shell_command/)
-   runs FFmpeg once to scale it and atomically replace
-   `http://homeassistant.local:8123/local/presto-radar-layer.png`.
-   This requires FFmpeg in HA Core and writable `/media` and `/config/www`
-   directories. Verify the 200×200 PNG before flashing.
+   Replace the earlier package if upgrading.
+4. Check configuration and restart HA. **Presto refresh radar** saves the
+   GIF to `/media/presto-radar-loop.gif` and runs the helper through HA's
+   [shell command](https://www.home-assistant.io/integrations/shell_command/).
+   Verify `http://homeassistant.local:8123/local/presto-radar-loop.png`
+   exists. It is a packed 40×869 PNG for the board and looks like coloured
+   stripes in a browser. Use the HA camera to view the actual weather.
+   This requires writable `/media` and `/config/www` directories.
+
+**Privacy** — Anyone who can reach HA can read `/local/` without signing in.
+Use only the public station's weather layer. The position, radius and map
+projection must match the fixed map in the firmware.
 
 ## Presto
 
 Save a private rollback BIN and UF2 first, as described in
 [maintenance](maintenance.md). Use the paired node's existing Wi-Fi and API
-secrets. If needed, pass `-s radar_url http://HA_LAN_IP:8123/local/presto-radar-layer.png`
+secrets. If needed, pass `-s radar_url http://HA_LAN_IP:8123/local/presto-radar-loop.png`
 before both subcommands, replacing HA_LAN_IP with your server address.
 
 ```sh
@@ -76,23 +59,53 @@ scripts/esphome.sh compile presto-radar.yaml
 scripts/esphome.sh upload presto-radar.yaml --device presto-baseline.local
 ```
 
-The board fetches the local PNG every five minutes when enabled.
-The fingerprint includes the camera timestamp outside the visible map
-so that new dry observations normally count as fresh frames.
+The board fetches the loop every five minutes while enabled. It falls back
+to the dashboard without HA, a valid clock or a valid loop, including when
+the newest scan is at least 45 minutes old. The switch and idle timer do
+not write to flash. Rebuild `presto-dashboard.yaml` to remove the radar
+and touch controls. Disable the automation to stop snapshots and disable
+the integration entry to stop polling.
 
-**Radar Screensaver** turns the rotation off or on. It defaults to on at
-boot and does not write flash. **Radar Visible** reports which page is active.
-The regular dashboard stays in use until a frame has decoded and HA time and
-the connection are available. The board suppresses an unchanged map after
-45 minutes, measured from first seeing that frame since boot. This cannot
-detect an already stale file immediately after a reboot. A changed frame
-enables the radar page again.
+## Rendering and limitations
 
-To revert, flash the saved dashboard or rebuild `presto-dashboard.yaml`.
-Disable the radar automation to stop scheduled snapshots. The integration
-continues polling until you disable its entry in Home Assistant.
+- HA matches the GIF's rendered time and “radar” caption to seven consecutive
+  observations ending at `radar_time`. A missing frame or a change in the
+  integration's font, caption, timing or image layout can prevent updates.
+  The encoder leaves the last complete file in place on failure.
+- HA crops and scales each scan to 160×124, filters the grey decorations and
+  packs two relative intensity values per byte. Each RGB565 word carries
+  four values. The decoder stores seven scans and a header in 69,520 bytes.
+  Weak returns may disappear and camera markings can obscure small patches.
+  Use the integration for the original observations and alerts.
+- The [labelled map](../assets/malden-manor.png) and
+  [label mask](../assets/radar-labels.png) live in flash. The mask protects
+  the DM Sans labels and marker from the moving rain. A single 480-byte
+  row suffices to composite into the native indexed framebuffer.
+- The map uses Web Mercator matching the integration's 265×265 grid at
+  zoom 7. It shows about 202 km east to west and 155 km north to south.
+  The inner ring marks 50 km around Malden Manor. Roads, built-up areas,
+  water and coastlines come from z8 vector tiles by
+  [OpenFreeMap](https://openfreemap.org/) © [OpenMapTiles](https://openmaptiles.org/)
+  with data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+  under the Open Database License. No map tiles are fetched at runtime.
 
-## Dark map trial on 28 December 2026
+## Animation trial on 28 December 2026
+
+The paired Presto running `INDEX-RADAR-5` passed a
+[165-second API check](evidence/indexed/animated-radar-check.json).
+Panel scanout averaged 35.53 Hz with intact guards, zero stalls, zero
+incomplete frames and 79,960 bytes of free heap at the end. The first
+6,920-byte PNG took 388 ms to fetch and decode. ESPHome logged slow
+operations during decoding (219 ms) and map entry (103 ms).
+
+Serial logs confirmed playback from 06:40 to 07:40 in ten-minute steps.
+HA recorded 68 seconds of uninterrupted radar before **Show Dashboard**
+was pressed and a return to radar after 60.1 seconds. The FT5x06 reported
+vendor ID 0x11 with zero bus errors during the logged frames. This test
+exercised the shared wake action through HA. Physical touch and longer-term
+memory stability across board downloads remain unverified.
+
+## Earlier dark still trial on 28 December 2026
 
 The paired Presto running `INDEX-RADAR-4` passed a
 [105-second API check](evidence/indexed/dark-radar-check.json) at 35.52 Hz.

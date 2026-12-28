@@ -2,34 +2,43 @@
 #include <cassert>
 
 int main() {
-  // Quantised neutral camera decorations must never produce echoes.
-  using presto_radar::echo;
-  using presto_radar::scale;
-  auto rgb565 = [](int r, int g, int b) { return ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3); };
-  for (int grey = 0; grey < 256; ++grey)
-    assert(echo(rgb565(grey, grey, grey)) == 0);
-  assert(echo(rgb565(216, 208, 176)) == scale[1]);
-  assert(echo(rgb565(136, 221, 238)) == scale[3]);
-  assert(echo(rgb565(0, 119, 170)) == scale[7]);
-  assert(echo(rgb565(255, 238, 0)) == scale[11]);
-  assert(echo(rgb565(255, 68, 0)) == scale[14]);
+  using namespace presto_radar;
+  constexpr uint32_t latest = 1798443000;
+  uint8_t loop[LOOP_BYTES] = {};
+  Cycle cycle;
+  assert(!cycle.accept(loop, sizeof(loop)));
+  std::memcpy(loop, "PR01", 4);
+  std::memcpy(loop + 4, &latest, 4);
+  assert(!cycle.accept(loop, sizeof(loop) - 1));
+  assert(cycle.accept(loop, sizeof(loop)));
+  assert(!cycle.show(0, latest, false));
+  assert(!cycle.show(0, latest - 1, true));
+  assert(!cycle.show(0, latest + 2700, true));
+  assert(cycle.show(0, latest, true));
+  assert(cycle.advance(0, 15));
+  cycle.visible = true;
+  assert(cycle.frame == 6 && cycle.observation() == latest);
+  assert(!cycle.advance(HOLD_MS - 1, 15));
+  for (int i = 0; i < COUNT; ++i) {
+    assert(cycle.advance(HOLD_MS + i * STEP_MS, 15));
+    assert(cycle.frame == i);
+    assert(cycle.observation() == latest - (6 - i) * 600);
+  }
+  assert(cycle.advance(6000, 16));  // Clock change within final hold.
+  assert(cycle.frame == 6);
+  assert(cycle.show(75000, latest + 75, true));  // No periodic page switch.
+  cycle.wake(75100);
+  assert(!cycle.show(75100, latest + 75, true));
+  cycle.visible = false;
+  cycle.wake(125000);
+  assert(!cycle.show(184999, latest + 185, true));
+  assert(cycle.show(185000, latest + 185, true));
+  assert(cycle.advance(185000, 18) && cycle.frame == 6);
+  cycle.wake(UINT32_MAX - 10000);
+  assert(!cycle.show(49998, latest + 180, true));
+  assert(cycle.show(49999, latest + 180, true));
 
-  presto_radar::Cycle cycle;
-  uint8_t image[] = {0, 4, 91, 62};
-  assert(!cycle.show(45000, 45, true));
-  cycle.accept(image, sizeof(image), 0);
-  assert(!cycle.show(44999, 44, true));
-  assert(cycle.show(45000, 45, true));
-  assert(!cycle.show(50000, 50, false));
-  assert(cycle.show(59999, 59, true));
-  assert(!cycle.show(60000, 0, true));
-  cycle.accept(image, sizeof(image), 44 * 60000);
-  assert(!cycle.show(45 * 60000 + 45000, 45, true));
-  ++image[1];
-  cycle.accept(image, sizeof(image), 45 * 60000 + 45000);
-  assert(cycle.show(45 * 60000 + 45000, 45, true));
-  ++image[2];
-  cycle.accept(image, sizeof(image), UINT32_MAX - 30000);
-  assert(cycle.show(45000, 45, true));
-  assert(!cycle.show(45 * 60000 + 45000, 45, true));
+  uint8_t packed[] = {0xa0, 0x1f};
+  assert(intensity(packed, 0) == 0 && intensity(packed, 1) == 10);
+  assert(intensity(packed, 2) == 15 && intensity(packed, 3) == 1);
 }

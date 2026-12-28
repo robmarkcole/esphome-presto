@@ -1,11 +1,8 @@
-# Rain Radar Nowcast v1.6.0, Malden Manor station, 100 km, Show map off.
-# Keep the camera timestamp for stale-frame detection. Only publish this
-# public weather layer. Files under /local/ do not require authentication.
+# Malden Manor station, 100 km, Show map off. Only the packed public
+# weather layer belongs under /local/, which requires no authentication.
 shell_command:
-  presto_radar_layer: >-
-    ffmpeg -nostdin -loglevel error -y -i /media/presto-local-radar.png
-    -frames:v 1 -vf scale=200:200:flags=area -pix_fmt rgb24
-    -c:v png -update 1 -atomic_writing 1 /config/www/presto-radar-layer.png
+  presto_radar_loop: >-
+    python3 /config/presto_radar_loop.py {{ latest | int(0) }}
 
 automation:
   - id: presto_refresh_radar
@@ -15,17 +12,24 @@ automation:
       - trigger: homeassistant
         event: start
       - trigger: state
-        entity_id: camera.malden_manor_radar
+        entity_id: camera.malden_manor_radar_loop
         to: "idle"
+      - trigger: state
+        entity_id: sensor.malden_manor_minutes_until_rain
+        attribute: radar_time
       - trigger: time_pattern
         minutes: "/5"
+    variables:
+      scan_time: "{{ as_timestamp(state_attr('sensor.malden_manor_minutes_until_rain', 'radar_time'), 0) | int }}"
     conditions:
       - condition: template
-        value_template: "{{ has_value('camera.malden_manor_radar') }}"
+        value_template: "{{ has_value('camera.malden_manor_radar_loop') and scan_time | int > 0 }}"
     actions:
       - action: camera.snapshot
         target:
-          entity_id: camera.malden_manor_radar
+          entity_id: camera.malden_manor_radar_loop
         data:
-          filename: /media/presto-local-radar.png
-      - action: shell_command.presto_radar_layer
+          filename: /media/presto-radar-loop.gif
+      - action: shell_command.presto_radar_loop
+        data:
+          latest: "{{ scan_time }}"

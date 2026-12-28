@@ -23,9 +23,11 @@ returned an empty list for its current search window.
 
 The optional [local radar screensaver](docs/radar.md) shows a dark map of southern
 England centred on Malden Manor, with a 50 km ring and a live rain overlay.
-It runs for 15 seconds each minute and uses Rain Radar Nowcast
-in Home Assistant, a [snapshot package](home_assistant/presto-radar.yaml)
-and the [radar firmware](presto-radar.yaml).
+It loops the last hour of observations until you tap the screen. The weather
+and trains return for 60 seconds after the last tap. This example uses Rain
+Radar Nowcast in Home Assistant, a [camera package](home_assistant/presto-radar.yaml),
+a [frame encoder](home_assistant/presto_radar_loop.py) and the
+[radar firmware](presto-radar.yaml).
 
 **Upgrading from the earlier dashboard?** Building `presto-dashboard.yaml`
 now selects native 480×480. Use `presto-dashboard-240.yaml` to keep the
