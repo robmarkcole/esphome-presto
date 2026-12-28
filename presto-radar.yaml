@@ -1,0 +1,183 @@
+# Opt-in radar trial. Same guarded OTA and read-only dashboard as the native build.
+substitutions:
+  maintenance_revision: INDEX-RADAR-5
+  radar_url: http://homeassistant.local:8123/local/presto-radar-loop.png
+
+packages:
+  native: !include presto-dashboard.yaml
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [presto_touch_bus]
+
+i2c: []
+presto_touch_bus:
+  id: touch_bus
+
+touchscreen:
+  - platform: ft5x06
+    id: touch_panel
+    display: panel
+    i2c_id: touch_bus
+    address: 0x48
+    update_interval: 20ms
+    calibration:
+      x_min: 0
+      x_max: 479
+      y_min: 0
+      y_max: 479
+    on_touch:
+      - logger.log: "Radar screen tapped"
+      - script.execute: show_dashboard
+
+button:
+  - platform: template
+    name: Show Dashboard
+    on_press:
+      - script.execute: show_dashboard
+
+script:
+  - id: show_dashboard
+    then:
+      - lambda: id(radar_cycle).wake(millis());
+      - component.update: panel
+
+http_request:
+  # RP2 only supports unverified TLS. Fetch the public map over local HTTP.
+  verify_ssl: false
+  follow_redirects: false
+  timeout: 4s
+
+globals:
+  - id: radar_cycle
+    type: presto_radar::Cycle
+    restore_value: false
+
+switch:
+  - platform: template
+    id: radar_enabled
+    name: Radar Screensaver
+    optimistic: true
+    restore_mode: ALWAYS_ON
+    on_turn_on:
+      - if:
+          condition:
+            wifi.connected:
+          then:
+            - component.update: rain_map
+
+binary_sensor:
+  - platform: template
+    name: Radar Visible
+    entity_category: diagnostic
+    lambda: return id(radar_cycle).visible;
+
+font:
+  - file: fonts/DMSans-700.ttf
+    id: radar_place
+    size: 16
+    bpp: 4
+    glyphs: " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.()/"
+  - file: fonts/DMSans-700.ttf
+    id: radar_heading
+    size: 25
+    bpp: 4
+    glyphs: " Rainrd"
+  - file: fonts/DMSans-600.ttf
+    id: radar_credit
+    size: 13
+    bpp: 4
+    glyphs: " ()/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+
+image:
+  - platform: file
+    file: assets/malden-manor.png
+    id: radar_base
+    type: RGB565
+    byte_order: little_endian
+  - platform: file
+    file: assets/radar-labels.png
+    id: radar_labels
+    type: BINARY
+    dither: NONE
+  - platform: online_image
+    id: rain_map
+    url: ${radar_url}
+    type: RGB565
+    byte_order: little_endian
+    format: PNG
+    resize: 40x869
+    buffer_size: 4096
+    update_interval: never
+    on_download_finished:
+      - lambda: |-
+          auto *map = id(rain_map);
+          auto &cycle = id(radar_cycle);
+          if (map->is_loaded() && map->get_width() == 40 && map->get_height() == 869 &&
+              cycle.accept(map->get_data_start(), presto_radar::LOOP_BYTES)) {
+            ESP_LOGI("radar", "Ready seven observations latest=%u", cycle.latest);
+          } else {
+            cycle.latest = 0;
+            ESP_LOGW("radar", "Invalid radar loop");
+          }
+    on_error:
+      - lambda: id(radar_cycle).latest = 0;
+
+interval:
+  - interval: 5min
+    startup_delay: 12s
+    then:
+      - if:
+          condition:
+            and:
+              - wifi.connected:
+              - switch.is_on: radar_enabled
+          then:
+            - component.update: rain_map
+
+display:
+  - id: !extend panel
+    update_interval: 50ms
+    lambda: |-
+      auto now = id(ha_clock).now();
+      auto &cycle = id(radar_cycle);
+      auto *map = id(rain_map);
+      bool connected = id(ha_client_count) > 0;
+      bool ready = connected && now.is_valid() && id(radar_enabled).state;
+      if (ready && cycle.visible && !cycle.awake && map->is_decoding()) return;
+      if (cycle.show(millis(), now.timestamp, ready && map->is_loaded() && !map->is_decoding())) {
+        if (!cycle.advance(millis(), now.minute)) return;
+        auto observed = ESPTime::from_epoch_local(cycle.observation());
+        if (id(radar_base).get_width() != 480 || id(radar_base).get_height() != 368 ||
+            id(radar_labels).get_width() != 480 || id(radar_labels).get_height() != 368 ||
+            !presto_radar::draw(*id(panel), id(radar_base).get_data_start(), id(radar_labels).get_data_start(),
+                                map->get_data_start(), cycle, id(radar_place), id(ui_small),
+                                id(radar_heading), id(ui_title), id(radar_credit),
+                                now.strftime("%d %b").c_str(), now.strftime("%H:%M").c_str(),
+                                observed.strftime("Scan %H:%M").c_str())) {
+          cycle.latest = 0;
+          id(dashboard).invalidate();
+          return;
+        }
+        if (!cycle.visible) ESP_LOGI("radar", "Radar active");
+        cycle.visible = true;
+        if (millis() < 35000) {
+          ESP_LOGD("radar", "Frame %d scan=%u bus_errors=%u", cycle.frame, cycle.observation(),
+                   id(touch_bus).get_errors());
+        }
+        return;
+      }
+      if (cycle.visible) {
+        cycle.visible = false;
+        id(dashboard).invalidate();
+        ESP_LOGI("radar", "Returning to dashboard");
+      } else {
+        static uint32_t last_dashboard = 0;
+        if (millis() - last_dashboard < 1000) return;
+        last_dashboard = millis();
+      }
+      id(dashboard).draw_native(connected, now.is_valid() ? now.timestamp : 0,
+                                now.is_valid() ? now.strftime("%a %d %b   %H:%M") : "",
+                                {id(ui_small), id(ui_body), id(ui_title), id(ui_hero)});

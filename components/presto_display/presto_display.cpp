@@ -375,6 +375,15 @@ void PrestoDisplay::clear_region(int x, int y, int w, int h) {
   }
   for (int row = y; row < y + h; ++row) memset(buffer_ + row * width_ + x, 0, w);
 }
+// Only full, native scanlines can bypass the normal per-pixel transforms.
+bool PrestoDisplay::write_indexed_row(int y, const uint8_t *row, int width) {
+  if (!indexed_480_ || !buffer_ || !row || render_scale_ != 1 ||
+      get_rotation() != display::DISPLAY_ROTATION_0_DEGREES || is_clipping() ||
+      y < 0 || y >= width_ || width != width_) return false;
+  memcpy(buffer_ + y * width_, row, width_);
+  return true;
+}
+
 void PrestoDisplay::draw_absolute_pixel_internal(int x, int y, Color color) {
   if (pixels_ == nullptr || x < 0 || y < 0 || x*render_scale_ >= width_ || y*render_scale_ >= width_) return;
   if (indexed_480_) {
