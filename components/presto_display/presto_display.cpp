@@ -375,21 +375,12 @@ void PrestoDisplay::clear_region(int x, int y, int w, int h) {
   }
   for (int row = y; row < y + h; ++row) memset(buffer_ + row * width_ + x, 0, w);
 }
-// Double the image directly in the scanout buffer. Only untransformed,
-// fully in-bounds images can use this path.
-bool PrestoDisplay::draw_rgb565_le_2x(int x, int y, int w, int h, const uint8_t *source) {
-  if (!indexed_480_ || !buffer_ || !source || render_scale_ != 1 ||
+// Only full, native scanlines can bypass the normal per-pixel transforms.
+bool PrestoDisplay::write_indexed_row(int y, const uint8_t *row, int width) {
+  if (!indexed_480_ || !buffer_ || !row || render_scale_ != 1 ||
       get_rotation() != display::DISPLAY_ROTATION_0_DEGREES || is_clipping() ||
-      x < 0 || y < 0 || w <= 0 || h <= 0 || w > width_ / 2 || h > width_ / 2 ||
-      x > width_ - 2 * w || y > width_ - 2 * h) return false;
-  for (int row = 0; row < h; ++row) {
-    auto *dest = buffer_ + (y + 2 * row) * width_ + x;
-    for (int col = 0; col < w; ++col, source += 2) {
-      const auto index = palette_index_565(source[0] | (source[1] << 8));
-      dest[2 * col] = dest[2 * col + 1] = index;
-    }
-    memcpy(dest + width_, dest, 2 * w);
-  }
+      y < 0 || y >= width_ || width != width_) return false;
+  memcpy(buffer_ + y * width_, row, width_);
   return true;
 }
 

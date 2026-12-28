@@ -21,8 +21,9 @@ range, scheduled and expected departure times, cancellations and platforms.
 Each feed expires independently. **No trains found** means the rail integration
 returned an empty list for its current search window.
 
-The optional [local radar screensaver](docs/radar.md) shows a 50 km radius
-around Malden Manor for 15 seconds each minute. It uses Rain Radar Nowcast
+The optional [local radar screensaver](docs/radar.md) shows a dark map of southern
+England centred on Malden Manor, with a 50 km ring and a live rain overlay.
+It runs for 15 seconds each minute and uses Rain Radar Nowcast
 in Home Assistant, a [snapshot package](home_assistant/presto-radar.yaml)
 and the [radar firmware](presto-radar.yaml).
 

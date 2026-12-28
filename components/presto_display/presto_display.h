@@ -23,7 +23,7 @@ class PrestoDisplay : public display::DisplayBuffer {
   float get_setup_priority() const override { return setup_priority::HARDWARE; }
   display::DisplayType get_display_type() override { return display::DisplayType::DISPLAY_TYPE_COLOR; }
   void fill(Color color) override;
-  bool draw_rgb565_le_2x(int x, int y, int w, int h, const uint8_t *source);
+  bool write_indexed_row(int y, const uint8_t *row, int width);
   void clear_region(int x, int y, int w, int h);
   bool pause_for_flash(const char *reason);
   bool resume_after_flash();

@@ -2,6 +2,18 @@
 #include <cassert>
 
 int main() {
+  // Quantised neutral camera decorations must never produce echoes.
+  using presto_radar::echo;
+  using presto_radar::scale;
+  auto rgb565 = [](int r, int g, int b) { return ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3); };
+  for (int grey = 0; grey < 256; ++grey)
+    assert(echo(rgb565(grey, grey, grey)) == 0);
+  assert(echo(rgb565(216, 208, 176)) == scale[1]);
+  assert(echo(rgb565(136, 221, 238)) == scale[3]);
+  assert(echo(rgb565(0, 119, 170)) == scale[7]);
+  assert(echo(rgb565(255, 238, 0)) == scale[11]);
+  assert(echo(rgb565(255, 68, 0)) == scale[14]);
+
   presto_radar::Cycle cycle;
   uint8_t image[] = {0, 4, 91, 62};
   assert(!cycle.show(45000, 45, true));

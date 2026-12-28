@@ -1,7 +1,7 @@
 # Opt-in radar trial. Same guarded OTA and read-only dashboard as the native build.
 substitutions:
-  maintenance_revision: INDEX-RADAR-3
-  radar_url: http://homeassistant.local:8123/local/presto-local-radar.jpg
+  maintenance_revision: INDEX-RADAR-4
+  radar_url: http://homeassistant.local:8123/local/presto-radar-layer.png
 
 packages:
   native: !include presto-dashboard.yaml
@@ -31,28 +31,43 @@ binary_sensor:
     lambda: return id(radar_cycle).visible;
 
 font:
-  - file: fonts/DMSans-600.ttf
-    id: radar_credit
+  - file: fonts/DMSans-700.ttf
+    id: radar_place
     size: 16
     bpp: 4
-    glyphs: " ./MORSVabceimnoprstuw()"
+    glyphs: " 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz.()/"
+  - file: fonts/DMSans-700.ttf
+    id: radar_heading
+    size: 25
+    bpp: 4
+    glyphs: " Rainrd"
+  - file: fonts/DMSans-600.ttf
+    id: radar_credit
+    size: 13
+    bpp: 4
+    glyphs: " ()/ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
 
 image:
+  - platform: file
+    file: assets/malden-manor.png
+    id: radar_base
+    type: RGB565
+    byte_order: little_endian
   - platform: online_image
     id: rain_map
     url: ${radar_url}
     type: RGB565
     byte_order: little_endian
-    format: JPEG
-    resize: 208x208
-    buffer_size: 24576
+    format: PNG
+    resize: 200x200
+    buffer_size: 4096
     update_interval: never
     on_download_finished:
       - lambda: |-
           auto *map = id(rain_map);
-          if (map->is_loaded() && map->get_width() == 208 && map->get_height() == 208) {
-            id(radar_cycle).accept(map->get_data_start(), 208 * 208 * 2, millis());
-            ESP_LOGI("radar", "Ready 208x208 cached=%d frame=%08x", cached, id(radar_cycle).fingerprint);
+          if (map->is_loaded() && map->get_width() == 200 && map->get_height() == 200) {
+            id(radar_cycle).accept(map->get_data_start(), 200 * 200 * 2, millis());
+            ESP_LOGI("radar", "Ready 200x200 cached=%d frame=%08x", cached, id(radar_cycle).fingerprint);
           }
 
 interval:
@@ -77,16 +92,13 @@ display:
       if (cycle.show(millis(), now.second, connected && now.is_valid() && id(radar_enabled).state &&
                      map->is_loaded() && !map->is_decoding())) {
         if (cycle.visible) return;
-        it.fill(Color(0, 0, 0));
-        it.print(20, 3, id(ui_small), Color(84, 204, 255), "Malden Manor / 50 km radius");
-        it.print(460, 3, id(ui_small), Color(241, 246, 255), TextAlign::TOP_RIGHT,
-                 now.strftime("%H:%M").c_str());
-        if (!id(panel).draw_rgb565_le_2x(32, 32, 208, 208, map->get_data_start())) {
+        if (id(radar_base).get_width() != 480 || id(radar_base).get_height() != 368 ||
+            !presto_radar::draw(*id(panel), id(radar_base).get_data_start(), map->get_data_start(),
+                                id(radar_place), id(ui_small), id(ui_body), id(radar_heading), id(ui_title), id(radar_credit),
+                                now.strftime("%d %b").c_str(), now.strftime("%H:%M").c_str())) {
           id(dashboard).invalidate();
           return;
         }
-        it.print(240, 454, id(radar_credit), Color(180, 205, 225), TextAlign::TOP_CENTER,
-                 "RainViewer.com / (c) OpenStreetMap contributors");
         cycle.visible = true;
         ESP_LOGI("radar", "Map drawn frame=%08x", cycle.fingerprint);
         return;

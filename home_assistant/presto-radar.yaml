@@ -1,10 +1,11 @@
-# Use the observed PNG from Rain Radar Nowcast, not the projected GIF frames.
-# Choose a public map centre because the resized copy is served under /local.
-camera:
-  - platform: ffmpeg
-    name: Presto Radar Frame
-    input: /media/presto-local-radar.png
-    extra_arguments: "-vf scale=208:208:flags=lanczos,eq=gamma=0.5:saturation=1.6,unsharp=5:5:0.5 -pix_fmt yuvj420p -q:v 3"
+# Rain Radar Nowcast v1.6.0, Malden Manor station, 100 km, Show map off.
+# Keep the camera timestamp for stale-frame detection. Only publish this
+# public weather layer. Files under /local/ do not require authentication.
+shell_command:
+  presto_radar_layer: >-
+    ffmpeg -nostdin -loglevel error -y -i /media/presto-local-radar.png
+    -frames:v 1 -vf scale=200:200:flags=area -pix_fmt rgb24
+    -c:v png -update 1 -atomic_writing 1 /config/www/presto-radar-layer.png
 
 automation:
   - id: presto_refresh_radar
@@ -27,8 +28,4 @@ automation:
           entity_id: camera.malden_manor_radar
         data:
           filename: /media/presto-local-radar.png
-      - action: camera.snapshot
-        target:
-          entity_id: camera.presto_radar_frame
-        data:
-          filename: /config/www/presto-local-radar.jpg
+      - action: shell_command.presto_radar_layer
