@@ -21,17 +21,25 @@ range, scheduled and expected departure times, cancellations and platforms.
 Each feed expires independently. **No trains found** means the rail integration
 returned an empty list for its current search window.
 
-The optional [local radar screensaver](docs/radar.md) shows a dark map of southern
-England centred on Malden Manor, with a 50 km ring and a live rain overlay.
-It loops the last hour of observations until you tap the screen. The weather
-and trains return for 60 seconds after the last tap. This example uses Rain
-Radar Nowcast in Home Assistant, a [camera package](home_assistant/presto-radar.yaml),
-a [frame encoder](home_assistant/presto_radar_loop.py) and the
-[radar firmware](presto-radar.yaml).
-
 **Upgrading from the earlier dashboard?** Building `presto-dashboard.yaml`
 now selects native 480×480. Use `presto-dashboard-240.yaml` to keep the
 doubled layout. Existing `presto-indexed-480.yaml` commands still work.
+
+## Animated rain radar
+
+The optional screensaver loops the last hour of rain over southern England.
+The 50 km ring is centred on Malden Manor. **Tap anywhere** to show the
+weather and train dashboard for 60 seconds after the last tap.
+
+<img src="docs/images/radar-480.gif" width="480" alt="Seven radar scans showing rain moving over southern England, with Malden Manor marked in gold">
+
+*Host-rendered 480×480 preview using Home Assistant observations from
+06:40 to 07:40 on 28 December 2026. The gold bar follows the scan time.*
+
+[Set up the radar screensaver](docs/radar.md) with Rain Radar Nowcast in
+Home Assistant, the [camera package](home_assistant/presto-radar.yaml),
+the [frame encoder](home_assistant/presto_radar_loop.py) and the
+[radar firmware](presto-radar.yaml).
 
 ## One-hour 480×480 soak test
 
@@ -122,6 +130,7 @@ The [voice status demo](docs/voice.md) and earlier hardware tests remain availab
 | Configuration | Purpose |
 | --- | --- |
 | [`presto-dashboard.yaml`](presto-dashboard.yaml) | Default 480×480 forecast and Malden Manor dashboard |
+| [`presto-radar.yaml`](presto-radar.yaml) | Animated [rain radar screensaver](docs/radar.md) with tap-to-wake dashboard |
 | [`presto-dashboard-240.yaml`](presto-dashboard-240.yaml) | 240×240 fallback with doubled pixels |
 | [`presto-indexed-480.yaml`](presto-indexed-480.yaml) | Compatibility alias for the default dashboard |
 | [`presto-baseline.yaml`](presto-baseline.yaml) | Minimal Wi-Fi and encrypted API |
